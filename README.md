@@ -35,6 +35,18 @@ flutter run -d chrome --dart-define-from-file=config/dev.json
 
 Sin `config/dev.json` la app arranca sin backend (útil para UI y tests).
 
+## Base de datos
+
+Migraciones en `supabase/migrations` (sólo hacia adelante) y tests pgTAP en `supabase/tests/database`.
+
+```bash
+npx supabase db reset     # aplica migraciones + seed.sql en local
+npx supabase test db      # corre los tests de RLS y esquema
+```
+
+En proyectos remotos (stg/prod) desactiva "Automatically expose new tables" en la Data API
+para que coincida con `auto_expose_new_tables: false` de `config.jsonc`.
+
 ## Calidad
 
 ```bash

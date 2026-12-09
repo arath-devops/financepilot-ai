@@ -7,8 +7,8 @@ Resumen del plan de fases (sección 11 del documento):
 
 | # | Fase | Estado |
 |---|---|---|
-| 0 | Cimientos (monorepo, Flutter, Supabase local, CI) | en curso |
-| 1 | Base de datos y RLS | pendiente |
+| 0 | Cimientos (monorepo, Flutter, Supabase local, CI) | hecho |
+| 1 | Base de datos y RLS | en curso |
 | 2 | Autenticación | pendiente |
 | 3 | Hogar, cuentas y monedas | pendiente |
 | 4 | Transacciones | pendiente |
