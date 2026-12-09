@@ -15,6 +15,8 @@ import 'package:financepilot/features/dashboard/presentation/pages/dashboard_pag
 import 'package:financepilot/features/household/presentation/pages/accept_invite_page.dart';
 import 'package:financepilot/features/household/presentation/pages/household_page.dart';
 import 'package:financepilot/features/settings/presentation/pages/more_page.dart';
+import 'package:financepilot/features/transactions/presentation/pages/transaction_form_page.dart';
+import 'package:financepilot/features/transactions/presentation/pages/transactions_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -77,8 +79,19 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.transactions,
-                builder: (_, _) =>
-                    PlaceholderPage(title: (l) => l.navTransactions),
+                builder: (_, _) => const TransactionsPage(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    builder: (_, _) => const TransactionFormPage(),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    builder: (_, state) => TransactionFormPage(
+                      transactionId: state.pathParameters['id'],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

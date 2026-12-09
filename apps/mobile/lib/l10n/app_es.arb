@@ -224,5 +224,47 @@
   "typeWallet": "Monedero digital",
   "currencyMXN": "Peso mexicano (MXN)",
   "currencyUSD": "Dólar estadounidense (USD)",
-  "currencyEUR": "Euro (EUR)"
+  "currencyEUR": "Euro (EUR)",
+  "transactionsEmpty": "Aún no hay movimientos.",
+  "transactionsNoResults": "No hay movimientos con estos filtros.",
+  "addTransaction": "Agregar movimiento",
+  "editTransaction": "Editar movimiento",
+  "searchTransactions": "Buscar por descripción",
+  "filterAccount": "Cuenta",
+  "filterCategory": "Categoría",
+  "filterDates": "Fechas",
+  "filterAll": "Todas",
+  "clearFilters": "Quitar filtros",
+  "directionIncome": "Ingreso",
+  "directionExpense": "Gasto",
+  "directionTransfer": "Transferencia",
+  "amount": "Monto",
+  "date": "Fecha",
+  "description": "Descripción",
+  "descriptionHint": "Ej. Súper Walmart",
+  "notes": "Notas (opcional)",
+  "noCategory": "Sin categoría",
+  "fromAccount": "Desde",
+  "toAccount": "Hacia",
+  "amountReceived": "Monto recibido ({currency})",
+  "@amountReceived": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "amountReceivedHelp": "Déjalo vacío para usar el tipo de cambio del día.",
+  "errorSameAccount": "Elige dos cuentas distintas",
+  "errorAmountPositive": "Debe ser mayor que cero",
+  "needAccountFirst": "Primero agrega una cuenta.",
+  "needTwoAccounts": "Necesitas dos cuentas para transferir.",
+  "transactionSaved": "Movimiento guardado",
+  "transactionDeleted": "Movimiento eliminado",
+  "deleteTransactionConfirm": "¿Eliminar este movimiento? El saldo de la cuenta se ajustará.",
+  "deleteTransferConfirm": "¿Eliminar la transferencia? Se borran ambos lados.",
+  "transferReadOnly": "Las transferencias no se editan; elimínala y créala de nuevo.",
+  "transactionNotFound": "El movimiento ya no existe.",
+  "today": "Hoy",
+  "yesterday": "Ayer"
 }
