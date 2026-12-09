@@ -10,7 +10,9 @@ select tests.create_user('extra@test.mx', 'Extraño');
 insert into public.household_members (household_id, user_id, role, relationship) values
   (tests.household_of('ana@test.mx'), tests.uid('beto@test.mx'), 'member', 'spouse'),
   (tests.household_of('ana@test.mx'), tests.uid('hijo@test.mx'), 'viewer', 'child');
-insert into public.fx_rates (rate_date, base, quote, rate) values (current_date - 1, 'USD', 'MXN', 18.20);
+insert into public.fx_rates (rate_date, base, quote, rate) values (current_date - 1, 'USD', 'MXN', 18.20)
+  on conflict (rate_date, base, quote) do update set rate = excluded.rate;
+delete from public.fx_rates where base = 'USD' and quote = 'MXN' and rate_date = current_date;
 
 create temp table ids (k text primary key, v uuid) on commit drop;
 grant all on ids to authenticated;
