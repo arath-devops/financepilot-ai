@@ -60,7 +60,17 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         ref.watch(accountsOverviewProvider).value?.accounts.isNotEmpty ?? false;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.navTransactions)),
+      appBar: AppBar(
+        title: Text(l.navTransactions),
+        actions: [
+          if (canWrite && hasAccounts)
+            IconButton(
+              tooltip: l.importTitle,
+              icon: const Icon(Icons.upload_file),
+              onPressed: () => context.go(Routes.import),
+            ),
+        ],
+      ),
       floatingActionButton: canWrite && hasAccounts
           ? FloatingActionButton.extended(
               onPressed: () => context.push(Routes.newTransaction),

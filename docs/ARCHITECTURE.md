@@ -11,8 +11,8 @@ Resumen del plan de fases (sección 11 del documento):
 | 1 | Base de datos y RLS | hecho |
 | 2 | Autenticación | hecho |
 | 3 | Hogar, cuentas y monedas | hecho |
-| 4 | Transacciones | en curso |
-| 5 | Importación CSV/XLSX | pendiente |
+| 4 | Transacciones | hecho |
+| 5 | Importación CSV/XLSX | en curso |
 | 6 | OCR PDF e imagen | pendiente |
 | 7 | Categorización que aprende | pendiente |
 | 8 | Dashboard | pendiente |

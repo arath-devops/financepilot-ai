@@ -7,6 +7,7 @@ import 'package:financepilot/features/auth/presentation/controllers/auth_provide
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
 import 'package:financepilot/features/transactions/presentation/controllers/transactions_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,6 +30,7 @@ Future<void> pumpApp(
   FakeAccountRepository? accounts,
   FakeTransactionRepository? transactions,
   String? location,
+  List<Override> extraOverrides = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -47,6 +49,7 @@ Future<void> pumpApp(
         transactionRepositoryProvider.overrideWithValue(
           transactions ?? FakeTransactionRepository(),
         ),
+        ...extraOverrides,
       ],
       child: const FinancePilotApp(),
     ),
