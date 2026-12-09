@@ -1,0 +1,18 @@
+---
+description: FinancePilot AI architecture rules (apply to every change)
+alwaysApply: true
+---
+
+- Read `docs/ARCHITECTURE.md` before starting a phase. Work only on the current phase.
+- One phase = one branch = one PR, 300 to 1,200 lines. Tests must pass before the PR.
+- Flutter: feature-first Clean Architecture under `apps/mobile/lib/features/<feature>/{data,domain,presentation}`.
+  - `domain` imports nothing from Flutter, Supabase or `data`.
+  - `presentation` talks to `domain` through Riverpod providers only.
+  - Shared code lives in `lib/core`. Features never import other features' internals.
+- Riverpod 3 with codegen (`@riverpod`), GoRouter routes in `core/router/routes.dart`, `freezed` for models.
+- Material imports come from `package:material_ui/material_ui.dart`.
+- All user text goes through `AppLocalizations` (Spanish first, keep `en` and `pt` keys in sync).
+- Never put secrets in the app. OpenAI, Azure and service-role keys live only in Edge Function secrets.
+- Every table has RLS enabled and a pgTAP test. Access goes through `private.*` helper functions.
+- Edge Functions: Deno + TypeScript strict, shared code in `supabase/functions/_shared`, each handler unit-tested.
+- Money is `numeric(14,2)` in SQL and integer cents or `Decimal` in Dart, never `double`.

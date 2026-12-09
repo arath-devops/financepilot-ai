@@ -1,0 +1,11 @@
+{
+  "@@locale": "pt",
+  "appTitle": "FinancePilot AI",
+  "navDashboard": "Início",
+  "navTransactions": "Transações",
+  "navCopilot": "Copiloto",
+  "navMore": "Mais",
+  "dashboardEmpty": "Seu resumo financeiro aparecerá aqui.",
+  "loginTitle": "Entrar",
+  "backendMissing": "Sem backend configurado ({flavor}). Use --dart-define-from-file."
+}
