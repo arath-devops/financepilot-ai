@@ -8,5 +8,86 @@
   "dashboardEmpty": "Aquí verás tu resumen financiero.",
   "loginTitle": "Inicia sesión",
   "backendMissing": "Sin backend configurado ({flavor}). Usa --dart-define-from-file.",
-  "@backendMissing": { "placeholders": { "flavor": { "type": "String" } } }
+  "@backendMissing": {
+    "placeholders": {
+      "flavor": {
+        "type": "String"
+      }
+    }
+  },
+  "authTagline": "Tus finanzas, con copiloto.",
+  "emailLabel": "Correo electrónico",
+  "passwordLabel": "Contraseña",
+  "showPassword": "Mostrar contraseña",
+  "hidePassword": "Ocultar contraseña",
+  "rememberMe": "Recordarme",
+  "signIn": "Iniciar sesión",
+  "forgotPasswordLink": "¿Olvidaste tu contraseña?",
+  "noAccount": "¿No tienes cuenta?",
+  "createAccount": "Crear cuenta",
+  "orContinueWith": "o continúa con",
+  "continueWithGoogle": "Continuar con Google",
+  "continueWithApple": "Continuar con Apple",
+  "continueWithMicrosoft": "Continuar con Microsoft",
+  "registerTitle": "Crea tu cuenta",
+  "firstNameLabel": "Nombre(s)",
+  "lastNameLabel": "Apellido paterno",
+  "secondLastNameLabel": "Apellido materno (opcional)",
+  "confirmPasswordLabel": "Confirma tu contraseña",
+  "passwordHint": "Mínimo 10 caracteres con mayúsculas, minúsculas y números",
+  "acceptTerms": "Acepto los Términos y el Aviso de privacidad",
+  "acceptTermsRequired": "Debes aceptar para continuar",
+  "haveAccount": "¿Ya tienes cuenta?",
+  "forgotTitle": "Recupera tu contraseña",
+  "forgotBody": "Te enviaremos un enlace para crear una nueva.",
+  "sendLink": "Enviar enlace",
+  "resetLinkSent": "Si existe una cuenta con {email}, recibirás un enlace en unos minutos.",
+  "@resetLinkSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "backToLogin": "Volver a iniciar sesión",
+  "resetTitle": "Crea una nueva contraseña",
+  "newPasswordLabel": "Nueva contraseña",
+  "savePassword": "Guardar contraseña",
+  "passwordUpdated": "Tu contraseña se actualizó.",
+  "verifyTitle": "Confirma tu correo",
+  "verifyBody": "Enviamos un enlace de confirmación a {email}. Ábrelo para activar tu cuenta.",
+  "@verifyBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "resendEmail": "Reenviar correo",
+  "resendIn": "Reenviar en {seconds} s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "emailResent": "Te enviamos otro correo.",
+  "signOut": "Cerrar sesión",
+  "errorRequired": "Campo obligatorio",
+  "errorInvalidEmail": "Correo no válido",
+  "errorPasswordTooShort": "Mínimo 10 caracteres",
+  "errorPasswordWeak": "Incluye mayúsculas, minúsculas y números",
+  "errorPasswordMismatch": "Las contraseñas no coinciden",
+  "errorTooLong": "Máximo 80 caracteres",
+  "authErrorInvalidCredentials": "Correo o contraseña incorrectos.",
+  "authErrorEmailNotConfirmed": "Confirma tu correo antes de iniciar sesión.",
+  "authErrorEmailInUse": "Ya existe una cuenta con ese correo.",
+  "authErrorWeakPassword": "La contraseña es demasiado débil.",
+  "authErrorSamePassword": "La nueva contraseña debe ser distinta a la anterior.",
+  "authErrorRateLimited": "Demasiados intentos. Espera un momento.",
+  "authErrorNetwork": "Sin conexión. Revisa tu internet.",
+  "authErrorSessionExpired": "Tu sesión expiró. Inicia sesión de nuevo.",
+  "authErrorBackendUnavailable": "El servidor no está configurado en esta versión.",
+  "authErrorUnknown": "Algo salió mal. Intenta de nuevo."
 }

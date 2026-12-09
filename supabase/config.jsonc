@@ -190,7 +190,7 @@
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["http://localhost:5000/**", "app.financepilot.dev://login-callback"],
+    "additional_redirect_urls": ["http://localhost:5000/**", "app.financepilot://login-callback"],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -379,20 +379,25 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
+      // OAuth: activa cada proveedor exportando sus credenciales antes de `supabase start`.
+      // Nunca se suben secretos al repo; en stg/prod se configuran en el dashboard.
+      "google": {
+        "enabled": false,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "skip_nonce_check": true
+      },
       "apple": {
         "enabled": false,
-        "client_id": "",
-        // DO NOT commit your OAuth provider secret to git. Use environment variable substitution instead:
-        "secret": "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)",
-        // Overrides the default auth callback URL derived from auth.external_url.
-        "redirect_uri": "",
-        // Overrides the default auth provider URL. Used to support self-hosted gitlab, single-tenant Azure,
-        // or any other third-party OIDC providers.
-        "url": "",
-        // If enabled, the nonce check will be skipped. Required for local sign in with Google auth.
-        "skip_nonce_check": false,
-        // If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
-        "email_optional": false
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_APPLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)"
+      },
+      "azure": {
+        "enabled": false,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_AZURE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_AZURE_SECRET)",
+        // Multi-tenant (cuentas personales y de trabajo de Microsoft)
+        "url": "https://login.microsoftonline.com/common/v2.0"
       }
     },
 
