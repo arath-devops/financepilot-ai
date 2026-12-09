@@ -1,10 +1,12 @@
+import 'package:financepilot/core/router/routes.dart';
 import 'package:financepilot/features/auth/domain/auth_status.dart';
 import 'package:financepilot/features/auth/presentation/controllers/auth_providers.dart';
 import 'package:financepilot/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Settings hub. For now: account summary and sign out (profile, family and preferences come later).
+/// Settings hub: household, accounts and sign out (profile and preferences come later).
 class MorePage extends ConsumerWidget {
   const new({super.key});
 
@@ -23,6 +25,19 @@ class MorePage extends ConsumerWidget {
               title: Text(user.firstName ?? user.email),
               subtitle: Text(user.email),
             ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.home_outlined),
+            title: Text(l.householdTitle),
+            subtitle: Text(l.householdSubtitle),
+            onTap: () => context.go(Routes.household),
+          ),
+          ListTile(
+            leading: const Icon(Icons.account_balance_outlined),
+            title: Text(l.accountsTitle),
+            subtitle: Text(l.accountsSubtitle),
+            onTap: () => context.go(Routes.accounts),
+          ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.logout),

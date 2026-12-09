@@ -2,6 +2,8 @@ import 'package:financepilot/core/router/auth_redirect.dart';
 import 'package:financepilot/core/router/routes.dart';
 import 'package:financepilot/core/widgets/app_shell.dart';
 import 'package:financepilot/core/widgets/placeholder_page.dart';
+import 'package:financepilot/features/accounts/presentation/pages/account_form_page.dart';
+import 'package:financepilot/features/accounts/presentation/pages/accounts_page.dart';
 import 'package:financepilot/features/auth/domain/auth_status.dart';
 import 'package:financepilot/features/auth/presentation/controllers/auth_providers.dart';
 import 'package:financepilot/features/auth/presentation/pages/forgot_password_page.dart';
@@ -10,6 +12,8 @@ import 'package:financepilot/features/auth/presentation/pages/register_page.dart
 import 'package:financepilot/features/auth/presentation/pages/reset_password_page.dart';
 import 'package:financepilot/features/auth/presentation/pages/verify_email_page.dart';
 import 'package:financepilot/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:financepilot/features/household/presentation/pages/accept_invite_page.dart';
+import 'package:financepilot/features/household/presentation/pages/household_page.dart';
 import 'package:financepilot/features/settings/presentation/pages/more_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -53,6 +57,11 @@ GoRouter appRouter(Ref ref) {
         builder: (_, state) =>
             VerifyEmailPage(email: state.uri.queryParameters['email'] ?? ''),
       ),
+      GoRoute(
+        path: Routes.invite,
+        builder: (_, state) =>
+            AcceptInvitePage(token: state.uri.queryParameters['token']),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [
@@ -83,7 +92,32 @@ GoRouter appRouter(Ref ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: Routes.more, builder: (_, _) => const MorePage()),
+              GoRoute(
+                path: Routes.more,
+                builder: (_, _) => const MorePage(),
+                routes: [
+                  GoRoute(
+                    path: 'household',
+                    builder: (_, _) => const HouseholdPage(),
+                  ),
+                  GoRoute(
+                    path: 'accounts',
+                    builder: (_, _) => const AccountsPage(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        builder: (_, _) => const AccountFormPage(),
+                      ),
+                      GoRoute(
+                        path: ':id',
+                        builder: (_, state) => AccountFormPage(
+                          accountId: state.pathParameters['id'],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ],
           ),
         ],

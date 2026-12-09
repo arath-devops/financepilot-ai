@@ -23,4 +23,17 @@ void main() {
     expect(full.hasBackend, isTrue);
     expect(full.isProd, isTrue);
   });
+
+  test('invite link uses the web app url and encodes the token', () {
+    const config = AppConfig(
+      flavor: Flavor.prod,
+      supabaseUrl: 'https://x.supabase.co',
+      supabasePublishableKey: 'k',
+      webAppUrl: 'https://app.financepilot.mx/',
+    );
+    expect(
+      config.inviteLink('ab+c'),
+      'https://app.financepilot.mx/invite?token=ab%2Bc',
+    );
+  });
 }

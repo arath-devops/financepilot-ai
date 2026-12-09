@@ -157,7 +157,12 @@
 
     // Store analytical data in S3 for running ETL jobs over Iceberg Catalog
     // This feature is only available on the hosted platform.
-    "analytics": {
+    // fx-sync la invoca pg_cron con x-fx-sync-secret, sin JWT de usuario.
+  "functions": {
+    "fx-sync": { "verify_jwt": false }
+  },
+
+  "analytics": {
       "enabled": false,
       "max_namespaces": 5,
       "max_tables": 10,
