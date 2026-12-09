@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 /// Runtime configuration injected at build time with
 /// `--dart-define-from-file=config/<flavor>.json`.
 ///
@@ -43,4 +45,10 @@ class AppConfig {
   bool get hasBackend =>
       supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
   bool get isProd => flavor == Flavor.prod;
+
+  /// Where Supabase sends users back after OAuth, email confirmation or password reset.
+  /// Web returns to the current origin; mobile uses the app's deep link.
+  String get authRedirectUrl => kIsWeb ? Uri.base.origin : mobileAuthCallback;
+
+  static const mobileAuthCallback = 'app.financepilot://login-callback';
 }

@@ -1,20 +1,58 @@
+import 'package:financepilot/core/router/auth_redirect.dart';
 import 'package:financepilot/core/router/routes.dart';
 import 'package:financepilot/core/widgets/app_shell.dart';
 import 'package:financepilot/core/widgets/placeholder_page.dart';
+import 'package:financepilot/features/auth/domain/auth_status.dart';
+import 'package:financepilot/features/auth/presentation/controllers/auth_providers.dart';
+import 'package:financepilot/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:financepilot/features/auth/presentation/pages/login_page.dart';
+import 'package:financepilot/features/auth/presentation/pages/register_page.dart';
+import 'package:financepilot/features/auth/presentation/pages/reset_password_page.dart';
+import 'package:financepilot/features/auth/presentation/pages/verify_email_page.dart';
 import 'package:financepilot/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:financepilot/features/settings/presentation/pages/more_page.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
 
-/// Auth guards (redirect to login, session validation) arrive in phase 2.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
+  // Re-run redirects whenever the session changes (sign-in, sign-out, expiry, recovery link).
+  final refresh = ValueNotifier<int>(0);
+  ref
+    ..listen(authStatusProvider, (_, _) => refresh.value++)
+    ..onDispose(refresh.dispose);
+
+  AuthStatus status() =>
+      ref.read(authStatusProvider).value ??
+      ref.read(authRepositoryProvider).currentStatus;
+
   final router = GoRouter(
     initialLocation: Routes.dashboard,
+    refreshListenable: refresh,
+    redirect: (_, state) => authRedirect(status: status(), location: state.uri),
     routes: [
-      GoRoute(path: Routes.login, builder: (_, _) => const LoginPage()),
+      GoRoute(
+        path: Routes.login,
+        builder: (_, state) =>
+            LoginPage(from: state.uri.queryParameters['from']),
+      ),
+      GoRoute(path: Routes.register, builder: (_, _) => const RegisterPage()),
+      GoRoute(
+        path: Routes.forgotPassword,
+        builder: (_, _) => const ForgotPasswordPage(),
+      ),
+      GoRoute(
+        path: Routes.resetPassword,
+        builder: (_, _) => const ResetPasswordPage(),
+      ),
+      GoRoute(
+        path: Routes.verifyEmail,
+        builder: (_, state) =>
+            VerifyEmailPage(email: state.uri.queryParameters['email'] ?? ''),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [
@@ -30,7 +68,7 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.transactions,
-                builder: (context, _) =>
+                builder: (_, _) =>
                     PlaceholderPage(title: (l) => l.navTransactions),
               ),
             ],
@@ -39,18 +77,13 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.copilot,
-                builder: (context, _) =>
-                    PlaceholderPage(title: (l) => l.navCopilot),
+                builder: (_, _) => PlaceholderPage(title: (l) => l.navCopilot),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: Routes.more,
-                builder: (context, _) =>
-                    PlaceholderPage(title: (l) => l.navMore),
-              ),
+              GoRoute(path: Routes.more, builder: (_, _) => const MorePage()),
             ],
           ),
         ],

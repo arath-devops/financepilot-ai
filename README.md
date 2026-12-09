@@ -47,6 +47,18 @@ npx supabase test db      # corre los tests de RLS y esquema
 En proyectos remotos (stg/prod) desactiva "Automatically expose new tables" en la Data API
 para que coincida con `auto_expose_new_tables: false` de `config.jsonc`.
 
+## Autenticación
+
+Email y contraseña (con confirmación de correo), Google, Apple y Microsoft vía Supabase Auth.
+Los proveedores OAuth vienen apagados en `supabase/config.jsonc`; para probarlos en local exporta
+`SUPABASE_AUTH_EXTERNAL_<GOOGLE|APPLE|AZURE>_CLIENT_ID` y `_SECRET` y cambia `enabled` a `true`.
+En stg/prod se configuran en el dashboard, junto con estas URLs de redirección:
+
+- Web: el dominio de la app (`https://app.financepilot.app`, `https://stg.financepilot.app`)
+- Móvil: `app.financepilot://login-callback`
+
+Los correos de confirmación llegan a Inbucket en local: http://127.0.0.1:54324
+
 ## Calidad
 
 ```bash
