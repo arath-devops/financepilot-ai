@@ -4,7 +4,7 @@ alwaysApply: true
 ---
 
 - Read `docs/ARCHITECTURE.md` before starting a phase. Work only on the current phase.
-- One phase = one branch = one PR, 300 to 1,200 lines. Tests must pass before the PR.
+- One phase = one branch = one PR into `dev`, 300 to 1,200 lines. `dev` is promoted to `main` for releases. Tests must pass before the PR.
 - Flutter: feature-first Clean Architecture under `apps/mobile/lib/features/<feature>/{data,domain,presentation}`.
   - `domain` imports nothing from Flutter, Supabase or `data`.
   - `presentation` talks to `domain` through Riverpod providers only.
