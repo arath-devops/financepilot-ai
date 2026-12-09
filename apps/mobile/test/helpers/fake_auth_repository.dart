@@ -6,8 +6,7 @@ import 'package:financepilot/features/auth/domain/auth_status.dart';
 
 /// In-memory auth for widget tests. Set [nextFailure] to make the next action fail.
 class FakeAuthRepository implements AuthRepository {
-  new([AuthStatus initial = const Unauthenticated()])
-    : _status = initial;
+  new([AuthStatus initial = const Unauthenticated()]) : _status = initial;
 
   final _controller = StreamController<AuthStatus>.broadcast();
   AuthStatus _status;
