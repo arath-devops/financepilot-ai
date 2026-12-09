@@ -30,6 +30,7 @@ select
 from public.accounts a
 join public.households h on h.id = a.household_id;
 
+revoke all on public.v_account_balances from anon, authenticated;
 grant select on public.v_account_balances to authenticated, service_role;
 
 -- Último tipo de cambio por par, para mostrar en la app.
@@ -39,6 +40,7 @@ select distinct on (base, quote) base, quote, rate, rate_date, source
 from public.fx_rates
 order by base, quote, rate_date desc;
 
+revoke all on public.v_latest_fx_rates from anon, authenticated;
 grant select on public.v_latest_fx_rates to authenticated, service_role;
 
 -- Cambiar la moneda base recalcula amount_base de los movimientos del hogar.
@@ -51,7 +53,7 @@ create or replace function private.household_owner(p_household uuid)
 returns uuid language sql stable security definer set search_path = '' as $$
   select owner_id from public.households where id = p_household
 $$;
-revoke all on function private.household_owner(uuid) from public;
+revoke all on function private.household_owner(uuid) from public, anon;
 grant execute on function private.household_owner(uuid) to authenticated;
 
 drop policy households_update on public.households;
