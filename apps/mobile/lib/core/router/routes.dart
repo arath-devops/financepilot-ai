@@ -8,6 +8,8 @@ abstract final class Routes {
 
   static const dashboard = '/dashboard';
   static const transactions = '/transactions';
+  static const newTransaction = '/transactions/new';
+  static String editTransaction(String id) => '/transactions/$id';
   static const copilot = '/copilot';
   static const more = '/more';
   static const household = '/more/household';

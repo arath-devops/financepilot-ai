@@ -95,6 +95,14 @@ supabase functions serve fx-sync --env-file supabase/functions/.env
 curl -X POST http://127.0.0.1:54321/functions/v1/fx-sync -H "x-fx-sync-secret: <secreto>"
 ```
 
+## Movimientos
+
+- Los movimientos capturados a mano ajustan el saldo de su cuenta (en tarjetas y préstamos, un gasto
+  aumenta lo que se debe). Los importados de estados de cuenta (fase 5) no lo tocan.
+- Una transferencia son dos filas con el mismo `transfer_group`; `create_transfer` las crea juntas y
+  borrar una borra la otra. Entre monedas distintas se puede indicar el monto recibido.
+- La lista lee `v_transactions` (respeta cuentas privadas) con paginación de 50 en 50.
+
 ## Calidad
 
 ```bash
