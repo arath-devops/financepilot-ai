@@ -59,6 +59,42 @@ En stg/prod se configuran en el dashboard, junto con estas URLs de redirección:
 
 Los correos de confirmación llegan a Inbucket en local: http://127.0.0.1:54324
 
+## Hogar, invitaciones y monedas
+
+- Las invitaciones generan un enlace `<WEB_APP_URL>/invite?token=…` que vence en 7 días. Solo se
+  guarda el hash del token. Define `WEB_APP_URL` en `config/<flavor>.json` (en web se usa el
+  dominio actual si falta). Quien recibe el enlace también puede pegar el código en
+  Más → Mi hogar → Unirme con una invitación.
+- Los saldos se convierten a la moneda base del hogar con `v_account_balances`. Cambiar la moneda
+  base recalcula los movimientos existentes.
+
+### Tipos de cambio (Edge Function `fx-sync`)
+
+La función descarga USD/MXN, EUR/MXN y EUR/USD y los guarda en `fx_rates`. Usa Frankfurter (BCE)
+por defecto, o Banxico (FIX) si existe `BANXICO_TOKEN`. La llama `pg_cron` de lunes a viernes a las
+12:30 y 19:00 UTC.
+
+Secretos de la función (`supabase secrets set …`):
+
+| Variable | Uso |
+|---|---|
+| `FX_SYNC_SECRET` | Valor compartido con el cron; sin él la función responde 401 |
+| `BANXICO_TOKEN` | Opcional. Token del SIE de Banxico para usar el FIX oficial |
+
+Secretos en Vault (SQL editor del proyecto), para que el cron sepa a dónde llamar:
+
+```sql
+select vault.create_secret('https://<ref>.supabase.co', 'project_url');
+select vault.create_secret('<el mismo FX_SYNC_SECRET>', 'fx_sync_secret');
+```
+
+En local puedes probarla con:
+
+```bash
+supabase functions serve fx-sync --env-file supabase/functions/.env
+curl -X POST http://127.0.0.1:54321/functions/v1/fx-sync -H "x-fx-sync-secret: <secreto>"
+```
+
 ## Calidad
 
 ```bash

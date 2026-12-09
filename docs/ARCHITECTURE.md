@@ -9,8 +9,8 @@ Resumen del plan de fases (sección 11 del documento):
 |---|---|---|
 | 0 | Cimientos (monorepo, Flutter, Supabase local, CI) | hecho |
 | 1 | Base de datos y RLS | hecho |
-| 2 | Autenticación | en curso |
-| 3 | Hogar, cuentas y monedas | pendiente |
+| 2 | Autenticación | hecho |
+| 3 | Hogar, cuentas y monedas | en curso |
 | 4 | Transacciones | pendiente |
 | 5 | Importación CSV/XLSX | pendiente |
 | 6 | OCR PDF e imagen | pendiente |

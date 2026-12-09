@@ -10,6 +10,13 @@ abstract final class Routes {
   static const transactions = '/transactions';
   static const copilot = '/copilot';
   static const more = '/more';
+  static const household = '/more/household';
+  static const accounts = '/more/accounts';
+  static const newAccount = '/more/accounts/new';
+  static String editAccount(String id) => '/more/accounts/$id';
+
+  /// Accepts a household invitation (`?token=`). Requires a session.
+  static const invite = '/invite';
 
   /// Reachable without a session.
   static const Set<String> public = {
