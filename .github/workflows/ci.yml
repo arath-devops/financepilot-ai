@@ -46,6 +46,18 @@ jobs:
           deno-version: v2.x
       - run: deno task check
 
+  database:
+    name: Database (migrations + pgTAP)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase db start
+      - run: supabase db lint --level warning --fail-on error
+      - run: supabase test db
+
   secrets:
     name: Secret scan
     runs-on: ubuntu-latest
