@@ -1,0 +1,270 @@
+{
+  "@@locale": "es",
+  "appTitle": "FinancePilot AI",
+  "navDashboard": "Inicio",
+  "navTransactions": "Movimientos",
+  "navCopilot": "Copiloto",
+  "navMore": "Más",
+  "dashboardEmpty": "Aquí verás tu resumen financiero.",
+  "loginTitle": "Inicia sesión",
+  "backendMissing": "Sin backend configurado ({flavor}). Usa --dart-define-from-file.",
+  "@backendMissing": {
+    "placeholders": {
+      "flavor": {
+        "type": "String"
+      }
+    }
+  },
+  "authTagline": "Tus finanzas, con copiloto.",
+  "emailLabel": "Correo electrónico",
+  "passwordLabel": "Contraseña",
+  "showPassword": "Mostrar contraseña",
+  "hidePassword": "Ocultar contraseña",
+  "rememberMe": "Recordarme",
+  "signIn": "Iniciar sesión",
+  "forgotPasswordLink": "¿Olvidaste tu contraseña?",
+  "noAccount": "¿No tienes cuenta?",
+  "createAccount": "Crear cuenta",
+  "orContinueWith": "o continúa con",
+  "continueWithGoogle": "Continuar con Google",
+  "continueWithApple": "Continuar con Apple",
+  "continueWithMicrosoft": "Continuar con Microsoft",
+  "registerTitle": "Crea tu cuenta",
+  "firstNameLabel": "Nombre(s)",
+  "lastNameLabel": "Apellido paterno",
+  "secondLastNameLabel": "Apellido materno (opcional)",
+  "confirmPasswordLabel": "Confirma tu contraseña",
+  "passwordHint": "Mínimo 10 caracteres con mayúsculas, minúsculas y números",
+  "acceptTerms": "Acepto los Términos y el Aviso de privacidad",
+  "acceptTermsRequired": "Debes aceptar para continuar",
+  "haveAccount": "¿Ya tienes cuenta?",
+  "forgotTitle": "Recupera tu contraseña",
+  "forgotBody": "Te enviaremos un enlace para crear una nueva.",
+  "sendLink": "Enviar enlace",
+  "resetLinkSent": "Si existe una cuenta con {email}, recibirás un enlace en unos minutos.",
+  "@resetLinkSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "backToLogin": "Volver a iniciar sesión",
+  "resetTitle": "Crea una nueva contraseña",
+  "newPasswordLabel": "Nueva contraseña",
+  "savePassword": "Guardar contraseña",
+  "passwordUpdated": "Tu contraseña se actualizó.",
+  "verifyTitle": "Confirma tu correo",
+  "verifyBody": "Enviamos un enlace de confirmación a {email}. Ábrelo para activar tu cuenta.",
+  "@verifyBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "resendEmail": "Reenviar correo",
+  "resendIn": "Reenviar en {seconds} s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "emailResent": "Te enviamos otro correo.",
+  "signOut": "Cerrar sesión",
+  "errorRequired": "Campo obligatorio",
+  "errorInvalidEmail": "Correo no válido",
+  "errorPasswordTooShort": "Mínimo 10 caracteres",
+  "errorPasswordWeak": "Incluye mayúsculas, minúsculas y números",
+  "errorPasswordMismatch": "Las contraseñas no coinciden",
+  "errorTooLong": "Máximo 80 caracteres",
+  "authErrorInvalidCredentials": "Correo o contraseña incorrectos.",
+  "authErrorEmailNotConfirmed": "Confirma tu correo antes de iniciar sesión.",
+  "authErrorEmailInUse": "Ya existe una cuenta con ese correo.",
+  "authErrorWeakPassword": "La contraseña es demasiado débil.",
+  "authErrorSamePassword": "La nueva contraseña debe ser distinta a la anterior.",
+  "authErrorRateLimited": "Demasiados intentos. Espera un momento.",
+  "authErrorNetwork": "Sin conexión. Revisa tu internet.",
+  "authErrorSessionExpired": "Tu sesión expiró. Inicia sesión de nuevo.",
+  "authErrorBackendUnavailable": "El servidor no está configurado en esta versión.",
+  "authErrorUnknown": "Algo salió mal. Intenta de nuevo.",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "delete": "Eliminar",
+  "retry": "Reintentar",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "done": "Listo",
+  "loadError": "No pudimos cargar la información.",
+  "householdTitle": "Mi hogar",
+  "householdSubtitle": "Miembros, invitaciones y moneda base",
+  "householdNone": "Aún no perteneces a ningún hogar.",
+  "householdName": "Nombre del hogar",
+  "baseCurrency": "Moneda base",
+  "baseCurrencyHelp": "Los saldos y reportes se convierten a esta moneda.",
+  "editHousehold": "Editar hogar",
+  "householdUpdated": "Hogar actualizado",
+  "switchHousehold": "Cambiar de hogar",
+  "members": "Miembros",
+  "you": "Tú",
+  "changeRole": "Cambiar rol",
+  "removeMember": "Quitar del hogar",
+  "removeMemberConfirm": "¿Quitar a {name} del hogar? Dejará de ver las cuentas compartidas.",
+  "@removeMemberConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveHousehold": "Salir del hogar",
+  "leaveHouseholdConfirm": "¿Salir de {name}? Dejarás de ver sus cuentas.",
+  "@leaveHouseholdConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roleOwner": "Propietario",
+  "roleAdmin": "Administrador",
+  "roleMember": "Miembro",
+  "roleViewer": "Solo lectura",
+  "relationshipLabel": "Parentesco",
+  "relSelf": "Yo",
+  "relSpouse": "Cónyuge",
+  "relPartner": "Pareja",
+  "relChild": "Hijo(a)",
+  "relParent": "Padre o madre",
+  "relOther": "Otro",
+  "roleLabel": "Rol",
+  "invitations": "Invitaciones pendientes",
+  "inviteMember": "Invitar",
+  "inviteTitle": "Invitar al hogar",
+  "inviteEmailHelp": "Debe registrarse con este mismo correo.",
+  "inviteCreated": "Invitación creada",
+  "inviteLinkBody": "Comparte este enlace con {email}. Vence en 7 días y solo se muestra una vez.",
+  "@inviteLinkBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteExpires": "Vence el {date}",
+  "@inviteExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "revokeInvitation": "Revocar invitación",
+  "acceptInviteTitle": "Unirte a un hogar",
+  "acceptInviteBody": "Pega el código de tu invitación o abre el enlace que te compartieron.",
+  "inviteCodeLabel": "Código de invitación",
+  "acceptInvite": "Unirme",
+  "joinedHousehold": "Ya eres parte del hogar.",
+  "joinWithCode": "Unirme con una invitación",
+  "householdErrorNotAllowed": "No tienes permiso para hacer esto.",
+  "householdErrorInvalidInvitation": "La invitación no es válida o ya venció.",
+  "householdErrorWrongEmail": "Esta invitación es para otro correo.",
+  "accountsTitle": "Cuentas",
+  "accountsSubtitle": "Bancos, tarjetas, efectivo e inversiones",
+  "netWorth": "Patrimonio neto",
+  "assets": "Activos",
+  "liabilities": "Deudas",
+  "accountsEmpty": "Agrega tu primera cuenta para ver tu patrimonio.",
+  "addFirstAccount": "Agrega tu primera cuenta",
+  "addAccount": "Agregar cuenta",
+  "editAccount": "Editar cuenta",
+  "accountName": "Nombre",
+  "accountNameHint": "Ej. Nómina BBVA",
+  "accountType": "Tipo",
+  "institution": "Institución",
+  "noInstitution": "Ninguna",
+  "currency": "Moneda",
+  "currentBalance": "Saldo actual",
+  "debtBalanceHelp": "Lo que debes hoy, en positivo.",
+  "creditLimit": "Límite de crédito",
+  "last4": "Últimos 4 dígitos (opcional)",
+  "last4Help": "Nunca guardamos el número completo.",
+  "errorLast4": "Escribe exactamente 4 dígitos",
+  "errorAmount": "Monto no válido",
+  "visibilityPrivate": "Solo yo",
+  "visibilityHousehold": "Todo el hogar",
+  "visibilityLabel": "Quién la ve",
+  "accountSaved": "Cuenta guardada",
+  "accountDeleted": "Cuenta eliminada",
+  "deleteAccountConfirm": "¿Eliminar {name}? También se borrarán sus movimientos.",
+  "@deleteAccountConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNotFound": "La cuenta ya no existe.",
+  "inBaseCurrency": "≈ {amount}",
+  "@inBaseCurrency": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "typeDebit": "Débito",
+  "typeSavings": "Ahorro",
+  "typeCreditCard": "Tarjeta de crédito",
+  "typeLoan": "Préstamo",
+  "typeInvestment": "Inversión",
+  "typeCash": "Efectivo",
+  "typeWallet": "Monedero digital",
+  "currencyMXN": "Peso mexicano (MXN)",
+  "currencyUSD": "Dólar estadounidense (USD)",
+  "currencyEUR": "Euro (EUR)",
+  "transactionsEmpty": "Aún no hay movimientos.",
+  "transactionsNoResults": "No hay movimientos con estos filtros.",
+  "addTransaction": "Agregar movimiento",
+  "editTransaction": "Editar movimiento",
+  "searchTransactions": "Buscar por descripción",
+  "filterAccount": "Cuenta",
+  "filterCategory": "Categoría",
+  "filterDates": "Fechas",
+  "filterAll": "Todas",
+  "clearFilters": "Quitar filtros",
+  "directionIncome": "Ingreso",
+  "directionExpense": "Gasto",
+  "directionTransfer": "Transferencia",
+  "amount": "Monto",
+  "date": "Fecha",
+  "description": "Descripción",
+  "descriptionHint": "Ej. Súper Walmart",
+  "notes": "Notas (opcional)",
+  "noCategory": "Sin categoría",
+  "fromAccount": "Desde",
+  "toAccount": "Hacia",
+  "amountReceived": "Monto recibido ({currency})",
+  "@amountReceived": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "amountReceivedHelp": "Déjalo vacío para usar el tipo de cambio del día.",
+  "errorSameAccount": "Elige dos cuentas distintas",
+  "errorAmountPositive": "Debe ser mayor que cero",
+  "needAccountFirst": "Primero agrega una cuenta.",
+  "needTwoAccounts": "Necesitas dos cuentas para transferir.",
+  "transactionSaved": "Movimiento guardado",
+  "transactionDeleted": "Movimiento eliminado",
+  "deleteTransactionConfirm": "¿Eliminar este movimiento? El saldo de la cuenta se ajustará.",
+  "deleteTransferConfirm": "¿Eliminar la transferencia? Se borran ambos lados.",
+  "transferReadOnly": "Las transferencias no se editan; elimínala y créala de nuevo.",
+  "transactionNotFound": "El movimiento ya no existe.",
+  "today": "Hoy",
+  "yesterday": "Ayer"
+}

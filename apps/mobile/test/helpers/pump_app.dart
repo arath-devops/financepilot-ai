@@ -1,0 +1,65 @@
+import 'package:financepilot/app/app.dart';
+import 'package:financepilot/core/config/app_config.dart';
+import 'package:financepilot/core/config/config_provider.dart';
+import 'package:financepilot/core/router/app_router.dart';
+import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
+import 'package:financepilot/features/auth/presentation/controllers/auth_providers.dart';
+import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
+import 'package:financepilot/features/transactions/presentation/controllers/transactions_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'fake_account_repository.dart';
+import 'fake_auth_repository.dart';
+import 'fake_household_repository.dart';
+import 'fake_transaction_repository.dart';
+
+const testConfig = AppConfig(
+  flavor: Flavor.dev,
+  supabaseUrl: '',
+  supabasePublishableKey: '',
+);
+
+Future<void> pumpApp(
+  WidgetTester tester,
+  FakeAuthRepository auth, {
+  Size size = const Size(400, 900),
+  FakeHouseholdRepository? households,
+  FakeAccountRepository? accounts,
+  FakeTransactionRepository? transactions,
+  String? location,
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        appConfigProvider.overrideWithValue(testConfig),
+        authRepositoryProvider.overrideWithValue(auth),
+        householdRepositoryProvider.overrideWithValue(
+          households ?? FakeHouseholdRepository(),
+        ),
+        accountRepositoryProvider.overrideWithValue(
+          accounts ?? FakeAccountRepository(),
+        ),
+        transactionRepositoryProvider.overrideWithValue(
+          transactions ?? FakeTransactionRepository(),
+        ),
+      ],
+      child: const FinancePilotApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  if (location != null) await goTo(tester, location);
+}
+
+/// Navigates the running app to [location].
+Future<void> goTo(WidgetTester tester, String location) async {
+  final container = ProviderScope.containerOf(
+    tester.element(find.byType(FinancePilotApp)),
+  );
+  container.read(appRouterProvider).go(location);
+  await tester.pumpAndSettle();
+}
