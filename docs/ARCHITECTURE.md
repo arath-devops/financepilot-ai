@@ -14,8 +14,8 @@ Resumen del plan de fases (sección 11 del documento):
 | 4 | Transacciones | hecho |
 | 5 | Importación CSV/XLSX | hecho |
 | 6 | OCR PDF e imagen | hecho |
-| 7 | Categorización que aprende | en curso |
-| 8 | Dashboard | pendiente |
+| 7 | Categorización que aprende | hecho |
+| 8 | Dashboard | en curso |
 | 9 | Presupuestos y alertas | pendiente |
 | 10 | Suscripciones, duplicados y sospechosos | pendiente |
 | 11 | Deudas y metas | pendiente |
