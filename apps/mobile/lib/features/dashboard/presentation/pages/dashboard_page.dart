@@ -4,6 +4,10 @@ import 'package:financepilot/core/router/routes.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
 import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
 import 'package:financepilot/features/accounts/presentation/pages/accounts_page.dart';
+import 'package:financepilot/features/alerts/presentation/controllers/alert_providers.dart';
+import 'package:financepilot/features/alerts/presentation/widgets/alerts_button.dart';
+import 'package:financepilot/features/budgets/presentation/controllers/budget_providers.dart';
+import 'package:financepilot/features/budgets/presentation/widgets/budgets_summary.dart';
 import 'package:financepilot/features/dashboard/domain/dashboard.dart';
 import 'package:financepilot/features/dashboard/presentation/controllers/dashboard_providers.dart';
 import 'package:financepilot/features/dashboard/presentation/widgets/dashboard_charts.dart';
@@ -35,7 +39,12 @@ class DashboardPage extends ConsumerWidget {
     } else {
       final data = ref.watch(dashboardDataProvider);
       body = RefreshIndicator(
-        onRefresh: () => ref.refresh(dashboardDataProvider.future),
+        onRefresh: () {
+          ref
+            ..invalidate(budgetsProvider)
+            ..invalidate(alertsProvider);
+          return ref.refresh(dashboardDataProvider.future);
+        },
         child: ListView(
           padding: const EdgeInsets.only(bottom: 24),
           children: [
@@ -50,7 +59,10 @@ class DashboardPage extends ConsumerWidget {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: Text(l.navDashboard)),
+      appBar: AppBar(
+        title: Text(l.navDashboard),
+        actions: const [AlertsButton()],
+      ),
       body: body,
     );
   }
@@ -142,7 +154,12 @@ class _Content extends StatelessWidget {
         final wide = constraints.maxWidth >= 900;
         final kpis = _KpiGrid(data: data, columns: wide ? 4 : 2);
         final charts = [IncomeExpenseChart(data: data), TrendsCard(data: data)];
-        final side = CategoryBreakdown(data: data);
+        final side = Column(
+          children: [
+            CategoryBreakdown(data: data),
+            const BudgetsSummary(),
+          ],
+        );
         return Padding(
           padding: const EdgeInsets.all(12),
           child: wide

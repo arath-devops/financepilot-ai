@@ -2,6 +2,8 @@ import 'package:financepilot/core/money/money_format.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
 import 'package:financepilot/features/accounts/domain/account.dart';
 import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
+import 'package:financepilot/features/alerts/presentation/controllers/alert_providers.dart';
+import 'package:financepilot/features/budgets/presentation/controllers/budget_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
 import 'package:financepilot/features/imports/domain/import_repository.dart';
 import 'package:financepilot/features/imports/domain/statement_parser.dart';
@@ -145,7 +147,9 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       if (!mounted) return;
       ref
         ..invalidate(transactionListProvider)
-        ..invalidate(importHistoryProvider);
+        ..invalidate(importHistoryProvider)
+        ..invalidate(budgetsProvider)
+        ..invalidate(alertsProvider);
       setState(() {
         _busy = false;
         _summary = summary;

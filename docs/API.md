@@ -1,0 +1,58 @@
+# FinancePilot AI · API del servidor
+
+Todo lo que la app (o pg_cron) puede llamar. Las tablas con RLS se leen directo con el cliente de
+Supabase; ver [DATABASE.md](DATABASE.md).
+
+## Funciones RPC (`supabase.rpc`)
+
+Todas exigen sesión (`authenticated`) salvo que se indique.
+
+| Función | Devuelve | Para qué |
+|---|---|---|
+| `create_household_invitation(p_household_id, p_email, p_role='member', p_relationship='other')` | token | Invitar a alguien al hogar (admin o dueño) |
+| `accept_household_invitation(p_token)` | hogar | Aceptar invitación |
+| `create_transfer(p_from, p_to, p_amount, p_posted_at, p_description, p_to_amount=null)` | `transfer_group` | Transferencia entre cuentas, también entre monedas |
+| `import_transactions(p_job, p_rows jsonb)` | resumen | Guardar filas revisadas de un import; deduplica con `import_dedupe_hash` |
+| `apply_ai_categories(p_household, p_items jsonb)` | `{categorized, review}` | Aplicar categorías de la IA (≥ 0.6 se aplica, si no queda por revisar) |
+| `categorization_stats(p_household)` | jsonb | Cómo se categorizó cada movimiento |
+| `dashboard(p_household, p_from, p_to, p_member=null, p_currency=null)` | jsonb | KPIs y series del inicio (periodo ≤ 731 días) |
+| `budget_status(p_household, p_on=current_date)` | jsonb[] | Presupuestos con gasto, restante, ritmo y estado |
+| `fx_rate(p_from, p_to, p_date)` | numeric | Tipo de cambio vigente a una fecha |
+| `admin_stats()` | jsonb | Métricas globales (solo `app_role = admin`) |
+
+Errores comunes: `P0002` hogar no visible, `23514` validación (`check_violation`), `42501` sin
+permiso, `23505` duplicado.
+
+### `dashboard` (resumen de la respuesta)
+
+`{currency, from, to, prev_from, prev_to, kpis{balance, income, expense, savings, savings_rate,
+cash_flow, net_worth, debts, investments, prev_income, prev_expense}, monthly[12], net_worth[12],
+by_category[], category_compare[≤6], daily[], yearly[12]}`
+
+### `budget_status` (cada elemento)
+
+`{id, category_id, slug, name, icon, color, member_id, period, amount, currency, thresholds,
+rollover, from, to, spent, carried, available, remaining, ratio, projected, days_left,
+status: ok|warning|over}`. Ordenados del más agotado al menos.
+
+## Edge Functions (`/functions/v1/<nombre>`)
+
+| Función | Quién la llama | Auth | Entrada → salida | Secretos |
+|---|---|---|---|---|
+| `health` | Monitoreo | ninguna | GET → `{status}` | — |
+| `fx-sync` | pg_cron (L-V 12:30 y 19:00 UTC) | header `x-fx-sync-secret` | POST → `{status, source, rows}` | `FX_SYNC_SECRET`, `BANXICO_TOKEN` (opcional) |
+| `ocr-statement` | App | JWT del usuario | `{storage_path}` → `{rows: string[][], pages}` | `AZURE_DI_ENDPOINT`, `AZURE_DI_KEY` |
+| `categorize` | App | JWT del usuario | `{household_id}` → `{processed, categorized, review, more}` (lotes de 50) | `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional) |
+| `dispatch-alerts` | pg_cron (cada 5 min) | header `x-dispatch-secret` | POST → `{alerts, sent, deferred, failed}` | `DISPATCH_ALERTS_SECRET`, `FCM_SERVICE_ACCOUNT` |
+
+- Sin su servicio configurado, `ocr-statement`, `categorize` y `dispatch-alerts` responden **503**
+  (`ocr_not_configured`, `ai_not_configured`, `push_not_configured`) y la app lo explica.
+- Las funciones con JWT usan el cliente del usuario: la RLS decide qué ven.
+- pg_cron toma `project_url` y los secretos de Vault (ver README).
+
+## Tareas programadas
+
+| Job | Horario | Llama a |
+|---|---|---|
+| `fx-sync` | `30 12,19 * * 1-5` | `fx-sync` |
+| `dispatch-alerts` | `*/5 * * * *` | `dispatch-alerts` |
