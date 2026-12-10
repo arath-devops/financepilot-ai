@@ -46,7 +46,7 @@ inglés y portugués.
 | Copiloto | "Pregúntale a tus finanzas": chat con IA que responde con el mes en curso, 12 meses, categorías, presupuestos, suscripciones, deudas, metas, score y proyección que quien pregunta puede ver; conversaciones privadas; pestaña Copiloto | 13 | hecho |
 | Reportes | Reporte de un mes (últimos 12) en PDF, Excel o CSV: resumen, gasto por categoría y movimientos; pantalla en Más → Reportes | 14 | hecho |
 | Admin | Panel en Más → Administración (solo `profiles.role = admin`): usuarios registrados, nuevos y activos; uso del sistema; almacenamiento; IA de 30 días por función con costo; actividad y auditoría recientes | 15 | hecho |
-| Lanzamiento | Seguridad, rendimiento, tiendas y monitoreo | 16 | pendiente |
+| Lanzamiento | Seguridad, rendimiento, tiendas y monitoreo listos en código; faltan cuentas de producción y tiendas ([LAUNCH.md](LAUNCH.md)) | 16 | hecho |
 
 ## Pendientes conocidos
 
