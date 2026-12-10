@@ -4,8 +4,36 @@ import 'package:financepilot/features/imports/domain/import_repository.dart';
 import 'package:financepilot/features/imports/domain/statement_parser.dart';
 
 class FakeImportRepository implements ImportRepository {
+  new({this.ocrResult, this.ocrError});
+
+  /// What [ocr] returns; `null` throws [ocrError] (or a generic failure).
+  final OcrResult? ocrResult;
+  final ImportFailure? ocrError;
+
+  final uploads = <String>[];
+  final ocrCalls = <String>[];
   final imported = <List<StatementRow>>[];
+  final importedPages = <int?>[];
   final jobs = <ImportJob>[];
+
+  @override
+  Future<String> upload({
+    required String householdId,
+    required String fileName,
+    required StatementFileType type,
+    required Uint8List bytes,
+  }) async {
+    final path = '$householdId/${uploads.length}-$fileName';
+    uploads.add(path);
+    return path;
+  }
+
+  @override
+  Future<OcrResult> ocr(String storagePath) async {
+    ocrCalls.add(storagePath);
+    if (ocrResult case final r?) return r;
+    throw ocrError ?? const ImportFailure('ocr');
+  }
 
   @override
   Future<ImportSummary> import({
@@ -13,10 +41,13 @@ class FakeImportRepository implements ImportRepository {
     required String accountId,
     required String fileName,
     required StatementFileType type,
-    required Uint8List bytes,
+    required String storagePath,
+    required int sizeBytes,
     required List<StatementRow> rows,
+    int? pages,
   }) async {
     imported.add(rows);
+    importedPages.add(pages);
     jobs.insert(
       0,
       ImportJob(

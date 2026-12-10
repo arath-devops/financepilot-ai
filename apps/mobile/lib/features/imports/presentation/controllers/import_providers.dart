@@ -25,7 +25,16 @@ typedef PickedFile = ({String name, Uint8List bytes});
 Future<PickedFile?> Function() statementPicker(Ref ref) => () async {
   final file = await FilePicker.pickFile(
     type: FileType.custom,
-    allowedExtensions: const ['csv', 'xlsx', 'txt'],
+    allowedExtensions: const [
+      'csv',
+      'xlsx',
+      'txt',
+      'pdf',
+      'png',
+      'jpg',
+      'jpeg',
+      'heic',
+    ],
   );
   if (file == null) return null;
   final bytes = await file.readAsBytes();

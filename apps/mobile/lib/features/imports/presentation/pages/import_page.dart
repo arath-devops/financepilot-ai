@@ -12,7 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Pick a CSV/XLSX, confirm the columns with a preview, then import.
+/// Pick a CSV/XLSX (read locally) or a PDF/photo (read by OCR on the
+/// server), confirm the columns with a preview, then import.
 class ImportPage extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -30,6 +31,9 @@ class _ImportPageState extends ConsumerState<ImportPage> {
   bool _monthFirst = false;
   String? _error;
   bool _busy = false;
+  bool _reading = false;
+  String? _storagePath;
+  int? _pages;
   ImportSummary? _summary;
 
   ParseResult get _parsed => applyMapping(
@@ -48,24 +52,68 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       setState(() => _error = l.importUnsupported);
       return;
     }
+    final account = accounts.firstWhere(
+      (a) => a.id == _accountId,
+      orElse: () => accounts.first,
+    );
+    setState(() {
+      _error = null;
+      _summary = null;
+      _file = null;
+      _table = const [];
+    });
+    String? path;
+    int? pages;
+    List<List<String>> table;
     try {
-      final table = readTable(file.bytes, type);
-      final account = accounts.firstWhere(
-        (a) => a.id == _accountId,
-        orElse: () => accounts.first,
-      );
+      if (type.needsOcr) {
+        final household = ref.read(currentHouseholdProvider).value;
+        if (household == null) return;
+        setState(() => _reading = true);
+        final repo = ref.read(importRepositoryProvider);
+        path = await repo.upload(
+          householdId: household.id,
+          fileName: file.name,
+          type: type,
+          bytes: file.bytes,
+        );
+        final result = await repo.ocr(path);
+        table = result.rows;
+        pages = result.pages;
+      } else {
+        table = readTable(file.bytes, type);
+      }
+    } on ImportFailure catch (e) {
+      if (!mounted) return;
       setState(() {
-        _file = file;
-        _type = type;
-        _table = table;
-        _mapping = detectMapping(table);
-        _chargesPositive = account.type.isLiability;
-        _error = null;
-        _summary = null;
+        _reading = false;
+        _error = e.ocrUnavailable
+            ? l.ocrUnavailable
+            : e.network
+            ? l.authErrorNetwork
+            : l.ocrFailed;
       });
+      return;
     } on Object {
-      setState(() => _error = l.importUnreadable);
+      if (!mounted) return;
+      setState(() {
+        _reading = false;
+        _error = l.importUnreadable;
+      });
+      return;
     }
+    if (!mounted) return;
+    setState(() {
+      _reading = false;
+      _file = file;
+      _type = type;
+      _table = table;
+      _storagePath = path;
+      _pages = pages;
+      _mapping = detectMapping(table);
+      _chargesPositive = account.type.isLiability;
+      if (table.isEmpty) _error = l.ocrNoTable;
+    });
   }
 
   Future<void> _import(String accountId) async {
@@ -74,17 +122,26 @@ class _ImportPageState extends ConsumerState<ImportPage> {
     final file = _file;
     if (household == null || file == null || _type == null) return;
     setState(() => _busy = true);
+    final repo = ref.read(importRepositoryProvider);
     try {
-      final summary = await ref
-          .read(importRepositoryProvider)
-          .import(
+      final path =
+          _storagePath ??
+          await repo.upload(
             householdId: household.id,
-            accountId: accountId,
             fileName: file.name,
             type: _type!,
             bytes: file.bytes,
-            rows: _parsed.rows,
           );
+      final summary = await repo.import(
+        householdId: household.id,
+        accountId: accountId,
+        fileName: file.name,
+        type: _type!,
+        storagePath: path,
+        sizeBytes: file.bytes.length,
+        rows: _parsed.rows,
+        pages: _pages,
+      );
       if (!mounted) return;
       ref
         ..invalidate(transactionListProvider)
@@ -94,6 +151,8 @@ class _ImportPageState extends ConsumerState<ImportPage> {
         _summary = summary;
         _file = null;
         _table = const [];
+        _storagePath = null;
+        _pages = null;
       });
     } on ImportFailure catch (e) {
       if (!mounted) return;
@@ -138,16 +197,22 @@ class _ImportPageState extends ConsumerState<ImportPage> {
                           child: Text('${a.name} (${a.currency.code})'),
                         ),
                     ],
-                    onChanged: _busy
+                    onChanged: _busy || _reading
                         ? null
                         : (id) => setState(() => _accountId = id),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
-                    onPressed: _busy ? null : () => _pick(accounts),
+                    onPressed: _busy || _reading ? null : () => _pick(accounts),
                     icon: const Icon(Icons.upload_file),
                     label: Text(_file?.name ?? l.chooseFile),
                   ),
+                  if (_reading) ...[
+                    const SizedBox(height: 12),
+                    const LinearProgressIndicator(),
+                    const SizedBox(height: 4),
+                    Text(l.ocrReading, key: const Key('ocr-reading')),
+                  ],
                   if (_error != null) ...[
                     const SizedBox(height: 8),
                     Text(
@@ -158,7 +223,8 @@ class _ImportPageState extends ConsumerState<ImportPage> {
                     ),
                   ],
                   if (_summary case final s?) _SummaryCard(summary: s),
-                  if (_file != null) ..._mappingSection(context, accountId),
+                  if (_file != null && _table.isNotEmpty)
+                    ..._mappingSection(context, accountId),
                   const SizedBox(height: 24),
                   const _History(),
                 ],
