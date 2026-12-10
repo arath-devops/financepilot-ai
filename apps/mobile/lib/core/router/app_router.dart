@@ -15,11 +15,14 @@ import 'package:financepilot/features/auth/presentation/pages/verify_email_page.
 import 'package:financepilot/features/budgets/presentation/pages/budgets_page.dart';
 import 'package:financepilot/features/categorization/presentation/pages/categorization_page.dart';
 import 'package:financepilot/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:financepilot/features/debts/presentation/pages/debts_page.dart';
+import 'package:financepilot/features/goals/presentation/pages/goals_page.dart';
 import 'package:financepilot/features/household/presentation/pages/accept_invite_page.dart';
 import 'package:financepilot/features/household/presentation/pages/household_page.dart';
 import 'package:financepilot/features/imports/presentation/pages/import_page.dart';
 import 'package:financepilot/features/rules/presentation/pages/rules_page.dart';
 import 'package:financepilot/features/settings/presentation/pages/more_page.dart';
+import 'package:financepilot/features/subscriptions/presentation/pages/subscriptions_page.dart';
 import 'package:financepilot/features/transactions/presentation/pages/transaction_form_page.dart';
 import 'package:financepilot/features/transactions/presentation/pages/transactions_page.dart';
 import 'package:go_router/go_router.dart';
@@ -137,6 +140,12 @@ GoRouter appRouter(Ref ref) {
                     builder: (_, _) => const BudgetsPage(),
                   ),
                   GoRoute(path: 'rules', builder: (_, _) => const RulesPage()),
+                  GoRoute(
+                    path: 'subscriptions',
+                    builder: (_, _) => const SubscriptionsPage(),
+                  ),
+                  GoRoute(path: 'debts', builder: (_, _) => const DebtsPage()),
+                  GoRoute(path: 'goals', builder: (_, _) => const GoalsPage()),
                   GoRoute(
                     path: 'accounts',
                     builder: (_, _) => const AccountsPage(),

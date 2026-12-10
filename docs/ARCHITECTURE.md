@@ -28,7 +28,7 @@ docs/                      Estos documentos
   - `data`: `Supabase<F>Repository` y `Unavailable<F>Repository` (sin backend configurado).
   - `presentation/controllers`: providers.
 - **Funcionalidades:** auth, household, accounts, transactions, imports, categorization, dashboard,
-  budgets, alerts, rules (reglas e insights), settings.
+  budgets, alerts, rules (reglas e insights), subscriptions, debts, goals, settings.
 - **UI:** `material_ui`, gráficas con `fl_chart`, textos en `lib/l10n/app_{es,en,pt}.arb`.
 - **Dinero:** `core/money` (`Currency`, `formatMoney`, `parseAmount`).
 - **Pruebas:** widget tests con repositorios falsos en `test/helpers/` y `pumpApp`.
@@ -83,9 +83,9 @@ son una regla más. Detalle en DATABASE.md.
 | 7 | Categorización que aprende | hecho |
 | 8 | Dashboard | hecho |
 | 9 | Presupuestos y alertas | hecho |
-| 9b | Motor de reglas financieras | en revisión |
-| 10 | Suscripciones, duplicados y sospechosos | pendiente |
-| 11 | Deudas y metas | pendiente |
+| 9b | Motor de reglas financieras | hecho |
+| 10 | Suscripciones, duplicados y sospechosos | hecho |
+| 11 | Deudas y metas | hecho |
 | 12 | Forecast y score | pendiente |
 | 13 | Copiloto | pendiente |
 | 14 | Reportes | pendiente |
