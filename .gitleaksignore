@@ -1,0 +1,3 @@
+# Falsos positivos revisados a mano. Formato: commit:archivo:regla:línea
+# Etiqueta PEM de una llave RSA que la prueba de FCM genera al vuelo (no es una llave real).
+60344df4fb4b03ce01526638c6c62e723a43ed78:supabase/functions/dispatch-alerts/handler_test.ts:private-key:181
