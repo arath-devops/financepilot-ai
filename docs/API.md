@@ -17,6 +17,7 @@ Todas exigen sesión (`authenticated`) salvo que se indique.
 | `categorization_stats(p_household)` | jsonb | Cómo se categorizó cada movimiento |
 | `dashboard(p_household, p_from, p_to, p_member=null, p_currency=null)` | jsonb | KPIs y series del inicio (periodo ≤ 731 días) |
 | `budget_status(p_household, p_on=current_date)` | jsonb[] | Presupuestos con gasto, restante, ritmo y estado |
+| `preview_rule(p_rule, p_on=current_date)` | jsonb[] | Qué haría una regla hoy, sin guardar nada |
 | `fx_rate(p_from, p_to, p_date)` | numeric | Tipo de cambio vigente a una fecha |
 | `admin_stats()` | jsonb | Métricas globales (solo `app_role = admin`) |
 
@@ -34,6 +35,17 @@ by_category[], category_compare[≤6], daily[], yearly[12]}`
 `{id, category_id, slug, name, icon, color, member_id, period, amount, currency, thresholds,
 rollover, from, to, spent, carried, available, remaining, ratio, projected, days_left,
 status: ok|warning|over}`. Ordenados del más agotado al menos.
+
+### `preview_rule` (cada elemento)
+
+`{subject, value, limit, matched, title, body, severity, data}`. Solo muestra lo que quien llama
+puede ver (no incluye cuentas, metas ni gasto privado de otros).
+
+### Reglas (tabla `financial_rules`)
+
+Se crean, editan, encienden o apagan directo con el cliente (RLS). Al guardarse se evalúan al momento.
+Columnas editables: `name, description, params, operator, threshold, action, severity,
+title_template, body_template, enabled`. Detalle de métricas en [DATABASE.md](DATABASE.md).
 
 ## Edge Functions (`/functions/v1/<nombre>`)
 
@@ -56,3 +68,4 @@ status: ok|warning|over}`. Ordenados del más agotado al menos.
 |---|---|---|
 | `fx-sync` | `30 12,19 * * 1-5` | `fx-sync` |
 | `dispatch-alerts` | `*/5 * * * *` | `dispatch-alerts` |
+| `evaluate-rules` | `0 13 * * *` | SQL `private.evaluate_all_rules()` |

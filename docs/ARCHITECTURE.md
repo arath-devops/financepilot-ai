@@ -28,7 +28,7 @@ docs/                      Estos documentos
   - `data`: `Supabase<F>Repository` y `Unavailable<F>Repository` (sin backend configurado).
   - `presentation/controllers`: providers.
 - **Funcionalidades:** auth, household, accounts, transactions, imports, categorization, dashboard,
-  budgets, alerts, settings.
+  budgets, alerts, settings. (Pantalla de reglas e insights: pendiente.)
 - **UI:** `material_ui`, gráficas con `fl_chart`, textos en `lib/l10n/app_{es,en,pt}.arb`.
 - **Dinero:** `core/money` (`Currency`, `formatMoney`, `parseAmount`).
 - **Pruebas:** widget tests con repositorios falsos en `test/helpers/` y `pumpApp`.
@@ -46,6 +46,10 @@ docs/                      Estos documentos
 **IA:** `_shared/ai/llm.ts` define `LlmProvider` con `OpenAiProvider` (modelo por defecto
 `gpt-6-luna`, salida JSON estricta) y `FallbackProvider`; listo para sumar Claude o Gemini. Antes de
 enviar datos se enmascara información personal (`maskPii`) y cada llamada se registra en `ai_usage`.
+
+**Motor de reglas:** reglas *condición → acción* en `financial_rules`, evaluadas en SQL por triggers
+y un job diario. Generan alertas, recomendaciones o insights sin repetir. Los avisos de presupuesto
+son una regla más. Detalle en DATABASE.md.
 
 **OCR:** Azure Document Intelligence (modelo de layout) desde `ocr-statement`.
 
@@ -78,7 +82,8 @@ enviar datos se enmascara información personal (`maskPii`) y cada llamada se re
 | 6 | OCR PDF e imagen | hecho |
 | 7 | Categorización que aprende | hecho |
 | 8 | Dashboard | hecho |
-| 9 | Presupuestos y alertas | en revisión |
+| 9 | Presupuestos y alertas | hecho |
+| 9b | Motor de reglas financieras | en revisión |
 | 10 | Suscripciones, duplicados y sospechosos | pendiente |
 | 11 | Deudas y metas | pendiente |
 | 12 | Forecast y score | pendiente |

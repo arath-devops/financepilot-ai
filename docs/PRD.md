@@ -38,7 +38,8 @@ inglés y portugués.
 | OCR | PDF o foto del estado de cuenta → misma vista previa | 6 | hecho |
 | Categorías | Reglas aprendidas, diccionario de comercios MX, IA para el resto | 7 | hecho |
 | Dashboard | 8 KPIs y 7 gráficas con filtros de periodo, persona y moneda | 8 | hecho |
-| Presupuestos | Topes por categoría, ritmo, rollover; avisos 80/90/100 %; push | 9 | en revisión |
+| Presupuestos | Topes por categoría, ritmo, rollover; avisos 80/90/100 %; push | 9 | hecho |
+| Reglas | Motor *condición → acción*: alertas, recomendaciones e insights configurables por hogar o persona | 9b | en revisión |
 | Suscripciones | Detectar cargos recurrentes, duplicados y sospechosos | 10 | pendiente |
 | Deudas y metas | Plan de pago de deudas, metas de ahorro con aportaciones | 11 | pendiente |
 | Forecast y score | Proyección de saldo (3 escenarios) y score financiero | 12 | pendiente |
@@ -52,7 +53,7 @@ inglés y portugués.
 - Registrar los celulares en Firebase para recibir push (el servidor ya envía). Requiere crear el
   proyecto de Firebase.
 - Preferencias de notificación en la app (la tabla ya existe).
-- Avisos de saldo bajo (`accounts.low_balance_threshold` ya existe).
+- Pantalla para ver y editar reglas, y para mostrar recomendaciones e insights (el servidor ya los genera).
 
 ## Fuera de alcance por ahora
 
