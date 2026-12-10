@@ -29,8 +29,11 @@ docs/                      Estos documentos
   - `presentation/controllers`: providers.
 - **Funcionalidades:** auth, household, accounts, transactions, imports, categorization, dashboard,
   budgets, alerts, rules (reglas e insights), subscriptions, debts, goals, forecast (proyección y
-  score), copilot, settings.
+  score), copilot, reports, settings.
 - **UI:** `material_ui`, gráficas con `fl_chart`, textos en `lib/l10n/app_{es,en,pt}.arb`.
+- **Reportes:** `features/reports` arma PDF (`pdf`), Excel (`excel`) y CSV (`csv`) en el dispositivo
+  con el RPC `dashboard` del mes y sus movimientos (`v_transactions`, RLS), y los guarda con
+  `FilePicker.saveFile` (descarga en web). El CSV lleva BOM y neutraliza fórmulas (`=`, `+`, `-`, `@`).
 - **Dinero:** `core/money` (`Currency`, `formatMoney`, `parseAmount`).
 - **Pruebas:** widget tests con repositorios falsos en `test/helpers/` y `pumpApp`.
 
@@ -89,7 +92,7 @@ son una regla más. Detalle en DATABASE.md.
 | 11 | Deudas y metas | hecho |
 | 12 | Forecast y score | hecho |
 | 13 | Copiloto | hecho |
-| 14 | Reportes | pendiente |
+| 14 | Reportes | hecho |
 | 15 | Admin y auditoría | pendiente |
 | 16 | Endurecimiento y lanzamiento | pendiente |
 
