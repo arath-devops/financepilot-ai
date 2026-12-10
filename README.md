@@ -103,6 +103,17 @@ curl -X POST http://127.0.0.1:54321/functions/v1/fx-sync -H "x-fx-sync-secret: <
   borrar una borra la otra. Entre monedas distintas se puede indicar el monto recibido.
 - La lista lee `v_transactions` (respeta cuentas privadas) con paginación de 50 en 50.
 
+## Importación CSV / XLSX
+
+- La app lee el archivo en el dispositivo (`features/imports/domain/statement_parser.dart`): detecta
+  la fila de encabezados, las columnas de fecha, descripción e importe (o cargo/abono), fechas
+  `dd/mm/aaaa`, `aaaa-mm-dd` o `15/ENE/2026`, y archivos en UTF-8 o Latin-1. El usuario confirma el
+  mapeo con una vista previa.
+- El archivo original se guarda en `statements/<household_id>/…` y las filas van a
+  `import_transactions`, que omite duplicados con una huella por cuenta, fecha, importe y
+  descripción, y aplica las categorías aprendidas. Reimportar el mismo archivo no duplica nada.
+- Importar no cambia el saldo declarado de la cuenta.
+
 ## Calidad
 
 ```bash

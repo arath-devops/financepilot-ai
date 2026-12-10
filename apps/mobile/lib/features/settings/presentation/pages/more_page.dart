@@ -38,6 +38,12 @@ class MorePage extends ConsumerWidget {
             subtitle: Text(l.accountsSubtitle),
             onTap: () => context.go(Routes.accounts),
           ),
+          ListTile(
+            leading: const Icon(Icons.upload_file),
+            title: Text(l.importTitle),
+            subtitle: Text(l.importSubtitle),
+            onTap: () => context.go(Routes.import),
+          ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.logout),

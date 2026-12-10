@@ -266,5 +266,71 @@
   "transferReadOnly": "Las transferencias no se editan; elimínala y créala de nuevo.",
   "transactionNotFound": "El movimiento ya no existe.",
   "today": "Hoy",
-  "yesterday": "Ayer"
+  "yesterday": "Ayer",
+  "importTitle": "Importar movimientos",
+  "importSubtitle": "Desde CSV o Excel de tu banco",
+  "importIntro": "Descarga los movimientos de tu banca en línea en CSV o Excel y súbelos aquí. Revisaremos las columnas antes de guardar nada.",
+  "importAccount": "Cuenta destino",
+  "chooseFile": "Elegir archivo",
+  "importUnsupported": "Formato no soportado. Usa CSV o XLSX.",
+  "importUnreadable": "No pudimos leer el archivo.",
+  "columnsTitle": "Columnas",
+  "colDate": "Fecha",
+  "colDescription": "Descripción",
+  "colAmount": "Importe (con signo)",
+  "colDebit": "Cargo / retiro",
+  "colCredit": "Abono / depósito",
+  "colNone": "—",
+  "chargesPositive": "Los cargos vienen en positivo (tarjeta de crédito)",
+  "monthFirst": "Fechas con el mes primero (MM/DD)",
+  "previewTitle": "Vista previa",
+  "previewCounts": "{rows} movimientos listos · {skipped} filas ignoradas",
+  "@previewCounts": {
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "mappingIncomplete": "Elige al menos fecha, descripción y un importe.",
+  "importRows": "Importar {count} movimientos",
+  "@importRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDone": "Importación lista",
+  "importResult": "{imported} nuevos · {duplicates} duplicados omitidos · {invalid} inválidos",
+  "@importResult": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "duplicates": {
+        "type": "int"
+      },
+      "invalid": {
+        "type": "int"
+      }
+    }
+  },
+  "importBalanceNote": "El saldo de la cuenta no cambia con la importación; ajústalo en Cuentas si hace falta.",
+  "importAnother": "Importar otro archivo",
+  "importHistory": "Importaciones recientes",
+  "importJobLine": "{imported} importados · {duplicates} duplicados",
+  "@importJobLine": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "duplicates": {
+        "type": "int"
+      }
+    }
+  }
 }

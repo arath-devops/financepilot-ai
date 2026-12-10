@@ -14,6 +14,7 @@ abstract final class Routes {
   static const more = '/more';
   static const household = '/more/household';
   static const accounts = '/more/accounts';
+  static const import = '/more/import';
   static const newAccount = '/more/accounts/new';
   static String editAccount(String id) => '/more/accounts/$id';
 
