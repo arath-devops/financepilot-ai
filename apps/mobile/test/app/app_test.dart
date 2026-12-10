@@ -49,7 +49,7 @@ void main() {
     final auth = FakeAuthRepository(
       const Authenticated(FakeAuthRepository.user),
     );
-    await pumpApp(tester, auth);
+    await pumpApp(tester, auth, size: const Size(400, 1200));
     await tester.tap(find.text('Más'));
     await tester.pumpAndSettle();
     expect(find.text('ana@test.mx'), findsOneWidget);

@@ -589,5 +589,26 @@
         "type": "String"
       }
     }
-  }
+  },
+  "subscriptionsTitle": "Suscripciones",
+  "subscriptionsSubtitle": "Cargos recurrentes que encontramos en tus movimientos",
+  "subscriptionsEmpty": "Aún no encontramos cargos recurrentes. Aparecen solos cuando un comercio te cobra 3 veces con regularidad en una cuenta compartida.",
+  "subscriptionsYearlyTotal": "Te cuestan al año",
+  "subscriptionNext": "Próximo cargo: {date}",
+  "@subscriptionNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionWeekly": "Semanal",
+  "subscriptionBiweekly": "Quincenal",
+  "subscriptionMonthly": "Mensual",
+  "subscriptionQuarterly": "Trimestral",
+  "subscriptionYearly": "Anual",
+  "subscriptionActive": "Activa",
+  "subscriptionPaused": "Pausada",
+  "subscriptionCancelled": "Cancelada",
+  "subscriptionIgnored": "No es suscripción"
 }

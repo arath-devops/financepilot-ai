@@ -57,6 +57,12 @@ class MorePage extends ConsumerWidget {
             onTap: () => context.go(Routes.rules),
           ),
           ListTile(
+            leading: const Icon(Icons.autorenew),
+            title: Text(l.subscriptionsTitle),
+            subtitle: Text(l.subscriptionsSubtitle),
+            onTap: () => context.go(Routes.subscriptions),
+          ),
+          ListTile(
             leading: const Icon(Icons.auto_awesome_outlined),
             title: Text(l.categorizationTitle),
             subtitle: Text(l.categorizationSubtitle),

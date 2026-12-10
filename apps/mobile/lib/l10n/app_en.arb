@@ -328,5 +328,19 @@
   "ruleMetricSavingsRate": "Savings rate",
   "ruleActionAlert": "Alert",
   "ruleActionRecommendation": "Recommendation",
-  "ruleActionInsight": "Insight"
+  "ruleActionInsight": "Insight",
+  "subscriptionsTitle": "Subscriptions",
+  "subscriptionsSubtitle": "Recurring charges we found in your transactions",
+  "subscriptionsEmpty": "No recurring charges yet. They show up on their own when a merchant charges a shared account 3 times on a regular schedule.",
+  "subscriptionsYearlyTotal": "Yearly cost",
+  "subscriptionNext": "Next charge: {date}",
+  "subscriptionWeekly": "Weekly",
+  "subscriptionBiweekly": "Every two weeks",
+  "subscriptionMonthly": "Monthly",
+  "subscriptionQuarterly": "Quarterly",
+  "subscriptionYearly": "Yearly",
+  "subscriptionActive": "Active",
+  "subscriptionPaused": "Paused",
+  "subscriptionCancelled": "Cancelled",
+  "subscriptionIgnored": "Not a subscription"
 }

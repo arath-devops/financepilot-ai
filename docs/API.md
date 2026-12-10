@@ -49,6 +49,12 @@ title_template, body_template, enabled`. Detalle de métricas en [DATABASE.md](D
 La app (`features/rules`) edita `name, operator, threshold, action, enabled` y no cambia la métrica
 de una regla guardada. Muestra el umbral en % para las métricas de razón (0.3 = 30 %).
 
+### Suscripciones (tabla `subscriptions`)
+
+Las crea el servidor al detectar cargos recurrentes. La app las lee directo (RLS) ordenadas por
+`annual_cost` y solo cambia `status` (`active`, `paused`, `cancelled`, `ignored`). Una `ignored` ya
+no se actualiza. Detalle en [DATABASE.md](DATABASE.md).
+
 ## Edge Functions (`/functions/v1/<nombre>`)
 
 | Función | Quién la llama | Auth | Entrada → salida | Secretos |
@@ -71,3 +77,4 @@ de una regla guardada. Muestra el umbral en % para las métricas de razón (0.3 
 | `fx-sync` | `30 12,19 * * 1-5` | `fx-sync` |
 | `dispatch-alerts` | `*/5 * * * *` | `dispatch-alerts` |
 | `evaluate-rules` | `0 13 * * *` | SQL `private.evaluate_all_rules()` |
+| `subscription-reminders` | `5 13 * * *` | SQL `private.subscription_reminders()` |

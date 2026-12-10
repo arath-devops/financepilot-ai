@@ -40,7 +40,7 @@ inglés y portugués.
 | Dashboard | 8 KPIs y 7 gráficas con filtros de periodo, persona y moneda | 8 | hecho |
 | Presupuestos | Topes por categoría, ritmo, rollover; avisos 80/90/100 %; push | 9 | hecho |
 | Reglas | Motor *condición → acción*: alertas, recomendaciones e insights configurables por hogar o persona; pantalla en Más → Reglas y recomendaciones | 9b | hecho |
-| Suscripciones | Detectar cargos recurrentes, duplicados y sospechosos | 10 | pendiente |
+| Suscripciones | Detectar cargos recurrentes, duplicados y sospechosos; avisos de alza y de próximo cargo; pantalla en Más → Suscripciones | 10 | hecho |
 | Deudas y metas | Plan de pago de deudas, metas de ahorro con aportaciones | 11 | pendiente |
 | Forecast y score | Proyección de saldo (3 escenarios) y score financiero | 12 | pendiente |
 | Copiloto | Chat con IA sobre las finanzas del hogar | 13 | pendiente |
@@ -55,6 +55,9 @@ inglés y portugués.
 - Preferencias de notificación en la app (la tabla ya existe).
 - Reglas en la app: aún no se editan `params` (categoría, presupuesto, meta o cuenta concreta), textos
   propios, severidad ni reglas personales; la app crea reglas del hogar y respeta lo demás al editar.
+
+- Suscripciones: solo se detectan en cuentas compartidas, con 3 cargos regulares; aún no se crean a
+  mano ni se marcan como canceladas solas cuando dejan de cobrar.
 
 ## Fuera de alcance por ahora
 
