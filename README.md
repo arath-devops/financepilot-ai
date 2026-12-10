@@ -22,10 +22,12 @@ para el backend.
   no se duplica nada.
 - **Leer un PDF o una foto del estado de cuenta**. La app sube el archivo, un servicio de lectura
   de documentos saca la tabla de movimientos y tú la revisas con la misma vista previa de siempre.
-- **Dejar que la app categorice por ti** *(en curso, fase 7)*. Reconoce cientos de comercios
-  mexicanos, aprende de cada corrección que haces y, lo que no conoce, se lo pregunta a la IA.
+- **Dejar que la app categorice por ti**. Reconoce cientos de comercios mexicanos, aprende de cada
+  corrección que haces y, lo que no conoce, se lo pregunta a la IA.
+- **Ver cómo vas de un vistazo** *(en curso, fase 8)*. El inicio te muestra tu saldo, lo que entró
+  y salió, cuánto ahorraste y siete gráficas para entender a dónde se va el dinero.
 
-Lo que viene después (dashboard, presupuestos, metas, el copiloto con IA…) está en el
+Lo que viene después (presupuestos, metas, el copiloto con IA…) está en el
 [plan de fases](docs/ARCHITECTURE.md).
 
 ## Cómo está organizado
@@ -192,6 +194,36 @@ supabase functions deploy categorize
 Cada llamada queda registrada en `ai_usage` (tokens, costo estimado y si salió bien), para que
 siempre sepas cuánto estás gastando. El código de la IA vive en `supabase/functions/_shared/ai`
 y está pensado para sumar Claude o Gemini después sin tocar la app.
+
+## Tu dashboard
+
+Al abrir la app llegas a un resumen de cómo van tus finanzas. Arriba eliges el periodo (este mes,
+el mes pasado, los últimos tres meses o lo que va del año), si quieres ver todo el hogar o solo las
+cuentas de una persona, y en qué moneda quieres los números.
+
+Las tarjetas de arriba responden las preguntas de siempre:
+
+- **Saldo disponible**: lo que tienes en débito, ahorro, efectivo y monederos.
+- **Ingresos y gastos** del periodo, comparados con el periodo anterior. Las transferencias entre
+  tus propias cuentas no cuentan como gasto ni como ingreso.
+- **Ahorro**: lo que te quedó (ingresos menos gastos) y qué porcentaje de tus ingresos fue.
+- **Flujo de caja**: cuánto dinero entró o salió de tus cuentas líquidas, contando transferencias.
+- **Patrimonio, deudas e inversiones**: lo que tienes menos lo que debes, convertido con el tipo de
+  cambio del día.
+
+Debajo hay siete gráficas: ingresos contra gastos de los últimos doce meses, en qué categorías se
+fue el dinero y, en pestañas, cómo ha cambiado tu patrimonio, tu flujo de caja, cada categoría
+contra el periodo anterior, este año contra el pasado y tu ritmo de gasto día a día. El periodo
+anterior siempre aparece en gris o punteado para que no se confunda con el actual.
+
+Un detalle honesto: la curva de patrimonio se reconstruye hacia atrás a partir de tus saldos de hoy
+y de los movimientos registrados, así que es una estimación. Si faltan movimientos viejos, la curva
+lo reflejará.
+
+Todos los números salen de una sola función de la base de datos, `dashboard`, que respeta los mismos
+permisos que el resto de la app: nadie ve números de otro hogar ni de cuentas privadas ajenas. El
+score financiero, las alertas, los presupuestos y los consejos de la IA llegarán al dashboard en las
+siguientes fases.
 
 ## Calidad
 

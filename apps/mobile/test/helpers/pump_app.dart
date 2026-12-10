@@ -4,6 +4,7 @@ import 'package:financepilot/core/config/config_provider.dart';
 import 'package:financepilot/core/router/app_router.dart';
 import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
 import 'package:financepilot/features/auth/presentation/controllers/auth_providers.dart';
+import 'package:financepilot/features/dashboard/presentation/controllers/dashboard_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
 import 'package:financepilot/features/transactions/presentation/controllers/transactions_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'fake_account_repository.dart';
 import 'fake_auth_repository.dart';
+import 'fake_dashboard_repository.dart';
 import 'fake_household_repository.dart';
 import 'fake_transaction_repository.dart';
 
@@ -29,6 +31,7 @@ Future<void> pumpApp(
   FakeHouseholdRepository? households,
   FakeAccountRepository? accounts,
   FakeTransactionRepository? transactions,
+  FakeDashboardRepository? dashboard,
   String? location,
   List<Override> extraOverrides = const [],
 }) async {
@@ -49,6 +52,10 @@ Future<void> pumpApp(
         transactionRepositoryProvider.overrideWithValue(
           transactions ?? FakeTransactionRepository(),
         ),
+        dashboardRepositoryProvider.overrideWithValue(
+          dashboard ?? FakeDashboardRepository(),
+        ),
+        clockProvider.overrideWithValue(() => DateTime(2026, 11, 30, 15)),
         ...extraOverrides,
       ],
       child: const FinancePilotApp(),

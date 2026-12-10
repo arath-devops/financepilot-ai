@@ -421,5 +421,48 @@
       }
     }
   },
-  "ruleDeleted": "Listo, ya no aplicaremos esa regla."
+  "ruleDeleted": "Listo, ya no aplicaremos esa regla.",
+  "periodThisMonth": "Este mes",
+  "periodLastMonth": "Mes pasado",
+  "periodLast3Months": "Últimos 3 meses",
+  "periodThisYear": "Este año",
+  "wholeHousehold": "Todo el hogar",
+  "kpiBalance": "Disponible",
+  "kpiIncome": "Ingresos",
+  "kpiExpense": "Gastos",
+  "kpiSavings": "Ahorro",
+  "kpiSavingsRate": "Guardaste el {percent} % de lo que entró",
+  "@kpiSavingsRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiCashFlow": "Flujo de caja",
+  "kpiCashFlowHint": "Incluye pagos de tarjeta",
+  "kpiNetWorth": "Patrimonio neto",
+  "kpiDebts": "Deudas",
+  "kpiInvestments": "Inversiones",
+  "kpiVsPrevious": "{percent, plural, =0{Igual que el periodo anterior} other{{percent} % vs. el periodo anterior}}",
+  "@kpiVsPrevious": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "chartIncomeExpense": "Ingresos vs. gastos (12 meses)",
+  "chartByCategory": "¿En qué se fue el dinero?",
+  "chartNoSpending": "Todavía no hay gastos en este periodo.",
+  "chartNetWorth": "Patrimonio",
+  "chartNetWorthNote": "Estimado a partir de tus saldos de hoy y lo que entró y salió cada mes.",
+  "chartCashFlow": "Flujo de caja",
+  "chartMonthCompare": "Vs. periodo anterior",
+  "chartYearCompare": "Vs. año pasado",
+  "chartSpendingTrend": "Ritmo de gasto",
+  "cashIn": "Entró más de lo que salió",
+  "cashOut": "Salió más de lo que entró",
+  "periodCurrent": "Este periodo",
+  "periodPrevious": "Periodo anterior"
 }
