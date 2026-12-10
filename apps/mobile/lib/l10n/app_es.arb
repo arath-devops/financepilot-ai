@@ -464,5 +464,96 @@
   "cashIn": "Entró más de lo que salió",
   "cashOut": "Salió más de lo que entró",
   "periodCurrent": "Este periodo",
-  "periodPrevious": "Periodo anterior"
+  "periodPrevious": "Periodo anterior",
+  "budgetsTitle": "Presupuestos",
+  "budgetsSubtitle": "Ponle tope a lo que gastas por categoría",
+  "budgetsEmpty": "Aún no tienes presupuestos. Crea uno y la app te avisará antes de que te pases.",
+  "budgetNew": "Nuevo presupuesto",
+  "budgetEdit": "Editar presupuesto",
+  "budgetCategory": "Categoría",
+  "budgetAmount": "Tope",
+  "budgetAmountInvalid": "Escribe un monto mayor a cero",
+  "budgetWeekly": "Por semana",
+  "budgetMonthly": "Por mes",
+  "budgetYearly": "Por año",
+  "budgetFor": "Para",
+  "budgetRollover": "Pasar lo que sobre al siguiente periodo",
+  "budgetSpentOf": "{spent} de {total}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLeft": "Te quedan {amount}",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "Te pasaste por {amount}",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetTrending": "A este ritmo cerrarás en {amount}",
+  "@budgetTrending": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetCarried": "Incluye {amount} que sobraron",
+  "@budgetCarried": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDuplicate": "Ya hay un presupuesto para esa categoría, persona y periodo.",
+  "budgetDeleteConfirm": "¿Borrar el presupuesto de {name}? Los avisos que ya llegaron se quedan.",
+  "@budgetDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSaved": "Presupuesto guardado",
+  "budgetFailed": "No pudimos guardar el presupuesto. Intenta de nuevo.",
+  "budgetHealthOk": "Vas bien",
+  "budgetHealthWarning": "Cerca del tope",
+  "budgetHealthOver": "Sobre el tope",
+  "budgetAlertsHint": "Te avisamos al llegar al 80 %, al 90 % y al 100 %.",
+  "seeAll": "Ver todos",
+  "alertsTitle": "Avisos",
+  "alertsEmpty": "Todo en orden. Aquí aparecerán los avisos de tus presupuestos.",
+  "alertsMarkAllRead": "Marcar todo como leído",
+  "alertsUnread": "{count, plural, =0{Avisos} =1{1 aviso sin leer} other{{count} avisos sin leer}}",
+  "@alertsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetDaysLeft": "{count, plural, =0{Último día} =1{Queda 1 día} other{Quedan {count} días}}",
+  "@budgetDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -24,10 +24,12 @@ para el backend.
   de documentos saca la tabla de movimientos y tú la revisas con la misma vista previa de siempre.
 - **Dejar que la app categorice por ti**. Reconoce cientos de comercios mexicanos, aprende de cada
   corrección que haces y, lo que no conoce, se lo pregunta a la IA.
-- **Ver cómo vas de un vistazo** *(en curso, fase 8)*. El inicio te muestra tu saldo, lo que entró
-  y salió, cuánto ahorraste y siete gráficas para entender a dónde se va el dinero.
+- **Ver cómo vas de un vistazo**. El inicio te muestra tu saldo, lo que entró y salió, cuánto
+  ahorraste y siete gráficas para entender a dónde se va el dinero.
+- **Ponerle tope a tus gastos** *(en curso, fase 9)*. Creas presupuestos por categoría y la app te
+  avisa antes de que te pases.
 
-Lo que viene después (presupuestos, metas, el copiloto con IA…) está en el
+Lo que viene después (suscripciones, metas, el copiloto con IA…) está en el
 [plan de fases](docs/ARCHITECTURE.md).
 
 ## Cómo está organizado
@@ -224,6 +226,56 @@ Todos los números salen de una sola función de la base de datos, `dashboard`, 
 permisos que el resto de la app: nadie ve números de otro hogar ni de cuentas privadas ajenas. El
 score financiero, las alertas, los presupuestos y los consejos de la IA llegarán al dashboard en las
 siguientes fases.
+
+## Presupuestos y avisos
+
+Un presupuesto es un tope para una categoría: "no quiero gastar más de $4,000 al mes en comida".
+Lo creas en Más → Presupuestos, y puedes hacerlo por semana, por mes o por año, para todo el hogar
+o solo para una persona. Lo que gastes en subcategorías también cuenta (por ejemplo, Café dentro de
+Alimentación).
+
+Cada presupuesto te dice cuánto llevas, cuánto te queda y, si vas muy rápido, en cuánto cerrarías
+el periodo a ese ritmo. Si activas *pasar lo que sobre*, lo que no gastaste el periodo anterior se
+suma al siguiente. En el inicio verás los tres presupuestos más apretados.
+
+La app te avisa al llegar al 80 %, al 90 % y al 100 %. Para no llenarte de avisos:
+
+- Cada aviso llega una sola vez por periodo.
+- Si de golpe pasas de 50 % a 120 % (por ejemplo, al importar un estado de cuenta), recibes un solo
+  aviso, el más alto.
+- Importar movimientos de meses anteriores no despierta a nadie: solo cuenta el periodo en curso.
+
+Los avisos aparecen en la campanita del inicio. Los de un presupuesto del hogar los ve todo el
+hogar; los de un presupuesto personal, solo esa persona.
+
+Sobre privacidad: un presupuesto del hogar solo cuenta cuentas compartidas. Uno personal cuenta
+también las cuentas privadas de esa persona, pero esas cifras solo las ve ella.
+
+### Avisos en el celular (push)
+
+La función `dispatch-alerts` manda los avisos nuevos como notificación push con Firebase Cloud
+Messaging. Corre sola cada 5 minutos, respeta si alguien apagó ese tipo de aviso y sus horas de
+silencio (en su zona horaria), y borra los dispositivos que ya no existen. Para activarla:
+
+| Variable | Para qué sirve |
+|---|---|
+| `DISPATCH_ALERTS_SECRET` | Contraseña compartida con el programador de tareas |
+| `FCM_SERVICE_ACCOUNT` | El JSON de la cuenta de servicio de Firebase (con permiso para enviar mensajes) |
+
+```bash
+supabase secrets set DISPATCH_ALERTS_SECRET=<secreto> FCM_SERVICE_ACCOUNT="$(cat cuenta-servicio.json)"
+supabase functions deploy dispatch-alerts
+```
+
+Y en el editor SQL (la `project_url` ya la diste para los tipos de cambio):
+
+```sql
+select vault.create_secret('<el mismo DISPATCH_ALERTS_SECRET>', 'dispatch_alerts_secret');
+```
+
+Mientras no tenga la cuenta de servicio, la función responde que el push no está configurado y los
+avisos siguen apareciendo dentro de la app. Falta un paso del lado de la app: registrar cada celular
+en Firebase. Lo haremos en cuanto exista el proyecto de Firebase.
 
 ## Calidad
 
