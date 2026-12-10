@@ -142,6 +142,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
         description: _description.text,
         categoryId: _categoryId,
         notes: _notes.text,
+        categoryEdited: !_editing || _categoryId != widget.initial!.categoryId,
       );
       return _editing
           ? repo.update(widget.initial!.id, draft)
@@ -359,7 +360,11 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
                     initialValue: categories.any((c) => c.id == _categoryId)
                         ? _categoryId
                         : null,
-                    decoration: InputDecoration(labelText: l.filterCategory),
+                    decoration: InputDecoration(
+                      labelText: l.filterCategory,
+                      helperText: _editing ? l.categoryLearnHint : null,
+                      helperMaxLines: 2,
+                    ),
                     items: [
                       DropdownMenuItem(child: Text(l.noCategory)),
                       for (final c in categories)

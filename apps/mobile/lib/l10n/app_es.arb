@@ -336,5 +336,90 @@
         "type": "int"
       }
     }
-  }
+  },
+  "filterUncategorized": "Sin categoría",
+  "categoryLearnHint": "Si cambias la categoría, la app lo recuerda para los demás cargos de este comercio.",
+  "categorizationTitle": "Categorías inteligentes",
+  "categorizationSubtitle": "Lo que la app aprendió de tus movimientos",
+  "categorizationEmpty": "Todavía no hay movimientos. En cuanto registres o importes algunos, aquí verás cuánto se ordena solo.",
+  "categorizationShare": "La app categorizó sola el {percent} % de tus movimientos",
+  "@categorizationShare": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "categorizationBreakdown": "Por lo que le enseñaste: {rule} · Por nombre del comercio: {keyword} · Con IA: {ai} · Elegidos por ti: {user}",
+  "@categorizationBreakdown": {
+    "placeholders": {
+      "rule": {
+        "type": "int"
+      },
+      "keyword": {
+        "type": "int"
+      },
+      "ai": {
+        "type": "int"
+      },
+      "user": {
+        "type": "int"
+      }
+    }
+  },
+  "categorizationPending": "Faltan {pending} por categorizar y {review} esperan que les eches un ojo.",
+  "@categorizationPending": {
+    "placeholders": {
+      "pending": {
+        "type": "int"
+      },
+      "review": {
+        "type": "int"
+      }
+    }
+  },
+  "runAi": "Categorizar con IA",
+  "reviewPending": "Ver los que faltan",
+  "aiResult": "Listo: {categorized} quedaron categorizados y {review} necesitan tu revisión.",
+  "@aiResult": {
+    "placeholders": {
+      "categorized": {
+        "type": "int"
+      },
+      "review": {
+        "type": "int"
+      }
+    }
+  },
+  "aiUnavailable": "La categorización con IA aún no está configurada en el servidor.",
+  "aiFailed": "La IA no respondió esta vez. Inténtalo de nuevo en un momento.",
+  "learnedTitle": "Lo que la app aprendió",
+  "learnedIntro": "Cada vez que corriges la categoría de un movimiento, la app lo recuerda para ese comercio. Toca uno para cambiarlo.",
+  "learnedEmpty": "Aún no le has enseñado nada. Cuando cambies la categoría de un movimiento, aparecerá aquí.",
+  "ruleHits": "{count, plural, =1{lo corregiste 1 vez} other{lo corregiste {count} veces}}",
+  "@ruleHits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleChangeTitle": "¿En qué categoría va {merchant}?",
+  "@ruleChangeTitle": {
+    "placeholders": {
+      "merchant": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleUpdated": "Listo, reacomodamos sus movimientos.",
+  "ruleDeleteConfirm": "¿Olvidar lo aprendido sobre {merchant}? Sus movimientos se quedan como están.",
+  "@ruleDeleteConfirm": {
+    "placeholders": {
+      "merchant": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleDeleted": "Listo, ya no aplicaremos esa regla."
 }

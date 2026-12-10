@@ -39,6 +39,9 @@ class SupabaseTransactionRepository implements TransactionRepository {
         .eq('household_id', householdId);
     if (filter.accountId case final id?) q = q.eq('account_id', id);
     if (filter.categoryId case final id?) q = q.eq('category_id', id);
+    if (filter.uncategorized) {
+      q = q.isFilter('category_id', null).isFilter('transfer_group', null);
+    }
     if (filter.direction case final d?) q = q.eq('direction', d.name);
     if (filter.from case final d?) q = q.gte('posted_at', dateOnly(d));
     if (filter.to case final d?) q = q.lte('posted_at', dateOnly(d));
