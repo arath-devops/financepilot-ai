@@ -28,7 +28,7 @@ docs/                      Estos documentos
   - `data`: `Supabase<F>Repository` y `Unavailable<F>Repository` (sin backend configurado).
   - `presentation/controllers`: providers.
 - **Funcionalidades:** auth, household, accounts, transactions, imports, categorization, dashboard,
-  budgets, alerts, settings. (Pantalla de reglas e insights: pendiente.)
+  budgets, alerts, rules (reglas e insights), settings.
 - **UI:** `material_ui`, gráficas con `fl_chart`, textos en `lib/l10n/app_{es,en,pt}.arb`.
 - **Dinero:** `core/money` (`Currency`, `formatMoney`, `parseAmount`).
 - **Pruebas:** widget tests con repositorios falsos en `test/helpers/` y `pumpApp`.
