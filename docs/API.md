@@ -84,11 +84,17 @@ La app llama `refresh_financial_health` al abrir Más → Proyección y score y 
 | `fx-sync` | pg_cron (L-V 12:30 y 19:00 UTC) | header `x-fx-sync-secret` | POST → `{status, source, rows}` | `FX_SYNC_SECRET`, `BANXICO_TOKEN` (opcional) |
 | `ocr-statement` | App | JWT del usuario | `{storage_path}` → `{rows: string[][], pages}` | `AZURE_DI_ENDPOINT`, `AZURE_DI_KEY` |
 | `categorize` | App | JWT del usuario | `{household_id}` → `{processed, categorized, review, more}` (lotes de 50) | `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional) |
+| `copilot` | App | JWT del usuario | `{household_id, message, conversation_id?}` → `{conversation_id, answer}` | `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional) |
 | `dispatch-alerts` | pg_cron (cada 5 min) | header `x-dispatch-secret` | POST → `{alerts, sent, deferred, failed}` | `DISPATCH_ALERTS_SECRET`, `FCM_SERVICE_ACCOUNT` |
 
-- Sin su servicio configurado, `ocr-statement`, `categorize` y `dispatch-alerts` responden **503**
+- Sin su servicio configurado, `ocr-statement`, `categorize`, `copilot` y `dispatch-alerts` responden **503**
   (`ocr_not_configured`, `ai_not_configured`, `push_not_configured`) y la app lo explica.
 - Las funciones con JWT usan el cliente del usuario: la RLS decide qué ven.
+- `copilot`: pregunta de 1 a 2000 caracteres. Arma con la sesión del usuario (RLS) un resumen del
+  hogar (`dashboard` del mes, `budget_status`, suscripciones activas, deudas, metas, último score y
+  proyección probable) y lo manda con los últimos 10 mensajes, enmascarados. Guarda pregunta y
+  respuesta en `chat_messages` (crea la conversación si no viene) y registra el uso en `ai_usage`.
+  `404 conversation_not_found` si la conversación no es de quien llama; `502 ai_failed` sin guardar.
 - pg_cron toma `project_url` y los secretos de Vault (ver README).
 
 ## Tareas programadas

@@ -423,5 +423,14 @@
   "forecastChartTitle": "Projected balance",
   "forecastBasis": "Based on {income} income and {expense} expenses per month.",
   "forecastNegative": "Heads up: at this pace your balance would hit zero on {date}.",
-  "forecastFewData": "Little data: with less than 3 months of history the forecast is approximate."
+  "forecastFewData": "Little data: with less than 3 months of history the forecast is approximate.",
+  "copilotTitle": "Ask your finances",
+  "copilotIntro": "I answer with your transactions, budgets, subscriptions, debts, goals and forecast. I only use what you can see in the app.",
+  "copilotHint": "Type your question",
+  "copilotSend": "Send",
+  "copilotNewChat": "New conversation",
+  "copilotSuggestionSpending": "What did I spend the most on this month?",
+  "copilotSuggestionSubscriptions": "How much do I pay a year in subscriptions?",
+  "copilotSuggestionBudget": "How are my budgets going?",
+  "copilotUnavailable": "The copilot isn't set up on the server yet."
 }

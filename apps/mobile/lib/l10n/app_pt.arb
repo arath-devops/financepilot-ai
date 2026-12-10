@@ -423,5 +423,14 @@
   "forecastChartTitle": "Saldo projetado",
   "forecastBasis": "Com base em renda de {income} e gastos de {expense} por mês.",
   "forecastNegative": "Atenção: neste ritmo seu saldo chegaria a zero em {date}.",
-  "forecastFewData": "Poucos dados: com menos de 3 meses de histórico a projeção é aproximada."
+  "forecastFewData": "Poucos dados: com menos de 3 meses de histórico a projeção é aproximada.",
+  "copilotTitle": "Pergunte às suas finanças",
+  "copilotIntro": "Respondo com suas movimentações, orçamentos, assinaturas, dívidas, metas e projeção. Só uso o que você pode ver no app.",
+  "copilotHint": "Escreva sua pergunta",
+  "copilotSend": "Enviar",
+  "copilotNewChat": "Nova conversa",
+  "copilotSuggestionSpending": "Com o que gastei mais este mês?",
+  "copilotSuggestionSubscriptions": "Quanto pago por ano em assinaturas?",
+  "copilotSuggestionBudget": "Como estão meus orçamentos?",
+  "copilotUnavailable": "O copiloto ainda não está configurado no servidor."
 }
