@@ -18,6 +18,7 @@ abstract final class Routes {
   static const categorization = '/more/categorization';
   static const budgets = '/more/budgets';
   static const rules = '/more/rules';
+  static const subscriptions = '/more/subscriptions';
   static const alerts = '/dashboard/alerts';
   static const newAccount = '/more/accounts/new';
   static String editAccount(String id) => '/more/accounts/$id';

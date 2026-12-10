@@ -135,6 +135,26 @@ Regla = *si `metric` `operator` `threshold` → `action`*. Vive en `financial_ru
   `savings_rate_low`.
 - `dispatch-alerts` envía por push las alertas que tienen `pushed_at` nulo (últimas 24 h).
 
+## Suscripciones, duplicados y sospechosos (fase 10)
+
+Todo por triggers en `transactions`, solo para gastos que no son transferencia:
+
+- **Duplicado** (antes de insertar): mismo monto, comercio y cuenta en ±3 días → `duplicate_of`.
+  Dos filas iguales del mismo `import_job` no cuentan (dos cafés iguales son normales).
+- **Sospechoso** (antes de insertar): más de 3× el promedio de los últimos cargos (≥ 3, máx. 12, un
+  año) de ese comercio en esa cuenta → `suspicious_score = 0.7`, `suspicious_reason = 'amount_outlier'`.
+- Ambos dejan una alerta (`duplicate_charge`, `suspicious_charge`; llave `dup:<tx>` / `sus:<tx>`) si el
+  movimiento es de los últimos 60 días. En cuenta privada le llega solo a su dueño.
+- **Suscripción** (después de insertar, una vez por hogar): 3+ cargos del mismo comercio y moneda en
+  400 días, en cuentas compartidas, sin duplicados, con todos los intervalos en el rango de una
+  frecuencia (semanal 5–9 días, quincenal 12–17, mensual 26–35, trimestral 80–100, anual 350–380) y
+  montos que no varían más de 50 %. Se guarda o actualiza en `subscriptions` (monto y fechas del
+  último cargo, `next_charge_date`). Si el último cargo subió más de 5 % → alerta
+  `subscription_price_increase` (`sub_price:<sub>:<fecha>`).
+- **Próximo cargo:** diario (`subscription-reminders`), alerta `subscription_upcoming` cuando faltan
+  3 días o menos (`sub_next:<sub>:<fecha>`).
+- `transactions.subscription_id` aún no se llena.
+
 ## Storage
 
 Bucket privado `statements` (20 MB, PDF/CSV/Excel/imagen). Ruta `<household_id>/<archivo>`; las

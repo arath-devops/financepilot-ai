@@ -328,5 +328,19 @@
   "ruleMetricSavingsRate": "Taxa de poupança",
   "ruleActionAlert": "Aviso",
   "ruleActionRecommendation": "Recomendação",
-  "ruleActionInsight": "Insight"
+  "ruleActionInsight": "Insight",
+  "subscriptionsTitle": "Assinaturas",
+  "subscriptionsSubtitle": "Cobranças recorrentes encontradas nas suas transações",
+  "subscriptionsEmpty": "Ainda não encontramos cobranças recorrentes. Elas aparecem sozinhas quando um comerciante cobra 3 vezes com regularidade em uma conta compartilhada.",
+  "subscriptionsYearlyTotal": "Custo por ano",
+  "subscriptionNext": "Próxima cobrança: {date}",
+  "subscriptionWeekly": "Semanal",
+  "subscriptionBiweekly": "Quinzenal",
+  "subscriptionMonthly": "Mensal",
+  "subscriptionQuarterly": "Trimestral",
+  "subscriptionYearly": "Anual",
+  "subscriptionActive": "Ativa",
+  "subscriptionPaused": "Pausada",
+  "subscriptionCancelled": "Cancelada",
+  "subscriptionIgnored": "Não é assinatura"
 }
