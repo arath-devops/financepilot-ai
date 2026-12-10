@@ -41,9 +41,9 @@ select throws_ok(
          tests.household_of('ana@test.mx'), (select v from ids where k = 'shared')),
   '23505', null, 'same dedupe_hash on the same account is rejected');
 
--- Aprendizaje: corregir h1 reclasifica h2 (mismo comercio normalizado)
+-- Aprendizaje: corregir h1 (que la palabra clave puso en suscripciones) reclasifica h2
 update public.transactions
-   set category_id = (select id from public.categories where slug = 'suscripciones' and household_id is null),
+   set category_id = (select id from public.categories where slug = 'entretenimiento' and household_id is null),
        category_source = 'user'
  where dedupe_hash = 'h1';
 select is((select category_source::text from public.transactions where dedupe_hash = 'h2'), 'rule', 'correction re-categorizes same merchant');

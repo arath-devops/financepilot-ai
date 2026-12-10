@@ -20,12 +20,13 @@ para el backend.
 - **Importar el estado de cuenta** del banco en CSV o Excel. Antes de guardar nada te enseñamos una
   vista previa para que confirmes que las columnas están bien, y si subes el mismo archivo dos veces
   no se duplica nada.
-- **Leer un PDF o una foto del estado de cuenta** *(en curso, fase 6)*. La app sube el archivo, un
-  servicio de lectura de documentos saca la tabla de movimientos y tú la revisas con la misma vista
-  previa de siempre.
+- **Leer un PDF o una foto del estado de cuenta**. La app sube el archivo, un servicio de lectura
+  de documentos saca la tabla de movimientos y tú la revisas con la misma vista previa de siempre.
+- **Dejar que la app categorice por ti** *(en curso, fase 7)*. Reconoce cientos de comercios
+  mexicanos, aprende de cada corrección que haces y, lo que no conoce, se lo pregunta a la IA.
 
-Lo que viene después (categorías que aprenden de ti, dashboard, presupuestos, metas, el copiloto
-con IA…) está en el [plan de fases](docs/ARCHITECTURE.md).
+Lo que viene después (dashboard, presupuestos, metas, el copiloto con IA…) está en el
+[plan de fases](docs/ARCHITECTURE.md).
 
 ## Cómo está organizado
 
@@ -160,6 +161,37 @@ supabase functions deploy ocr-statement
 Mientras no estén configuradas, la app te avisa amablemente que la lectura de PDF y fotos aún no
 está disponible, y lo demás sigue funcionando. La función descarga el archivo con los permisos de
 quien lo subió, así que nadie puede leer estados de cuenta de otro hogar.
+
+## Categorías que aprenden
+
+La idea es que casi nunca tengas que categorizar a mano. Cuando entra un movimiento sin categoría,
+la app prueba tres cosas, en este orden:
+
+1. **Lo que ya le enseñaste.** Si alguna vez corregiste la categoría de ese comercio, usa tu
+   decisión. Esto siempre gana.
+2. **El nombre del comercio.** Trae un diccionario con los comercios más comunes en México (OXXO,
+   Walmart, CFE, Telmex, Uber, Netflix, Liverpool…) que vive en la tabla `category_keywords`.
+   Si un comercio aparece seguido y no está, basta con agregarlo ahí en una migración.
+3. **La IA.** Lo que nadie reconoce se queda pendiente hasta que tocas *Categorizar con IA* en
+   Más → Categorías inteligentes. La función `categorize` manda los movimientos de 50 en 50, sin
+   números de cuenta, RFC ni correos, y solo deja que la IA elija entre tus categorías. Si no está
+   segura (menos de 60 %), el movimiento queda "por revisar" para que tú decidas.
+
+Cuando corriges una categoría, la app se acuerda: crea una regla para ese comercio y reacomoda sus
+otros movimientos, sin tocar los que tú ya elegiste a mano. En Categorías inteligentes puedes ver
+todo lo que aprendió, cambiarlo u olvidarlo.
+
+Para activar la parte de IA necesitas una llave de OpenAI:
+
+```bash
+supabase secrets set OPENAI_API_KEY=<tu-llave>
+supabase secrets set OPENAI_MODEL=gpt-6-luna   # opcional, es el valor por defecto
+supabase functions deploy categorize
+```
+
+Cada llamada queda registrada en `ai_usage` (tokens, costo estimado y si salió bien), para que
+siempre sepas cuánto estás gastando. El código de la IA vive en `supabase/functions/_shared/ai`
+y está pensado para sumar Claude o Gemini después sin tocar la app.
 
 ## Calidad
 

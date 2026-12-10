@@ -13,8 +13,8 @@ Resumen del plan de fases (sección 11 del documento):
 | 3 | Hogar, cuentas y monedas | hecho |
 | 4 | Transacciones | hecho |
 | 5 | Importación CSV/XLSX | hecho |
-| 6 | OCR PDF e imagen | en curso |
-| 7 | Categorización que aprende | pendiente |
+| 6 | OCR PDF e imagen | hecho |
+| 7 | Categorización que aprende | en curso |
 | 8 | Dashboard | pendiente |
 | 9 | Presupuestos y alertas | pendiente |
 | 10 | Suscripciones, duplicados y sospechosos | pendiente |

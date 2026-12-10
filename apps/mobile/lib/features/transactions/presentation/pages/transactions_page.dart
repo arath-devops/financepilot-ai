@@ -200,16 +200,26 @@ class _FilterBar extends ConsumerWidget {
             },
           ),
           FilterChip(
-            label: Text(category?.name ?? l.filterCategory),
-            selected: category != null,
+            key: const Key('filter-category'),
+            label: Text(
+              filter.uncategorized
+                  ? l.filterUncategorized
+                  : category?.name ?? l.filterCategory,
+            ),
+            selected: category != null || filter.uncategorized,
             onSelected: (_) async {
+              const none = '#none';
               final id = await pick(l.filterCategory, [
                 (null, l.filterAll),
+                (none, l.filterUncategorized),
                 for (final c in categories) (c.id, c.name),
               ]);
               if (id == null) return;
               onChange(
-                (f) => f.copyWith(categoryId: () => id.isEmpty ? null : id),
+                (f) => f.copyWith(
+                  categoryId: () => id.isEmpty || id == none ? null : id,
+                  uncategorized: id == none,
+                ),
               );
             },
           ),
