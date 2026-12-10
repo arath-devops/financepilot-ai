@@ -39,7 +39,7 @@ inglés y portugués.
 | Categorías | Reglas aprendidas, diccionario de comercios MX, IA para el resto | 7 | hecho |
 | Dashboard | 8 KPIs y 7 gráficas con filtros de periodo, persona y moneda | 8 | hecho |
 | Presupuestos | Topes por categoría, ritmo, rollover; avisos 80/90/100 %; push | 9 | hecho |
-| Reglas | Motor *condición → acción*: alertas, recomendaciones e insights configurables por hogar o persona | 9b | en revisión |
+| Reglas | Motor *condición → acción*: alertas, recomendaciones e insights configurables por hogar o persona; pantalla en Más → Reglas y recomendaciones | 9b | hecho |
 | Suscripciones | Detectar cargos recurrentes, duplicados y sospechosos | 10 | pendiente |
 | Deudas y metas | Plan de pago de deudas, metas de ahorro con aportaciones | 11 | pendiente |
 | Forecast y score | Proyección de saldo (3 escenarios) y score financiero | 12 | pendiente |
@@ -53,7 +53,8 @@ inglés y portugués.
 - Registrar los celulares en Firebase para recibir push (el servidor ya envía). Requiere crear el
   proyecto de Firebase.
 - Preferencias de notificación en la app (la tabla ya existe).
-- Pantalla para ver y editar reglas, y para mostrar recomendaciones e insights (el servidor ya los genera).
+- Reglas en la app: aún no se editan `params` (categoría, presupuesto, meta o cuenta concreta), textos
+  propios, severidad ni reglas personales; la app crea reglas del hogar y respeta lo demás al editar.
 
 ## Fuera de alcance por ahora
 

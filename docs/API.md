@@ -46,6 +46,8 @@ puede ver (no incluye cuentas, metas ni gasto privado de otros).
 Se crean, editan, encienden o apagan directo con el cliente (RLS). Al guardarse se evalúan al momento.
 Columnas editables: `name, description, params, operator, threshold, action, severity,
 title_template, body_template, enabled`. Detalle de métricas en [DATABASE.md](DATABASE.md).
+La app (`features/rules`) edita `name, operator, threshold, action, enabled` y no cambia la métrica
+de una regla guardada. Muestra el umbral en % para las métricas de razón (0.3 = 30 %).
 
 ## Edge Functions (`/functions/v1/<nombre>`)
 
