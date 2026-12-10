@@ -93,7 +93,7 @@ La app llama `refresh_financial_health` al abrir Más → Proyección y score y 
 
 | Función | Quién la llama | Auth | Entrada → salida | Secretos |
 |---|---|---|---|---|
-| `health` | Monitoreo | ninguna | GET → `{status}` | — |
+| `health` | Monitoreo (sin JWT; la consulta `uptime.yml`) | ninguna | GET → `{status}` | — |
 | `fx-sync` | pg_cron (L-V 12:30 y 19:00 UTC) | header `x-fx-sync-secret` | POST → `{status, source, rows}` | `FX_SYNC_SECRET`, `BANXICO_TOKEN` (opcional) |
 | `ocr-statement` | App | JWT del usuario | `{storage_path}` → `{rows: string[][], pages}` | `AZURE_DI_ENDPOINT`, `AZURE_DI_KEY` |
 | `categorize` | App | JWT del usuario | `{household_id}` → `{processed, categorized, review, more}` (lotes de 50) | `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional) |

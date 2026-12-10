@@ -1,0 +1,19 @@
+name: Uptime
+
+# Revisa cada 15 min que el backend de producción responda. Si falla, GitHub avisa por correo.
+# Requiere la variable de repositorio HEALTH_URL (https://<proyecto>.supabase.co/functions/v1/health).
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  health:
+    if: vars.HEALTH_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 20 --retry 2 "$HEALTH_URL"
+        env:
+          HEALTH_URL: ${{ vars.HEALTH_URL }}
