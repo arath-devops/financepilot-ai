@@ -1,4 +1,5 @@
 import 'package:financepilot/core/router/routes.dart';
+import 'package:financepilot/features/admin/presentation/controllers/admin_providers.dart';
 import 'package:financepilot/features/auth/domain/auth_status.dart';
 import 'package:financepilot/features/auth/presentation/controllers/auth_providers.dart';
 import 'package:financepilot/l10n/app_localizations.dart';
@@ -92,6 +93,13 @@ class MorePage extends ConsumerWidget {
             subtitle: Text(l.categorizationSubtitle),
             onTap: () => context.go(Routes.categorization),
           ),
+          if (ref.watch(isAdminProvider).value ?? false)
+            ListTile(
+              leading: const Icon(Icons.admin_panel_settings_outlined),
+              title: Text(l.adminTitle),
+              subtitle: Text(l.adminSubtitle),
+              onTap: () => context.go(Routes.admin),
+            ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.logout),
