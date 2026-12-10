@@ -29,11 +29,14 @@ docs/                      Estos documentos
   - `presentation/controllers`: providers.
 - **Funcionalidades:** auth, household, accounts, transactions, imports, categorization, dashboard,
   budgets, alerts, rules (reglas e insights), subscriptions, debts, goals, forecast (proyección y
-  score), copilot, reports, settings.
+  score), copilot, reports, admin, settings.
 - **UI:** `material_ui`, gráficas con `fl_chart`, textos en `lib/l10n/app_{es,en,pt}.arb`.
 - **Reportes:** `features/reports` arma PDF (`pdf`), Excel (`excel`) y CSV (`csv`) en el dispositivo
   con el RPC `dashboard` del mes y sus movimientos (`v_transactions`, RLS), y los guarda con
   `FilePicker.saveFile` (descarga en web). El CSV lleva BOM y neutraliza fórmulas (`=`, `+`, `-`, `@`).
+- **Admin:** `features/admin` muestra la entrada en Más solo si `profiles.role = admin`; lee
+  `admin_stats()` y las últimas 20 filas de `activity_log` y `audit_log`. El servidor valida el rol en
+  cada lectura (RPC y RLS), así que ocultar la entrada es solo comodidad.
 - **Dinero:** `core/money` (`Currency`, `formatMoney`, `parseAmount`).
 - **Pruebas:** widget tests con repositorios falsos en `test/helpers/` y `pumpApp`.
 
@@ -93,7 +96,7 @@ son una regla más. Detalle en DATABASE.md.
 | 12 | Forecast y score | hecho |
 | 13 | Copiloto | hecho |
 | 14 | Reportes | hecho |
-| 15 | Admin y auditoría | pendiente |
+| 15 | Admin y auditoría | hecho |
 | 16 | Endurecimiento y lanzamiento | pendiente |
 
 Las tablas de las fases 10 a 15 ya existen desde la fase 1 (ver DATABASE.md); cada fase agrega la

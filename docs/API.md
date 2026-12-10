@@ -21,7 +21,7 @@ Todas exigen sesión (`authenticated`) salvo que se indique.
 | `debt_plan(p_household, p_strategy='avalanche', p_extra=0)` | jsonb | Plan de pago de deudas (`avalanche` o `snowball`) |
 | `refresh_financial_health(p_household)` | void | Recalcula hoy la proyección y el score del hogar (cualquier miembro) |
 | `fx_rate(p_from, p_to, p_date)` | numeric | Tipo de cambio vigente a una fecha |
-| `admin_stats()` | jsonb | Métricas globales (solo `app_role = admin`) |
+| `admin_stats()` | jsonb | Métricas globales (solo `app_role = admin`); ver abajo |
 
 Errores comunes: `P0002` hogar no visible, `23514` validación (`check_violation`), `42501` sin
 permiso, `23505` duplicado.
@@ -74,6 +74,14 @@ La app crea, edita y borra deudas y metas directo (RLS) y aporta o retira con un
 
 Sin endpoint propio: la app llama `dashboard` del mes y lee `v_transactions` (RLS), así que el reporte
 solo trae lo que quien lo pide puede ver. Detalle en [ARCHITECTURE.md](ARCHITECTURE.md).
+
+### Admin
+
+`admin_stats()` devuelve conteos sin datos personales: `users`, `new_users_last_30d`,
+`active_users_last_7d`, `households`, `accounts`, `transactions`, `imports_last_7d`,
+`imports_failed_last_7d`, `storage_bytes` (suma de `storage.objects`), `ai_cost_usd_last_30d`,
+`ai_calls_last_30d`, `ai_failed_last_30d` y `ai_by_feature` (`{feature: {calls, cost_usd}}`).
+Actividad y auditoría se leen directo de `activity_log` y `audit_log` (RLS: solo admin).
 
 ### Proyección y score (tablas `forecasts`, `financial_scores`)
 

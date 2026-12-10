@@ -3,6 +3,7 @@ import 'package:financepilot/core/router/routes.dart';
 import 'package:financepilot/core/widgets/app_shell.dart';
 import 'package:financepilot/features/accounts/presentation/pages/account_form_page.dart';
 import 'package:financepilot/features/accounts/presentation/pages/accounts_page.dart';
+import 'package:financepilot/features/admin/presentation/pages/admin_page.dart';
 import 'package:financepilot/features/alerts/presentation/pages/alerts_page.dart';
 import 'package:financepilot/features/auth/domain/auth_status.dart';
 import 'package:financepilot/features/auth/presentation/controllers/auth_providers.dart';
@@ -156,6 +157,7 @@ GoRouter appRouter(Ref ref) {
                     path: 'reports',
                     builder: (_, _) => const ReportsPage(),
                   ),
+                  GoRoute(path: 'admin', builder: (_, _) => const AdminPage()),
                   GoRoute(
                     path: 'accounts',
                     builder: (_, _) => const AccountsPage(),
