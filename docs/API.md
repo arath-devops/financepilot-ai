@@ -19,6 +19,7 @@ Todas exigen sesión (`authenticated`) salvo que se indique.
 | `budget_status(p_household, p_on=current_date)` | jsonb[] | Presupuestos con gasto, restante, ritmo y estado |
 | `preview_rule(p_rule, p_on=current_date)` | jsonb[] | Qué haría una regla hoy, sin guardar nada |
 | `debt_plan(p_household, p_strategy='avalanche', p_extra=0)` | jsonb | Plan de pago de deudas (`avalanche` o `snowball`) |
+| `refresh_financial_health(p_household)` | void | Recalcula hoy la proyección y el score del hogar (cualquier miembro) |
 | `fx_rate(p_from, p_to, p_date)` | numeric | Tipo de cambio vigente a una fecha |
 | `admin_stats()` | jsonb | Métricas globales (solo `app_role = admin`) |
 
@@ -69,6 +70,12 @@ La app crea, edita y borra deudas y metas directo (RLS) y aporta o retira con un
 `goal_contributions` (monto negativo = retiro). Lee las metas de `v_goals`, que ya trae `progress`,
 `remaining`, `monthly_needed` y `estimated_date`.
 
+### Proyección y score (tablas `forecasts`, `financial_scores`)
+
+La app llama `refresh_financial_health` al abrir Más → Proyección y score y luego lee las tablas (RLS):
+`forecasts` (9 filas: 3 horizontes × 3 escenarios; `series` = `[{date, balance}]` mensual) y los
+últimos 30 `financial_scores` con `user_id` nulo. Detalle del cálculo en [DATABASE.md](DATABASE.md).
+
 ## Edge Functions (`/functions/v1/<nombre>`)
 
 | Función | Quién la llama | Auth | Entrada → salida | Secretos |
@@ -93,3 +100,4 @@ La app crea, edita y borra deudas y metas directo (RLS) y aporta o retira con un
 | `evaluate-rules` | `0 13 * * *` | SQL `private.evaluate_all_rules()` |
 | `subscription-reminders` | `5 13 * * *` | SQL `private.subscription_reminders()` |
 | `debt-reminders` | `10 13 * * *` | SQL `private.debt_reminders()` |
+| `financial-health` | `15 13 * * *` | SQL `private.refresh_all_financial_health()` |
