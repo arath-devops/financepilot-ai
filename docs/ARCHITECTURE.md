@@ -29,7 +29,7 @@ docs/                      Estos documentos
   - `presentation/controllers`: providers.
 - **Funcionalidades:** auth, household, accounts, transactions, imports, categorization, dashboard,
   budgets, alerts, rules (reglas e insights), subscriptions, debts, goals, forecast (proyección y
-  score), settings.
+  score), copilot, settings.
 - **UI:** `material_ui`, gráficas con `fl_chart`, textos en `lib/l10n/app_{es,en,pt}.arb`.
 - **Dinero:** `core/money` (`Currency`, `formatMoney`, `parseAmount`).
 - **Pruebas:** widget tests con repositorios falsos en `test/helpers/` y `pumpApp`.
@@ -88,7 +88,7 @@ son una regla más. Detalle en DATABASE.md.
 | 10 | Suscripciones, duplicados y sospechosos | hecho |
 | 11 | Deudas y metas | hecho |
 | 12 | Forecast y score | hecho |
-| 13 | Copiloto | pendiente |
+| 13 | Copiloto | hecho |
 | 14 | Reportes | pendiente |
 | 15 | Admin y auditoría | pendiente |
 | 16 | Endurecimiento y lanzamiento | pendiente |

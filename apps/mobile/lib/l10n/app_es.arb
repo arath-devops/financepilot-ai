@@ -811,5 +811,14 @@
       }
     }
   },
-  "forecastFewData": "Pocos datos: con menos de 3 meses de historial la proyección es aproximada."
+  "forecastFewData": "Pocos datos: con menos de 3 meses de historial la proyección es aproximada.",
+  "copilotTitle": "Pregúntale a tus finanzas",
+  "copilotIntro": "Respondo con tus movimientos, presupuestos, suscripciones, deudas, metas y proyección. Solo uso lo que tú puedes ver en la app.",
+  "copilotHint": "Escribe tu pregunta",
+  "copilotSend": "Enviar",
+  "copilotNewChat": "Nueva conversación",
+  "copilotSuggestionSpending": "¿En qué gasté más este mes?",
+  "copilotSuggestionSubscriptions": "¿Cuánto pago al año en suscripciones?",
+  "copilotSuggestionBudget": "¿Cómo voy con mis presupuestos?",
+  "copilotUnavailable": "El copiloto aún no está configurado en el servidor."
 }

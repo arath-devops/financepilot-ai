@@ -1,7 +1,6 @@
 import 'package:financepilot/core/router/auth_redirect.dart';
 import 'package:financepilot/core/router/routes.dart';
 import 'package:financepilot/core/widgets/app_shell.dart';
-import 'package:financepilot/core/widgets/placeholder_page.dart';
 import 'package:financepilot/features/accounts/presentation/pages/account_form_page.dart';
 import 'package:financepilot/features/accounts/presentation/pages/accounts_page.dart';
 import 'package:financepilot/features/alerts/presentation/pages/alerts_page.dart';
@@ -14,6 +13,7 @@ import 'package:financepilot/features/auth/presentation/pages/reset_password_pag
 import 'package:financepilot/features/auth/presentation/pages/verify_email_page.dart';
 import 'package:financepilot/features/budgets/presentation/pages/budgets_page.dart';
 import 'package:financepilot/features/categorization/presentation/pages/categorization_page.dart';
+import 'package:financepilot/features/copilot/presentation/pages/copilot_page.dart';
 import 'package:financepilot/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:financepilot/features/debts/presentation/pages/debts_page.dart';
 import 'package:financepilot/features/forecast/presentation/pages/forecast_page.dart';
@@ -114,7 +114,7 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.copilot,
-                builder: (_, _) => PlaceholderPage(title: (l) => l.navCopilot),
+                builder: (_, _) => const CopilotPage(),
               ),
             ],
           ),

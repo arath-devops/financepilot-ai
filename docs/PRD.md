@@ -43,7 +43,7 @@ inglés y portugués.
 | Suscripciones | Detectar cargos recurrentes, duplicados y sospechosos; avisos de alza y de próximo cargo; pantalla en Más → Suscripciones | 10 | hecho |
 | Deudas y metas | Plan de pago avalancha o bola de nieve con extra mensual y fecha de liquidación; aviso 3 días antes del pago; metas con aportaciones, progreso y fecha estimada; pantallas en Más → Deudas y Más → Metas | 11 | hecho |
 | Forecast y score | Proyección de saldo a 3, 6 y 12 meses (conservador, probable, optimista) con aviso si se acaba el saldo en 30 días; score financiero 0-100 con 7 componentes, tendencia, consejo por componente y aviso si baja 5 puntos; pantalla en Más → Proyección y score | 12 | hecho |
-| Copiloto | Chat con IA sobre las finanzas del hogar | 13 | pendiente |
+| Copiloto | "Pregúntale a tus finanzas": chat con IA que responde con el mes en curso, 12 meses, categorías, presupuestos, suscripciones, deudas, metas, score y proyección que quien pregunta puede ver; conversaciones privadas; pestaña Copiloto | 13 | hecho |
 | Reportes | Reportes mensuales en PDF, Excel y CSV | 14 | pendiente |
 | Admin | Panel de administración, auditoría y uso de IA | 15 | pendiente |
 | Lanzamiento | Seguridad, rendimiento, tiendas y monitoreo | 16 | pendiente |
@@ -63,6 +63,8 @@ inglés y portugués.
 - Proyección: tendencia plana (mediana de los últimos 6 meses), aún sin estacionalidad, cargos
   recurrentes por fecha ni backtesting. Score y proyección son del hogar (solo lo compartido); aún
   no hay versión personal.
+- Copiloto: la IA recibe un resumen fijo (no consulta movimientos sueltos ni otros meses) y la
+  app aún no lista conversaciones pasadas (se guardan, pero cada visita empieza una nueva).
 
 ## Fuera de alcance por ahora
 

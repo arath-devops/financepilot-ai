@@ -198,6 +198,7 @@ Para activar la parte de IA necesitas una llave de OpenAI:
 supabase secrets set OPENAI_API_KEY=<tu-llave>
 supabase secrets set OPENAI_MODEL=gpt-6-luna   # opcional, es el valor por defecto
 supabase functions deploy categorize
+supabase functions deploy copilot   # el chat de la pestaña Copiloto
 ```
 
 Cada llamada queda registrada en `ai_usage` (tokens, costo estimado y si salió bien), para que
