@@ -32,6 +32,13 @@ para el backend.
 Lo que viene después (suscripciones, metas, el copiloto con IA…) está en el
 [plan de fases](docs/ARCHITECTURE.md).
 
+## Documentación
+
+- [Producto (PRD)](docs/PRD.md): qué hace la app, para quién y qué sigue.
+- [Arquitectura](docs/ARCHITECTURE.md): cómo está construida y el plan de fases.
+- [API del servidor](docs/API.md): funciones RPC y Edge Functions.
+- [Base de datos](docs/DATABASE.md): tablas, permisos y reglas.
+
 ## Cómo está organizado
 
 ```

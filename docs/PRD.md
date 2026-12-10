@@ -1,0 +1,59 @@
+# FinancePilot AI · Producto (PRD)
+
+Documento de referencia del producto. Para cómo está construido, ver
+[ARCHITECTURE.md](ARCHITECTURE.md); para la base de datos, [DATABASE.md](DATABASE.md); para las
+funciones del servidor, [API.md](API.md).
+
+## Qué es
+
+Una app de finanzas personales y del hogar para México (y quien maneje MXN, USD o EUR). Junta las
+cuentas de la familia, ordena los movimientos sola y ayuda a decidir: cuánto gastamos, en qué, si
+vamos a llegar a fin de mes y qué hacer al respecto. Web, Android e iOS. Español primero; también
+inglés y portugués.
+
+## Para quién
+
+- **Hogares** que comparten gastos (pareja, familia) y quieren ver todo junto sin perder privacidad.
+- **Personas** que hoy usan hojas de cálculo o no llevan control y quieren algo que trabaje solo.
+
+## Principios
+
+1. **Poco trabajo manual.** Importar el estado de cuenta y que la app categorice y aprenda.
+2. **Privacidad por defecto.** Las cuentas privadas solo las ve su dueño, aunque sea del mismo hogar.
+3. **Números confiables.** Cada cifra sale de la base de datos con los permisos de quien la ve.
+4. **Avisar, no regañar.** Avisos útiles y sin ruido: uno por evento, nunca repetidos.
+5. **IA con límites.** Solo ve lo necesario (sin números de cuenta, RFC ni correos), su costo se
+   registra y siempre hay una alternativa sin IA.
+
+## Funcionalidades
+
+| Área | Qué hace el usuario | Fase | Estado |
+|---|---|---|---|
+| Cuenta | Registro con correo o Google, Apple, Microsoft; recuperar contraseña | 2 | hecho |
+| Hogar | Crear hogar, invitar por enlace, roles (dueño, admin, miembro, lector) | 3 | hecho |
+| Cuentas | Débito, crédito, efectivo, inversión, préstamos; privadas o compartidas | 3 | hecho |
+| Monedas | MXN, USD, EUR; tipo de cambio diario (Frankfurter o FIX de Banxico) | 3 | hecho |
+| Movimientos | Capturar, buscar, filtrar, transferir entre cuentas y monedas | 4 | hecho |
+| Importar | CSV y Excel con vista previa; sin duplicados al reimportar | 5 | hecho |
+| OCR | PDF o foto del estado de cuenta → misma vista previa | 6 | hecho |
+| Categorías | Reglas aprendidas, diccionario de comercios MX, IA para el resto | 7 | hecho |
+| Dashboard | 8 KPIs y 7 gráficas con filtros de periodo, persona y moneda | 8 | hecho |
+| Presupuestos | Topes por categoría, ritmo, rollover; avisos 80/90/100 %; push | 9 | en revisión |
+| Suscripciones | Detectar cargos recurrentes, duplicados y sospechosos | 10 | pendiente |
+| Deudas y metas | Plan de pago de deudas, metas de ahorro con aportaciones | 11 | pendiente |
+| Forecast y score | Proyección de saldo (3 escenarios) y score financiero | 12 | pendiente |
+| Copiloto | Chat con IA sobre las finanzas del hogar | 13 | pendiente |
+| Reportes | Reportes mensuales en PDF, Excel y CSV | 14 | pendiente |
+| Admin | Panel de administración, auditoría y uso de IA | 15 | pendiente |
+| Lanzamiento | Seguridad, rendimiento, tiendas y monitoreo | 16 | pendiente |
+
+## Pendientes conocidos
+
+- Registrar los celulares en Firebase para recibir push (el servidor ya envía). Requiere crear el
+  proyecto de Firebase.
+- Preferencias de notificación en la app (la tabla ya existe).
+- Avisos de saldo bajo (`accounts.low_balance_threshold` ya existe).
+
+## Fuera de alcance por ahora
+
+Conexión directa a bancos (open banking), pagos, facturación CFDI y monedas fuera de MXN/USD/EUR.
