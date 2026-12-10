@@ -24,7 +24,7 @@ Postgres 16 en Supabase. Fuente de verdad: `supabase/migrations/` (en orden por 
 | `tx_direction` | income, expense, transfer |
 | `category_source` | ai, rule, keyword, user, import |
 | `import_status` | queued, processing, needs_review, completed, failed |
-| `alert_type` | budget_threshold, duplicate_charge, suspicious_charge, subscription_upcoming, subscription_price_increase, debt_payment_due, negative_forecast, goal_behind, score_drop, low_balance, import_finished |
+| `alert_type` | budget_threshold, duplicate_charge, suspicious_charge, subscription_upcoming, subscription_price_increase, debt_payment_due, negative_forecast, goal_behind, score_drop, low_balance, import_finished, spending_spike, custom_rule |
 | `alert_severity` | info, warning, critical |
 | `notification_channel` | in_app, push, email |
 
@@ -49,7 +49,7 @@ Además: `app_role`, `member_relationship`, `import_file_type`, `frequency`, `su
 |---|---|---|
 | `institutions` | Catálogo de bancos | |
 | `accounts` | Cuentas | `visibility`, `low_balance_threshold`, solo `last4` |
-| `transactions` | Movimientos | Triggers: FX, saldo, transferencia espejo, auto-categoría, aprendizaje, auditoría, alertas de presupuesto |
+| `transactions` | Movimientos | Triggers: FX, saldo, transferencia espejo, auto-categoría, aprendizaje, auditoría, motor de reglas |
 | `fx_rates` | Tipos de cambio diarios | Escribe `fx-sync` |
 | `import_jobs` | Cada archivo importado | Archivo en bucket `statements` |
 
@@ -72,6 +72,7 @@ Orden al insertar un movimiento sin categoría: regla aprendida (confianza 1) �
 | `debts` | Deudas | 11 |
 | `goals`, `goal_contributions` | Metas y aportaciones | 11 |
 | `investments` | Inversiones | 11 |
+| `financial_rules` | Reglas *condición → acción* del motor; `household_id` nulo = plantilla del sistema | 9b |
 
 ### Calculado por el servidor (solo service role escribe)
 | Tabla | Para qué | Fase |
@@ -79,7 +80,7 @@ Orden al insertar un movimiento sin categoría: regla aprendida (confianza 1) �
 | `alerts` | Avisos; `dedupe_key` único por hogar; `user_id` nulo = todo el hogar | 9 |
 | `forecasts` | Proyección de saldo por escenario | 12 |
 | `financial_scores` | Score financiero | 12 |
-| `insights` | Hallazgos mensuales | 12 |
+| `insights` | Recomendaciones e insights (`kind`), con `user_id`, `rule_id`, `dedupe_key` y `read_at` | 9b / 12 |
 | `reports` | Reportes generados | 14 |
 | `ai_usage` | Tokens, costo y resultado de cada llamada a IA | 7 |
 | `audit_log`, `activity_log` | Auditoría y actividad | 15 |
@@ -98,16 +99,41 @@ Orden al insertar un movimiento sin categoría: regla aprendida (confianza 1) �
 - Miembro del hogar lee; `owner`, `admin` y `member` escriben; `viewer` solo lee.
 - Cuentas `private` y sus movimientos: solo el dueño.
 - Deudas, metas e inversiones: privadas u hogar según `visibility`.
-- Alertas: las del hogar o las mías; solo se puede actualizar `read_at`.
+- Alertas e insights: los del hogar o los míos; solo se puede actualizar `read_at`.
+- Reglas: plantillas visibles para todos; las del hogar las ven los miembros y las editan quienes
+  escriben; las personales (`user_id`) solo su dueño.
 - Presupuesto del hogar: cuenta solo cuentas compartidas. Presupuesto personal: también las privadas
   de esa persona, pero solo ella ve esas cifras y sus avisos.
 
-## Alertas de presupuesto (fase 9)
+## Motor de reglas (fase 9b)
 
-- Trigger por sentencia en `transactions` (insert y update) y por fila en `budgets`.
-- Solo el periodo en curso. Se crea un aviso por el umbral más alto cruzado;
-  `dedupe_key = budget:<id>:<inicio_periodo>:<umbral>` evita repetidos.
-- `dispatch-alerts` envía por push las que tienen `pushed_at` nulo (últimas 24 h).
+Regla = *si `metric` `operator` `threshold` → `action`*. Vive en `financial_rules`.
+
+| Métrica | Valor que compara | Sujeto | Parámetros (`params`) |
+|---|---|---|---|
+| `budget_usage` | gastado / disponible del periodo (1.0 = 100 %) | presupuesto | `budget_id`, `category_id` |
+| `category_spend_change` | cambio del mes en curso vs el mismo tramo del mes anterior (0.30 = +30 %) | categoría de primer nivel | `category_id`, `min_amount` (1000) |
+| `goal_progress` | ahorrado / lo que deberías llevar hoy | meta | `goal_id` |
+| `account_balance` | saldo en la moneda de la cuenta (sin tarjetas ni préstamos) | cuenta | `account_id` |
+| `savings_rate` | (ingresos − gastos) / ingresos del mes cerrado | hogar | — |
+
+- **Acciones:** `alert` → `alerts` (con push); `recommendation` e `insight` → `insights`.
+- **Umbral nulo:** en `budget_usage` (`>=`) usa los `thresholds` de cada presupuesto; en
+  `account_balance` (`<`) usa `accounts.low_balance_threshold`.
+- **Textos:** `title_template` / `body_template` con `{variables}` de la métrica (p. ej. `{category}`,
+  `{spent}`, `{change_pct}`, `{goal}`, `{monthly_needed}`, `{balance}`, `{rate_pct}`, `{month}`). Sin
+  plantilla, cada métrica trae su texto.
+- **Alcance:** regla del hogar = solo cuentas compartidas; lo privado (presupuesto personal, cuenta o
+  meta privada) le llega solo a su dueño. Regla personal = también las cuentas privadas de esa persona.
+- **Sin repetidos:** `dedupe_key = rule:<regla>:<sujeto>:<periodo>`. La regla `budget_thresholds`
+  conserva la llave de la fase 9 (`budget:<id>:<inicio_periodo>:<umbral>`).
+- **Cuándo corre:** trigger por sentencia en `transactions` (solo si tocan este año o el mes pasado),
+  por fila en `budgets`, `goals`, `accounts` (saldo o mínimo) y al crear o editar una regla; además,
+  diario a las 13:00 UTC (`evaluate-rules`, pg_cron).
+- **Plantillas:** cada hogar nuevo recibe una copia (`template_key`): `budget_thresholds` (80/90/100 %,
+  antes fijo), `budget_overrun_10` (apagada), `goal_behind`, `category_spike`, `low_balance`,
+  `savings_rate_low`.
+- `dispatch-alerts` envía por push las alertas que tienen `pushed_at` nulo (últimas 24 h).
 
 ## Storage
 

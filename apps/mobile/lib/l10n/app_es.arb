@@ -555,5 +555,39 @@
         "type": "int"
       }
     }
+  },
+  "rulesTitle": "Reglas y recomendaciones",
+  "rulesSubtitle": "Decide cuándo avisarte y qué sugerirte",
+  "rulesTab": "Reglas",
+  "insightsTab": "Recomendaciones",
+  "rulesEmpty": "Aún no hay reglas. Crea una con el botón de abajo.",
+  "insightsEmpty": "Aquí verás las recomendaciones que generen tus reglas.",
+  "ruleNew": "Nueva regla",
+  "ruleEdit": "Editar regla",
+  "ruleName": "Nombre",
+  "ruleNameRequired": "Ponle un nombre",
+  "ruleMetric": "Qué medir",
+  "ruleThreshold": "Valor",
+  "ruleThresholdHint": "Vacío = valor automático (solo presupuestos y saldo)",
+  "ruleThresholdInvalid": "Escribe un número",
+  "ruleAction": "Qué hacer",
+  "ruleAuto": "automático",
+  "ruleSaved": "Regla guardada",
+  "ruleFailed": "No pudimos guardar la regla. Revisa los datos e intenta de nuevo.",
+  "ruleDeleteConfirm": "¿Eliminar la regla «{name}»?",
+  "ruleMetricBudgetUsage": "Uso del presupuesto",
+  "ruleMetricCategorySpendChange": "Cambio de gasto en una categoría",
+  "ruleMetricGoalProgress": "Avance de una meta",
+  "ruleMetricAccountBalance": "Saldo de una cuenta",
+  "ruleMetricSavingsRate": "Tasa de ahorro",
+  "ruleActionAlert": "Aviso",
+  "ruleActionRecommendation": "Recomendación",
+  "ruleActionInsight": "Insight",
+  "@ruleDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

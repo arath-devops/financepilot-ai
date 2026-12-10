@@ -18,6 +18,7 @@ import 'package:financepilot/features/dashboard/presentation/pages/dashboard_pag
 import 'package:financepilot/features/household/presentation/pages/accept_invite_page.dart';
 import 'package:financepilot/features/household/presentation/pages/household_page.dart';
 import 'package:financepilot/features/imports/presentation/pages/import_page.dart';
+import 'package:financepilot/features/rules/presentation/pages/rules_page.dart';
 import 'package:financepilot/features/settings/presentation/pages/more_page.dart';
 import 'package:financepilot/features/transactions/presentation/pages/transaction_form_page.dart';
 import 'package:financepilot/features/transactions/presentation/pages/transactions_page.dart';
@@ -135,6 +136,7 @@ GoRouter appRouter(Ref ref) {
                     path: 'budgets',
                     builder: (_, _) => const BudgetsPage(),
                   ),
+                  GoRoute(path: 'rules', builder: (_, _) => const RulesPage()),
                   GoRoute(
                     path: 'accounts',
                     builder: (_, _) => const AccountsPage(),
