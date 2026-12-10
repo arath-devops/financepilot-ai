@@ -2,6 +2,8 @@ import 'package:financepilot/core/money/money_format.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
 import 'package:financepilot/features/accounts/domain/account.dart';
 import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
+import 'package:financepilot/features/alerts/presentation/controllers/alert_providers.dart';
+import 'package:financepilot/features/budgets/presentation/controllers/budget_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
 import 'package:financepilot/features/transactions/domain/transaction.dart';
 import 'package:financepilot/features/transactions/presentation/controllers/transactions_providers.dart';
@@ -142,6 +144,7 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
         description: _description.text,
         categoryId: _categoryId,
         notes: _notes.text,
+        categoryEdited: !_editing || _categoryId != widget.initial!.categoryId,
       );
       return _editing
           ? repo.update(widget.initial!.id, draft)
@@ -175,7 +178,10 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
       // Balances change with every movement.
       ref
         ..invalidate(transactionListProvider)
-        ..invalidate(accountsOverviewProvider);
+        ..invalidate(accountsOverviewProvider)
+        // A new expense can move a budget and leave an alert.
+        ..invalidate(budgetsProvider)
+        ..invalidate(alertsProvider);
       showSnack(context, success);
       context.pop();
     } on TransactionFailure catch (e) {
@@ -359,7 +365,11 @@ class _TransactionFormState extends ConsumerState<_TransactionForm> {
                     initialValue: categories.any((c) => c.id == _categoryId)
                         ? _categoryId
                         : null,
-                    decoration: InputDecoration(labelText: l.filterCategory),
+                    decoration: InputDecoration(
+                      labelText: l.filterCategory,
+                      helperText: _editing ? l.categoryLearnHint : null,
+                      helperMaxLines: 2,
+                    ),
                     items: [
                       DropdownMenuItem(child: Text(l.noCategory)),
                       for (final c in categories)

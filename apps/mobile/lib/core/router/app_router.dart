@@ -4,6 +4,7 @@ import 'package:financepilot/core/widgets/app_shell.dart';
 import 'package:financepilot/core/widgets/placeholder_page.dart';
 import 'package:financepilot/features/accounts/presentation/pages/account_form_page.dart';
 import 'package:financepilot/features/accounts/presentation/pages/accounts_page.dart';
+import 'package:financepilot/features/alerts/presentation/pages/alerts_page.dart';
 import 'package:financepilot/features/auth/domain/auth_status.dart';
 import 'package:financepilot/features/auth/presentation/controllers/auth_providers.dart';
 import 'package:financepilot/features/auth/presentation/pages/forgot_password_page.dart';
@@ -11,9 +12,12 @@ import 'package:financepilot/features/auth/presentation/pages/login_page.dart';
 import 'package:financepilot/features/auth/presentation/pages/register_page.dart';
 import 'package:financepilot/features/auth/presentation/pages/reset_password_page.dart';
 import 'package:financepilot/features/auth/presentation/pages/verify_email_page.dart';
+import 'package:financepilot/features/budgets/presentation/pages/budgets_page.dart';
+import 'package:financepilot/features/categorization/presentation/pages/categorization_page.dart';
 import 'package:financepilot/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:financepilot/features/household/presentation/pages/accept_invite_page.dart';
 import 'package:financepilot/features/household/presentation/pages/household_page.dart';
+import 'package:financepilot/features/imports/presentation/pages/import_page.dart';
 import 'package:financepilot/features/settings/presentation/pages/more_page.dart';
 import 'package:financepilot/features/transactions/presentation/pages/transaction_form_page.dart';
 import 'package:financepilot/features/transactions/presentation/pages/transactions_page.dart';
@@ -72,6 +76,12 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: Routes.dashboard,
                 builder: (_, _) => const DashboardPage(),
+                routes: [
+                  GoRoute(
+                    path: 'alerts',
+                    builder: (_, _) => const AlertsPage(),
+                  ),
+                ],
               ),
             ],
           ),
@@ -112,6 +122,18 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'household',
                     builder: (_, _) => const HouseholdPage(),
+                  ),
+                  GoRoute(
+                    path: 'import',
+                    builder: (_, _) => const ImportPage(),
+                  ),
+                  GoRoute(
+                    path: 'categorization',
+                    builder: (_, _) => const CategorizationPage(),
+                  ),
+                  GoRoute(
+                    path: 'budgets',
+                    builder: (_, _) => const BudgetsPage(),
                   ),
                   GoRoute(
                     path: 'accounts',

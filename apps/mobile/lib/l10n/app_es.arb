@@ -266,5 +266,294 @@
   "transferReadOnly": "Las transferencias no se editan; elimínala y créala de nuevo.",
   "transactionNotFound": "El movimiento ya no existe.",
   "today": "Hoy",
-  "yesterday": "Ayer"
+  "yesterday": "Ayer",
+  "importTitle": "Importar movimientos",
+  "importSubtitle": "CSV, Excel, PDF o foto del estado de cuenta",
+  "importIntro": "Sube los movimientos de tu banca en línea (CSV o Excel) o tu estado de cuenta en PDF o foto. Revisaremos las columnas antes de guardar nada.",
+  "importAccount": "Cuenta destino",
+  "chooseFile": "Elegir archivo",
+  "importUnsupported": "Formato no soportado. Usa CSV, XLSX, PDF, JPG, PNG o HEIC.",
+  "importUnreadable": "No pudimos leer el archivo.",
+  "ocrReading": "Leyendo el documento… puede tardar hasta un minuto.",
+  "ocrUnavailable": "La lectura de PDF y fotos no está configurada en el servidor todavía.",
+  "ocrFailed": "No pudimos leer el documento. Prueba con una foto más nítida o con el CSV del banco.",
+  "ocrNoTable": "No encontramos una tabla de movimientos en el documento.",
+  "columnsTitle": "Columnas",
+  "colDate": "Fecha",
+  "colDescription": "Descripción",
+  "colAmount": "Importe (con signo)",
+  "colDebit": "Cargo / retiro",
+  "colCredit": "Abono / depósito",
+  "colNone": "—",
+  "chargesPositive": "Los cargos vienen en positivo (tarjeta de crédito)",
+  "monthFirst": "Fechas con el mes primero (MM/DD)",
+  "previewTitle": "Vista previa",
+  "previewCounts": "{rows} movimientos listos · {skipped} filas ignoradas",
+  "@previewCounts": {
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "mappingIncomplete": "Elige al menos fecha, descripción y un importe.",
+  "importRows": "Importar {count} movimientos",
+  "@importRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDone": "Importación lista",
+  "importResult": "{imported} nuevos · {duplicates} duplicados omitidos · {invalid} inválidos",
+  "@importResult": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "duplicates": {
+        "type": "int"
+      },
+      "invalid": {
+        "type": "int"
+      }
+    }
+  },
+  "importBalanceNote": "El saldo de la cuenta no cambia con la importación; ajústalo en Cuentas si hace falta.",
+  "importAnother": "Importar otro archivo",
+  "importHistory": "Importaciones recientes",
+  "importJobLine": "{imported} importados · {duplicates} duplicados",
+  "@importJobLine": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "duplicates": {
+        "type": "int"
+      }
+    }
+  },
+  "filterUncategorized": "Sin categoría",
+  "categoryLearnHint": "Si cambias la categoría, la app lo recuerda para los demás cargos de este comercio.",
+  "categorizationTitle": "Categorías inteligentes",
+  "categorizationSubtitle": "Lo que la app aprendió de tus movimientos",
+  "categorizationEmpty": "Todavía no hay movimientos. En cuanto registres o importes algunos, aquí verás cuánto se ordena solo.",
+  "categorizationShare": "La app categorizó sola el {percent} % de tus movimientos",
+  "@categorizationShare": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "categorizationBreakdown": "Por lo que le enseñaste: {rule} · Por nombre del comercio: {keyword} · Con IA: {ai} · Elegidos por ti: {user}",
+  "@categorizationBreakdown": {
+    "placeholders": {
+      "rule": {
+        "type": "int"
+      },
+      "keyword": {
+        "type": "int"
+      },
+      "ai": {
+        "type": "int"
+      },
+      "user": {
+        "type": "int"
+      }
+    }
+  },
+  "categorizationPending": "Faltan {pending} por categorizar y {review} esperan que les eches un ojo.",
+  "@categorizationPending": {
+    "placeholders": {
+      "pending": {
+        "type": "int"
+      },
+      "review": {
+        "type": "int"
+      }
+    }
+  },
+  "runAi": "Categorizar con IA",
+  "reviewPending": "Ver los que faltan",
+  "aiResult": "Listo: {categorized} quedaron categorizados y {review} necesitan tu revisión.",
+  "@aiResult": {
+    "placeholders": {
+      "categorized": {
+        "type": "int"
+      },
+      "review": {
+        "type": "int"
+      }
+    }
+  },
+  "aiUnavailable": "La categorización con IA aún no está configurada en el servidor.",
+  "aiFailed": "La IA no respondió esta vez. Inténtalo de nuevo en un momento.",
+  "learnedTitle": "Lo que la app aprendió",
+  "learnedIntro": "Cada vez que corriges la categoría de un movimiento, la app lo recuerda para ese comercio. Toca uno para cambiarlo.",
+  "learnedEmpty": "Aún no le has enseñado nada. Cuando cambies la categoría de un movimiento, aparecerá aquí.",
+  "ruleHits": "{count, plural, =1{lo corregiste 1 vez} other{lo corregiste {count} veces}}",
+  "@ruleHits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleChangeTitle": "¿En qué categoría va {merchant}?",
+  "@ruleChangeTitle": {
+    "placeholders": {
+      "merchant": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleUpdated": "Listo, reacomodamos sus movimientos.",
+  "ruleDeleteConfirm": "¿Olvidar lo aprendido sobre {merchant}? Sus movimientos se quedan como están.",
+  "@ruleDeleteConfirm": {
+    "placeholders": {
+      "merchant": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleDeleted": "Listo, ya no aplicaremos esa regla.",
+  "periodThisMonth": "Este mes",
+  "periodLastMonth": "Mes pasado",
+  "periodLast3Months": "Últimos 3 meses",
+  "periodThisYear": "Este año",
+  "wholeHousehold": "Todo el hogar",
+  "kpiBalance": "Disponible",
+  "kpiIncome": "Ingresos",
+  "kpiExpense": "Gastos",
+  "kpiSavings": "Ahorro",
+  "kpiSavingsRate": "Guardaste el {percent} % de lo que entró",
+  "@kpiSavingsRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiCashFlow": "Flujo de caja",
+  "kpiCashFlowHint": "Incluye pagos de tarjeta",
+  "kpiNetWorth": "Patrimonio neto",
+  "kpiDebts": "Deudas",
+  "kpiInvestments": "Inversiones",
+  "kpiVsPrevious": "{percent, plural, =0{Igual que el periodo anterior} other{{percent} % vs. el periodo anterior}}",
+  "@kpiVsPrevious": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "chartIncomeExpense": "Ingresos vs. gastos (12 meses)",
+  "chartByCategory": "¿En qué se fue el dinero?",
+  "chartNoSpending": "Todavía no hay gastos en este periodo.",
+  "chartNetWorth": "Patrimonio",
+  "chartNetWorthNote": "Estimado a partir de tus saldos de hoy y lo que entró y salió cada mes.",
+  "chartCashFlow": "Flujo de caja",
+  "chartMonthCompare": "Vs. periodo anterior",
+  "chartYearCompare": "Vs. año pasado",
+  "chartSpendingTrend": "Ritmo de gasto",
+  "cashIn": "Entró más de lo que salió",
+  "cashOut": "Salió más de lo que entró",
+  "periodCurrent": "Este periodo",
+  "periodPrevious": "Periodo anterior",
+  "budgetsTitle": "Presupuestos",
+  "budgetsSubtitle": "Ponle tope a lo que gastas por categoría",
+  "budgetsEmpty": "Aún no tienes presupuestos. Crea uno y la app te avisará antes de que te pases.",
+  "budgetNew": "Nuevo presupuesto",
+  "budgetEdit": "Editar presupuesto",
+  "budgetCategory": "Categoría",
+  "budgetAmount": "Tope",
+  "budgetAmountInvalid": "Escribe un monto mayor a cero",
+  "budgetWeekly": "Por semana",
+  "budgetMonthly": "Por mes",
+  "budgetYearly": "Por año",
+  "budgetFor": "Para",
+  "budgetRollover": "Pasar lo que sobre al siguiente periodo",
+  "budgetSpentOf": "{spent} de {total}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLeft": "Te quedan {amount}",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "Te pasaste por {amount}",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetTrending": "A este ritmo cerrarás en {amount}",
+  "@budgetTrending": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetCarried": "Incluye {amount} que sobraron",
+  "@budgetCarried": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDuplicate": "Ya hay un presupuesto para esa categoría, persona y periodo.",
+  "budgetDeleteConfirm": "¿Borrar el presupuesto de {name}? Los avisos que ya llegaron se quedan.",
+  "@budgetDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSaved": "Presupuesto guardado",
+  "budgetFailed": "No pudimos guardar el presupuesto. Intenta de nuevo.",
+  "budgetHealthOk": "Vas bien",
+  "budgetHealthWarning": "Cerca del tope",
+  "budgetHealthOver": "Sobre el tope",
+  "budgetAlertsHint": "Te avisamos al llegar al 80 %, al 90 % y al 100 %.",
+  "seeAll": "Ver todos",
+  "alertsTitle": "Avisos",
+  "alertsEmpty": "Todo en orden. Aquí aparecerán los avisos de tus presupuestos.",
+  "alertsMarkAllRead": "Marcar todo como leído",
+  "alertsUnread": "{count, plural, =0{Avisos} =1{1 aviso sin leer} other{{count} avisos sin leer}}",
+  "@alertsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetDaysLeft": "{count, plural, =0{Último día} =1{Queda 1 día} other{Quedan {count} días}}",
+  "@budgetDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

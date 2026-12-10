@@ -60,7 +60,17 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         ref.watch(accountsOverviewProvider).value?.accounts.isNotEmpty ?? false;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.navTransactions)),
+      appBar: AppBar(
+        title: Text(l.navTransactions),
+        actions: [
+          if (canWrite && hasAccounts)
+            IconButton(
+              tooltip: l.importTitle,
+              icon: const Icon(Icons.upload_file),
+              onPressed: () => context.go(Routes.import),
+            ),
+        ],
+      ),
       floatingActionButton: canWrite && hasAccounts
           ? FloatingActionButton.extended(
               onPressed: () => context.push(Routes.newTransaction),
@@ -190,16 +200,26 @@ class _FilterBar extends ConsumerWidget {
             },
           ),
           FilterChip(
-            label: Text(category?.name ?? l.filterCategory),
-            selected: category != null,
+            key: const Key('filter-category'),
+            label: Text(
+              filter.uncategorized
+                  ? l.filterUncategorized
+                  : category?.name ?? l.filterCategory,
+            ),
+            selected: category != null || filter.uncategorized,
             onSelected: (_) async {
+              const none = '#none';
               final id = await pick(l.filterCategory, [
                 (null, l.filterAll),
+                (none, l.filterUncategorized),
                 for (final c in categories) (c.id, c.name),
               ]);
               if (id == null) return;
               onChange(
-                (f) => f.copyWith(categoryId: () => id.isEmpty ? null : id),
+                (f) => f.copyWith(
+                  categoryId: () => id.isEmpty || id == none ? null : id,
+                  uncategorized: id == none,
+                ),
               );
             },
           ),

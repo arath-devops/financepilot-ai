@@ -23,3 +23,12 @@ export function json(body: unknown, status = 200, origin: string | null = null):
     headers: { 'Content-Type': 'application/json', ...corsHeaders(origin) },
   });
 }
+
+/** Compara secretos sin filtrar por tiempo cuántos caracteres coinciden. */
+export function secretsMatch(a: string, b: string): boolean {
+  const x = new TextEncoder().encode(a);
+  const y = new TextEncoder().encode(b);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return diff === 0;
+}

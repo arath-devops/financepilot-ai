@@ -44,6 +44,7 @@ class Transaction {
     this.categoryId,
     this.categoryName,
     this.categoryIcon,
+    this.categorySource,
     this.notes,
     this.transferGroup,
     this.imported = false,
@@ -62,6 +63,7 @@ class Transaction {
     categoryId: row['category_id'] as String?,
     categoryName: row['category_name'] as String?,
     categoryIcon: row['category_icon'] as String?,
+    categorySource: row['category_source'] as String?,
     notes: row['notes'] as String?,
     transferGroup: row['transfer_group'] as String?,
     imported: row['import_job_id'] != null,
@@ -79,6 +81,9 @@ class Transaction {
   final String? categoryId;
   final String? categoryName;
   final String? categoryIcon;
+
+  /// Where the category came from: user, rule, keyword, ai or import.
+  final String? categorySource;
   final String? notes;
   final String? transferGroup;
   final bool imported;
@@ -96,6 +101,7 @@ class TransactionDraft {
     required this.description,
     this.categoryId,
     this.notes,
+    this.categoryEdited = true,
   });
 
   final String accountId;
@@ -106,14 +112,20 @@ class TransactionDraft {
   final String? categoryId;
   final String? notes;
 
+  /// False when editing a movement without touching its category, so an
+  /// automatic category is not marked as chosen by the user.
+  final bool categoryEdited;
+
   Map<String, dynamic> toRow() => {
     'account_id': accountId,
     'direction': direction.name,
     'amount': amount,
     'posted_at': dateOnly(postedAt),
     'description_raw': description.trim(),
-    'category_id': categoryId,
-    'category_source': categoryId == null ? null : 'user',
+    if (categoryEdited) ...{
+      'category_id': categoryId,
+      'category_source': categoryId == null ? null : 'user',
+    },
     'notes': (notes?.trim().isEmpty ?? true) ? null : notes!.trim(),
   };
 }
@@ -147,6 +159,7 @@ class TransactionFilter {
     this.from,
     this.to,
     this.query = '',
+    this.uncategorized = false,
   });
 
   final String? accountId;
@@ -156,13 +169,17 @@ class TransactionFilter {
   final DateTime? to;
   final String query;
 
+  /// Only movements still waiting for a category.
+  final bool uncategorized;
+
   bool get isEmpty =>
       accountId == null &&
       categoryId == null &&
       direction == null &&
       from == null &&
       to == null &&
-      query.trim().isEmpty;
+      query.trim().isEmpty &&
+      !uncategorized;
 
   TransactionFilter copyWith({
     String? Function()? accountId,
@@ -170,6 +187,7 @@ class TransactionFilter {
     TxDirection? Function()? direction,
     (DateTime, DateTime)? Function()? range,
     String? query,
+    bool? uncategorized,
   }) {
     final r = range?.call();
     return TransactionFilter(
@@ -179,6 +197,7 @@ class TransactionFilter {
       from: range != null ? r?.$1 : from,
       to: range != null ? r?.$2 : to,
       query: query ?? this.query,
+      uncategorized: uncategorized ?? this.uncategorized,
     );
   }
 
@@ -190,11 +209,19 @@ class TransactionFilter {
       other.direction == direction &&
       other.from == from &&
       other.to == to &&
-      other.query == query;
+      other.query == query &&
+      other.uncategorized == uncategorized;
 
   @override
-  int get hashCode =>
-      Object.hash(accountId, categoryId, direction, from, to, query);
+  int get hashCode => Object.hash(
+    accountId,
+    categoryId,
+    direction,
+    from,
+    to,
+    query,
+    uncategorized,
+  );
 }
 
 String dateOnly(DateTime d) =>
