@@ -610,5 +610,127 @@
   "subscriptionActive": "Activa",
   "subscriptionPaused": "Pausada",
   "subscriptionCancelled": "Cancelada",
-  "subscriptionIgnored": "No es suscripción"
+  "subscriptionIgnored": "No es suscripción",
+  "debtsTitle": "Deudas",
+  "debtsSubtitle": "Plan para liquidar tarjetas y préstamos",
+  "debtsEmpty": "Aún no registras deudas. Agrega tus tarjetas y préstamos y te decimos cuál pagar primero.",
+  "debtNew": "Nueva deuda",
+  "debtEdit": "Editar deuda",
+  "debtName": "Nombre",
+  "debtType": "Tipo",
+  "debtTypeCreditCard": "Tarjeta de crédito",
+  "debtTypePersonalLoan": "Préstamo personal",
+  "debtTypeMortgage": "Hipoteca",
+  "debtTypeAutoLoan": "Crédito automotriz",
+  "debtTypeStudentLoan": "Crédito educativo",
+  "debtTypeOther": "Otra",
+  "debtBalance": "Saldo actual",
+  "debtRate": "Tasa anual",
+  "debtMinimum": "Pago mínimo",
+  "debtDueDay": "Día de pago (1-31, opcional)",
+  "debtNumberInvalid": "Revisa este número",
+  "debtFailed": "No pudimos guardar la deuda",
+  "debtAvalanche": "Avalancha",
+  "debtSnowball": "Bola de nieve",
+  "debtAvalancheHint": "Primero la de tasa más alta: pagas menos intereses.",
+  "debtSnowballHint": "Primero la más chica: ves avances más rápido.",
+  "debtExtra": "Extra que puedes pagar al mes",
+  "debtPlanNever": "Con estos pagos alguna deuda no se termina nunca",
+  "debtPaidOff": "Liquidada",
+  "debtNeverEnds": "El pago no cubre los intereses",
+  "goalsTitle": "Metas",
+  "goalsSubtitle": "Ahorra para lo que quieres",
+  "goalsEmpty": "Aún no tienes metas. Crea una, como tu fondo de emergencia, y ve sumando.",
+  "goalNew": "Nueva meta",
+  "goalName": "Nombre",
+  "goalNameHint": "Fondo de emergencia, vacaciones…",
+  "goalTarget": "Cuánto quieres juntar",
+  "goalDate": "Para cuándo (opcional)",
+  "goalNoDate": "Sin fecha",
+  "goalContribute": "Aportar",
+  "goalContributeHint": "Usa un número negativo para retirar",
+  "goalCompleted": "¡Meta cumplida!",
+  "goalNoPace": "Aporta o ponle fecha para estimar cuándo llegas",
+  "goalFailed": "No pudimos guardar la meta",
+  "debtPlanFree": "Sin deudas en {months} meses ({date})",
+  "@debtPlanFree": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtPlanInterest": "Intereses a pagar: {amount}",
+  "@debtPlanInterest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtPayThisMonth": "Paga {amount} este mes",
+  "@debtPayThisMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtPayoff": "La liquidas en {date}",
+  "@debtPayoff": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtDeleteConfirm": "¿Eliminar {name}?",
+  "@debtDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalMonthlyNeeded": "Ahorra {amount} al mes para llegar en {date}",
+  "@goalMonthlyNeeded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalEstimated": "A este ritmo llegas en {date}",
+  "@goalEstimated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalProgress": "{current} de {target}",
+  "@goalProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDeleteConfirm": "¿Eliminar la meta {name}?",
+  "@goalDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

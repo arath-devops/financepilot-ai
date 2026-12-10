@@ -41,7 +41,7 @@ inglés y portugués.
 | Presupuestos | Topes por categoría, ritmo, rollover; avisos 80/90/100 %; push | 9 | hecho |
 | Reglas | Motor *condición → acción*: alertas, recomendaciones e insights configurables por hogar o persona; pantalla en Más → Reglas y recomendaciones | 9b | hecho |
 | Suscripciones | Detectar cargos recurrentes, duplicados y sospechosos; avisos de alza y de próximo cargo; pantalla en Más → Suscripciones | 10 | hecho |
-| Deudas y metas | Plan de pago de deudas, metas de ahorro con aportaciones | 11 | pendiente |
+| Deudas y metas | Plan de pago avalancha o bola de nieve con extra mensual y fecha de liquidación; aviso 3 días antes del pago; metas con aportaciones, progreso y fecha estimada; pantallas en Más → Deudas y Más → Metas | 11 | hecho |
 | Forecast y score | Proyección de saldo (3 escenarios) y score financiero | 12 | pendiente |
 | Copiloto | Chat con IA sobre las finanzas del hogar | 13 | pendiente |
 | Reportes | Reportes mensuales en PDF, Excel y CSV | 14 | pendiente |
@@ -58,6 +58,8 @@ inglés y portugués.
 
 - Suscripciones: solo se detectan en cuentas compartidas, con 3 cargos regulares; aún no se crean a
   mano ni se marcan como canceladas solas cuando dejan de cobrar.
+- Deudas y metas: el saldo de una deuda se actualiza a mano (aún no sigue a la cuenta ligada); las
+  metas no se editan (solo se crean, se aporta o se borran) y las inversiones siguen sin pantalla.
 
 ## Fuera de alcance por ahora
 

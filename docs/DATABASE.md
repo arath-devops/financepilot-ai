@@ -93,6 +93,7 @@ Orden al insertar un movimiento sin categoría: regla aprendida (confianza 1) �
 | `v_account_balances` | Saldo por cuenta, en moneda base y como patrimonio |
 | `v_transactions` | Lista de movimientos con cuenta y categoría |
 | `v_latest_fx_rates` | Último tipo de cambio por par |
+| `v_goals` | Metas con `progress`, `remaining`, `monthly_needed` y `estimated_date` |
 
 ## Seguridad (RLS)
 
@@ -154,6 +155,20 @@ Todo por triggers en `transactions`, solo para gastos que no son transferencia:
 - **Próximo cargo:** diario (`subscription-reminders`), alerta `subscription_upcoming` cuando faltan
   3 días o menos (`sub_next:<sub>:<fecha>`).
 - `transactions.subscription_id` aún no se llena.
+
+## Deudas y metas (fase 11)
+
+- `debts.paid_off_at` y `goals.completed_at` se llenan solos (saldo 0 / meta alcanzada) y se borran
+  si se vuelve atrás. `goals.current_amount` es la suma de `goal_contributions`.
+- **Plan de pago** (`debt_plan`): cada mes suma el interés (`annual_rate / 12`), paga el mayor entre
+  `minimum_payment` y `planned_payment`, y el extra más lo que liberan las deudas ya pagadas va a la
+  prioritaria: avalancha = tasa más alta, bola de nieve = saldo más chico. Todo en moneda base; una
+  deuda sin tipo de cambio queda fuera.
+- **Metas** (`v_goals`): `monthly_needed` = lo que falta / meses hasta `target_date`. `estimated_date`
+  usa `monthly_contribution` o, si no hay, lo aportado en los últimos 90 días entre 3.
+- **Aviso de pago:** diario (`debt-reminders`), alerta `debt_payment_due` cuando el `due_day` cae en
+  3 días o menos (`debt_due:<deuda>:<fecha>`). Deuda privada: solo a su dueño.
+- `investments` sigue sin lógica ni pantalla.
 
 ## Storage
 
