@@ -11,7 +11,29 @@ void main() {
   test('detects file types', () {
     expect(fileTypeFor('Movimientos.CSV'), StatementFileType.csv);
     expect(fileTypeFor('enero.xlsx'), StatementFileType.xlsx);
-    expect(fileTypeFor('estado.pdf'), isNull);
+    expect(fileTypeFor('estado.pdf'), StatementFileType.pdf);
+    expect(fileTypeFor('foto.JPEG'), StatementFileType.image);
+    expect(fileTypeFor('foto.heic'), StatementFileType.image);
+    expect(fileTypeFor('foto.gif'), isNull);
+    expect(StatementFileType.pdf.needsOcr, isTrue);
+    expect(StatementFileType.csv.needsOcr, isFalse);
+    expect(
+      () => readTable(Uint8List(0), StatementFileType.pdf),
+      throwsA(isA<StatementFormatException>()),
+    );
+  });
+
+  test('statements without a year take the latest past date', () {
+    final today = DateTime(2026, 1, 10);
+    expect(parseStatementDate('02/ENE', today: today), DateTime(2026, 1, 2));
+    expect(parseStatementDate('28/DIC', today: today), DateTime(2025, 12, 28));
+    expect(parseStatementDate('15/12', today: today), DateTime(2025, 12, 15));
+    expect(
+      parseStatementDate('15/12', fallbackYear: 2024),
+      DateTime(2024, 12, 15),
+    );
+    expect(parseStatementDate('10.05', today: today), isNull);
+    expect(parseStatementAmount('10.05'), 10.05);
   });
 
   test('parses dates in Mexican bank formats', () {

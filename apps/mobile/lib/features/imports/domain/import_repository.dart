@@ -37,24 +37,48 @@ class ImportSummary {
 }
 
 class ImportFailure implements Exception {
-  const new(this.message, {this.network = false});
+  const new(this.message, {this.network = false, this.ocrUnavailable = false});
 
   final String message;
   final bool network;
+
+  /// The server has no OCR credentials (Azure) configured.
+  final bool ocrUnavailable;
 
   @override
   String toString() => 'ImportFailure($message)';
 }
 
+/// Table read from a PDF or photo by the OCR service.
+class OcrResult {
+  const new({required this.rows, required this.pages});
+
+  final List<List<String>> rows;
+  final int pages;
+}
+
 abstract interface class ImportRepository {
-  /// Stores the original file, registers the job and imports [rows].
+  /// Stores the original file in `statements/<household>/...` and returns its path.
+  Future<String> upload({
+    required String householdId,
+    required String fileName,
+    required StatementFileType type,
+    required Uint8List bytes,
+  });
+
+  /// Reads the movements table of an uploaded PDF or image.
+  Future<OcrResult> ocr(String storagePath);
+
+  /// Registers the job for the uploaded file and imports [rows].
   Future<ImportSummary> import({
     required String householdId,
     required String accountId,
     required String fileName,
     required StatementFileType type,
-    required Uint8List bytes,
+    required String storagePath,
+    required int sizeBytes,
     required List<StatementRow> rows,
+    int? pages,
   });
 
   Future<List<ImportJob>> history(String householdId);

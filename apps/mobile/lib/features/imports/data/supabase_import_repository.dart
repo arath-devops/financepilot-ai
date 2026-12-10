@@ -9,11 +9,31 @@ class SupabaseImportRepository implements ImportRepository {
 
   final SupabaseClient _client;
 
-  static const Map<StatementFileType, String> _mime = {
-    StatementFileType.csv: 'text/csv',
-    StatementFileType.xlsx:
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  };
+  /// Content type for the uploaded original.
+  static String mimeFor(String fileName, StatementFileType type) =>
+      switch (type) {
+        StatementFileType.csv => 'text/csv',
+        StatementFileType.xlsx =>
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        StatementFileType.pdf => 'application/pdf',
+        StatementFileType.image => switch (fileName
+            .split('.')
+            .last
+            .toLowerCase()) {
+          'png' => 'image/png',
+          'heic' => 'image/heic',
+          _ => 'image/jpeg',
+        },
+      };
+
+  /// Storage-safe name; the extension is lower-cased so the OCR function
+  /// recognises it.
+  static String safeFileName(String fileName) {
+    final dot = fileName.lastIndexOf('.');
+    final base = dot > 0 ? fileName.substring(0, dot) : fileName;
+    final ext = dot > 0 ? fileName.substring(dot).toLowerCase() : '';
+    return '$base$ext'.replaceAll(RegExp('[^A-Za-z0-9._-]'), '_');
+  }
 
   Future<T> _guard<T>(Future<T> Function() body) async {
     try {
@@ -37,17 +57,13 @@ class SupabaseImportRepository implements ImportRepository {
   }
 
   @override
-  Future<ImportSummary> import({
+  Future<String> upload({
     required String householdId,
-    required String accountId,
     required String fileName,
     required StatementFileType type,
     required Uint8List bytes,
-    required List<StatementRow> rows,
   }) => _guard(() async {
-    final uid = _client.auth.currentUser?.id;
-    if (uid == null) throw const ImportFailure('not signed in');
-    final safeName = fileName.replaceAll(RegExp('[^A-Za-z0-9._-]'), '_');
+    final safeName = safeFileName(fileName);
     final path =
         '$householdId/${DateTime.now().millisecondsSinceEpoch}-$safeName';
     await _client.storage
@@ -55,8 +71,47 @@ class SupabaseImportRepository implements ImportRepository {
         .uploadBinary(
           path,
           bytes,
-          fileOptions: FileOptions(contentType: _mime[type]),
+          fileOptions: FileOptions(contentType: mimeFor(fileName, type)),
         );
+    return path;
+  });
+
+  @override
+  Future<OcrResult> ocr(String storagePath) => _guard(() async {
+    try {
+      final res = await _client.functions.invoke(
+        'ocr-statement',
+        body: {'storage_path': storagePath},
+      );
+      final data = res.data as Map<String, dynamic>;
+      return OcrResult(
+        rows: [
+          for (final row in data['rows'] as List<dynamic>)
+            [for (final c in row as List<dynamic>) '$c'],
+        ],
+        pages: data['pages'] as int? ?? 0,
+      );
+    } on FunctionException catch (e) {
+      throw ImportFailure(
+        '${e.status} ${e.details}',
+        ocrUnavailable: e.status == 503,
+      );
+    }
+  });
+
+  @override
+  Future<ImportSummary> import({
+    required String householdId,
+    required String accountId,
+    required String fileName,
+    required StatementFileType type,
+    required String storagePath,
+    required int sizeBytes,
+    required List<StatementRow> rows,
+    int? pages,
+  }) => _guard(() async {
+    final uid = _client.auth.currentUser?.id;
+    if (uid == null) throw const ImportFailure('not signed in');
     final job = await _client
         .from('import_jobs')
         .insert({
@@ -65,8 +120,10 @@ class SupabaseImportRepository implements ImportRepository {
           'uploaded_by': uid,
           'file_name': fileName,
           'file_type': type.name,
-          'storage_path': path,
-          'size_bytes': bytes.length,
+          'storage_path': storagePath,
+          'size_bytes': sizeBytes,
+          if (type.needsOcr) 'ocr_provider': 'azure_document_intelligence',
+          'pages': ?pages,
         })
         .select('id')
         .single();
@@ -115,16 +172,33 @@ class SupabaseImportRepository implements ImportRepository {
 class UnavailableImportRepository implements ImportRepository {
   const new();
 
+  static const _failure = ImportFailure(
+    'backend not configured',
+    network: true,
+  );
+
+  @override
+  Future<String> upload({
+    required String householdId,
+    required String fileName,
+    required StatementFileType type,
+    required Uint8List bytes,
+  }) async => throw _failure;
+
+  @override
+  Future<OcrResult> ocr(String storagePath) async => throw _failure;
+
   @override
   Future<ImportSummary> import({
     required String householdId,
     required String accountId,
     required String fileName,
     required StatementFileType type,
-    required Uint8List bytes,
+    required String storagePath,
+    required int sizeBytes,
     required List<StatementRow> rows,
-  }) async =>
-      throw const ImportFailure('backend not configured', network: true);
+    int? pages,
+  }) async => throw _failure;
 
   @override
   Future<List<ImportJob>> history(String householdId) async => const [];

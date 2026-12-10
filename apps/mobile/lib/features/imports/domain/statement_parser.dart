@@ -8,13 +8,23 @@ import 'package:financepilot/core/money/money_format.dart';
 /// Pure parsing of bank exports (CSV / XLSX) into rows ready to import.
 /// No I/O, so every bank format we meet can be pinned down with a unit test.
 
-enum StatementFileType { csv, xlsx }
+enum StatementFileType {
+  csv,
+  xlsx,
+  pdf,
+  image;
+
+  /// PDFs and photos go through OCR on the server instead of [readTable].
+  bool get needsOcr => this == pdf || this == image;
+}
 
 StatementFileType? fileTypeFor(String fileName) {
   final ext = fileName.split('.').last.toLowerCase();
   return switch (ext) {
     'csv' || 'txt' => StatementFileType.csv,
     'xlsx' => StatementFileType.xlsx,
+    'pdf' => StatementFileType.pdf,
+    'png' || 'jpg' || 'jpeg' || 'heic' => StatementFileType.image,
     _ => null,
   };
 }
@@ -33,6 +43,8 @@ List<List<String>> readTable(Uint8List bytes, StatementFileType type) =>
     switch (type) {
       StatementFileType.csv => _readCsv(bytes),
       StatementFileType.xlsx => _readXlsx(bytes),
+      StatementFileType.pdf || StatementFileType.image =>
+        throw const StatementFormatException('needs OCR'),
     };
 
 List<List<String>> _readCsv(Uint8List bytes) {
@@ -229,9 +241,16 @@ const _months = {
   'dez': 12,
 };
 
-/// Accepts `2026-01-31`, `31/01/2026`, `31-01-26`, `31/ene/2026`, `31 ENE 2026`.
+/// Accepts `2026-01-31`, `31/01/2026`, `31-01-26`, `31/ene/2026`, `31 ENE 2026`,
+/// and year-less `31/ENE` or `31/01` as printed in PDF statements.
 /// Numeric dates are day-first (Mexico) unless [dayFirst] is false.
-DateTime? parseStatementDate(String input, {bool dayFirst = true}) {
+/// Year-less dates take [fallbackYear], or the latest year that is not in the future.
+DateTime? parseStatementDate(
+  String input, {
+  bool dayFirst = true,
+  int? fallbackYear,
+  DateTime? today,
+}) {
   final v = input.trim().toLowerCase();
   if (v.isEmpty) return null;
   var m = RegExp(r'^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})').firstMatch(v);
@@ -252,7 +271,27 @@ DateTime? parseStatementDate(String input, {bool dayFirst = true}) {
     final (day, month) = dayFirst ? (a, b) : (b, a);
     return _date(_year(m[3]!), month, day);
   }
-  return null;
+  // Year-less: "02/ENE", "2 ene", "02/01".
+  int? month;
+  int? day;
+  m = RegExp(r'^(\d{1,2})[-/. ]([a-zç]{3})[a-z]*\.?$').firstMatch(v);
+  if (m != null) {
+    month = _months[m[2]];
+    day = int.parse(m[1]!);
+  } else {
+    // Only "/" and "-": "10.05" is an amount, not a date.
+    m = RegExp(r'^(\d{1,2})[-/](\d{1,2})$').firstMatch(v);
+    if (m != null) {
+      final a = int.parse(m[1]!);
+      final b = int.parse(m[2]!);
+      (day, month) = dayFirst ? (a, b) : (b, a);
+    }
+  }
+  if (month == null || day == null) return null;
+  final now = today ?? DateTime.now();
+  var year = fallbackYear ?? now.year;
+  if (fallbackYear == null && DateTime(year, month, day).isAfter(now)) year--;
+  return _date(year, month, day);
 }
 
 int _year(String y) => y.length == 2 ? 2000 + int.parse(y) : int.parse(y);
