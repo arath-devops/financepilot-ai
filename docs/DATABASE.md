@@ -78,12 +78,12 @@ Orden al insertar un movimiento sin categoría: regla aprendida (confianza 1) �
 | Tabla | Para qué | Fase |
 |---|---|---|
 | `alerts` | Avisos; `dedupe_key` único por hogar; `user_id` nulo = todo el hogar | 9 |
-| `forecasts` | Proyección de saldo por escenario | 12 |
+| `forecasts` | Proyección de saldo por horizonte y escenario, con `history_months`, `monthly_income`, `monthly_expense` | 12 |
 | `financial_scores` | Score financiero | 12 |
 | `insights` | Recomendaciones e insights (`kind`), con `user_id`, `rule_id`, `dedupe_key` y `read_at` | 9b / 12 |
-| `reports` | Reportes generados | 14 |
+| `reports` | Reportes generados en el servidor (sin uso aún: la fase 14 arma los reportes en la app) | 14 |
 | `ai_usage` | Tokens, costo y resultado de cada llamada a IA | 7 |
-| `audit_log`, `activity_log` | Auditoría y actividad | 15 |
+| `audit_log`, `activity_log` | Auditoría y actividad; solo el admin las lee (panel de la fase 15) | 15 |
 | `chat_conversations`, `chat_messages` | Copiloto, privado por persona | 13 |
 
 ## Vistas
@@ -169,6 +169,35 @@ Todo por triggers en `transactions`, solo para gastos que no son transferencia:
 - **Aviso de pago:** diario (`debt-reminders`), alerta `debt_payment_due` cuando el `due_day` cae en
   3 días o menos (`debt_due:<deuda>:<fecha>`). Deuda privada: solo a su dueño.
 - `investments` sigue sin lógica ni pantalla.
+
+## Proyección y score (fase 12)
+
+Los calcula `private.refresh_financial_health(hogar)`: diario 13:15 UTC (`financial-health`) y cada vez
+que la app abre la pantalla (`refresh_financial_health`). Solo usa lo compartido del hogar (cuentas,
+deudas, metas y presupuestos `household`); lo privado nunca entra.
+
+- **Historial:** ingreso y gasto (moneda base, sin transferencias) de los últimos 6 meses cerrados con
+  movimientos. Menos de 3 meses = pocos datos (`history_months`).
+- **Proyección** (`forecasts`, 90/180/365 días): parte del saldo disponible (débito, ahorro, efectivo,
+  monederos) y suma cada mes ingreso − gasto. Probable = medianas; conservador = ingreso p20 y gasto
+  p80; optimista = ingreso p80 y gasto p20. Serie con un punto por mes. `negative_on` = día en que el
+  saldo cruza cero dentro del horizonte. Si el probable cruza en 30 días o menos → alerta
+  `negative_forecast` (`neg_forecast:<AAAA-MM>`, una por mes).
+- **Score** (`financial_scores`, uno por día, `user_id` nulo = hogar). Cada componente vale de 0 a su
+  peso; uno sin datos no cuenta y su peso se reparte entre los demás:
+
+| Componente (`components`) | Peso | Puntos completos cuando |
+|---|---|---|
+| `savings_rate` | 20 | (ingreso − gasto) / ingreso ≥ 20 % |
+| `emergency_fund` | 15 | saldo disponible ≥ 6 meses de gasto |
+| `debt_load` | 15 | pagos de deuda / ingreso ≤ 30 % (0 puntos en 60 %) |
+| `credit_use` | 10 | saldo / límite de tarjetas ≤ 30 % (0 en 100 %) |
+| `budget_adherence` | 15 | todos los presupuestos del hogar cerraron el mes pasado en su límite |
+| `income_stability` | 10 | variación del ingreso mensual 0 (0 puntos con coeficiente ≥ 0.5; requiere 3 meses) |
+| `goals` | 15 | metas compartidas al 100 % (promedio del avance) |
+
+Cada componente guarda `{weight, value, score, points}`. Si baja 5 puntos o más respecto al último
+score → alerta `score_drop` (`score_drop:<fecha>`).
 
 ## Storage
 

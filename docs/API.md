@@ -19,8 +19,9 @@ Todas exigen sesión (`authenticated`) salvo que se indique.
 | `budget_status(p_household, p_on=current_date)` | jsonb[] | Presupuestos con gasto, restante, ritmo y estado |
 | `preview_rule(p_rule, p_on=current_date)` | jsonb[] | Qué haría una regla hoy, sin guardar nada |
 | `debt_plan(p_household, p_strategy='avalanche', p_extra=0)` | jsonb | Plan de pago de deudas (`avalanche` o `snowball`) |
+| `refresh_financial_health(p_household)` | void | Recalcula hoy la proyección y el score del hogar (cualquier miembro) |
 | `fx_rate(p_from, p_to, p_date)` | numeric | Tipo de cambio vigente a una fecha |
-| `admin_stats()` | jsonb | Métricas globales (solo `app_role = admin`) |
+| `admin_stats()` | jsonb | Métricas globales (solo `app_role = admin`); ver abajo |
 
 Errores comunes: `P0002` hogar no visible, `23514` validación (`check_violation`), `42501` sin
 permiso, `23505` duplicado.
@@ -69,6 +70,25 @@ La app crea, edita y borra deudas y metas directo (RLS) y aporta o retira con un
 `goal_contributions` (monto negativo = retiro). Lee las metas de `v_goals`, que ya trae `progress`,
 `remaining`, `monthly_needed` y `estimated_date`.
 
+### Reportes
+
+Sin endpoint propio: la app llama `dashboard` del mes y lee `v_transactions` (RLS), así que el reporte
+solo trae lo que quien lo pide puede ver. Detalle en [ARCHITECTURE.md](ARCHITECTURE.md).
+
+### Admin
+
+`admin_stats()` devuelve conteos sin datos personales: `users`, `new_users_last_30d`,
+`active_users_last_7d`, `households`, `accounts`, `transactions`, `imports_last_7d`,
+`imports_failed_last_7d`, `storage_bytes` (suma de `storage.objects`), `ai_cost_usd_last_30d`,
+`ai_calls_last_30d`, `ai_failed_last_30d` y `ai_by_feature` (`{feature: {calls, cost_usd}}`).
+Actividad y auditoría se leen directo de `activity_log` y `audit_log` (RLS: solo admin).
+
+### Proyección y score (tablas `forecasts`, `financial_scores`)
+
+La app llama `refresh_financial_health` al abrir Más → Proyección y score y luego lee las tablas (RLS):
+`forecasts` (9 filas: 3 horizontes × 3 escenarios; `series` = `[{date, balance}]` mensual) y los
+últimos 30 `financial_scores` con `user_id` nulo. Detalle del cálculo en [DATABASE.md](DATABASE.md).
+
 ## Edge Functions (`/functions/v1/<nombre>`)
 
 | Función | Quién la llama | Auth | Entrada → salida | Secretos |
@@ -77,11 +97,17 @@ La app crea, edita y borra deudas y metas directo (RLS) y aporta o retira con un
 | `fx-sync` | pg_cron (L-V 12:30 y 19:00 UTC) | header `x-fx-sync-secret` | POST → `{status, source, rows}` | `FX_SYNC_SECRET`, `BANXICO_TOKEN` (opcional) |
 | `ocr-statement` | App | JWT del usuario | `{storage_path}` → `{rows: string[][], pages}` | `AZURE_DI_ENDPOINT`, `AZURE_DI_KEY` |
 | `categorize` | App | JWT del usuario | `{household_id}` → `{processed, categorized, review, more}` (lotes de 50) | `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional) |
+| `copilot` | App | JWT del usuario | `{household_id, message, conversation_id?}` → `{conversation_id, answer}` | `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional) |
 | `dispatch-alerts` | pg_cron (cada 5 min) | header `x-dispatch-secret` | POST → `{alerts, sent, deferred, failed}` | `DISPATCH_ALERTS_SECRET`, `FCM_SERVICE_ACCOUNT` |
 
-- Sin su servicio configurado, `ocr-statement`, `categorize` y `dispatch-alerts` responden **503**
+- Sin su servicio configurado, `ocr-statement`, `categorize`, `copilot` y `dispatch-alerts` responden **503**
   (`ocr_not_configured`, `ai_not_configured`, `push_not_configured`) y la app lo explica.
 - Las funciones con JWT usan el cliente del usuario: la RLS decide qué ven.
+- `copilot`: pregunta de 1 a 2000 caracteres. Arma con la sesión del usuario (RLS) un resumen del
+  hogar (`dashboard` del mes, `budget_status`, suscripciones activas, deudas, metas, último score y
+  proyección probable) y lo manda con los últimos 10 mensajes, enmascarados. Guarda pregunta y
+  respuesta en `chat_messages` (crea la conversación si no viene) y registra el uso en `ai_usage`.
+  `404 conversation_not_found` si la conversación no es de quien llama; `502 ai_failed` sin guardar.
 - pg_cron toma `project_url` y los secretos de Vault (ver README).
 
 ## Tareas programadas
@@ -93,3 +119,4 @@ La app crea, edita y borra deudas y metas directo (RLS) y aporta o retira con un
 | `evaluate-rules` | `0 13 * * *` | SQL `private.evaluate_all_rules()` |
 | `subscription-reminders` | `5 13 * * *` | SQL `private.subscription_reminders()` |
 | `debt-reminders` | `10 13 * * *` | SQL `private.debt_reminders()` |
+| `financial-health` | `15 13 * * *` | SQL `private.refresh_all_financial_health()` |

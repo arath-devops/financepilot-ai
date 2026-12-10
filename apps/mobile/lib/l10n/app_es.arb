@@ -732,5 +732,130 @@
         "type": "String"
       }
     }
-  }
+  },
+  "forecastTitle": "Proyección y score",
+  "forecastSubtitle": "Cómo vas y hacia dónde va tu saldo",
+  "forecastEmpty": "Aún no hay datos. Registra o importa tus movimientos y aquí verás tu score y tu proyección.",
+  "scoreTitle": "Score financiero",
+  "scoreUp": "Subió {points} pts",
+  "@scoreUp": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreDown": "Bajó {points} pts",
+  "@scoreDown": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreTrend": "Tendencia del score",
+  "scoreNoData": "Sin datos",
+  "scorePoints": "{points} de {max} pts",
+  "@scorePoints": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreSavingsRate": "Tasa de ahorro",
+  "scoreSavingsRateTip": "Aparta al menos el 20 % de tu ingreso apenas llegue.",
+  "scoreEmergencyFund": "Fondo de emergencia",
+  "scoreEmergencyFundTip": "Junta hasta 6 meses de gastos en tus cuentas.",
+  "scoreDebtLoad": "Nivel de deuda",
+  "scoreDebtLoadTip": "Procura que tus pagos de deuda no pasen del 30 % de tu ingreso.",
+  "scoreCreditUse": "Uso de crédito",
+  "scoreCreditUseTip": "Usa menos del 30 % del límite de tus tarjetas.",
+  "scoreBudgets": "Presupuestos",
+  "scoreBudgetsTip": "Ajusta los presupuestos que se pasaron el mes pasado.",
+  "scoreIncomeStability": "Estabilidad de ingresos",
+  "scoreIncomeStabilityTip": "Tus ingresos varían mucho; un colchón te ayuda en los meses flojos.",
+  "scoreGoals": "Metas",
+  "scoreGoalsTip": "Aporta a tus metas cada mes, aunque sea poco.",
+  "forecastConservative": "Conservador",
+  "forecastProbable": "Probable",
+  "forecastOptimistic": "Optimista",
+  "forecastMonths": "{count} meses",
+  "@forecastMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "forecastChartTitle": "Saldo proyectado",
+  "forecastBasis": "Con base en un ingreso de {income} y un gasto de {expense} al mes.",
+  "@forecastBasis": {
+    "placeholders": {
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastNegative": "Ojo: a este ritmo tu saldo llegaría a cero el {date}.",
+  "@forecastNegative": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastFewData": "Pocos datos: con menos de 3 meses de historial la proyección es aproximada.",
+  "copilotTitle": "Pregúntale a tus finanzas",
+  "copilotIntro": "Respondo con tus movimientos, presupuestos, suscripciones, deudas, metas y proyección. Solo uso lo que tú puedes ver en la app.",
+  "copilotHint": "Escribe tu pregunta",
+  "copilotSend": "Enviar",
+  "copilotNewChat": "Nueva conversación",
+  "copilotSuggestionSpending": "¿En qué gasté más este mes?",
+  "copilotSuggestionSubscriptions": "¿Cuánto pago al año en suscripciones?",
+  "copilotSuggestionBudget": "¿Cómo voy con mis presupuestos?",
+  "copilotUnavailable": "El copiloto aún no está configurado en el servidor.",
+  "reportsTitle": "Reportes",
+  "reportsSubtitle": "Descarga tu mes en PDF, Excel o CSV",
+  "reportMonth": "Mes",
+  "reportPdf": "PDF",
+  "reportExcel": "Excel",
+  "reportCsv": "CSV",
+  "reportHint": "El PDF y el Excel traen el resumen, el gasto por categoría y los movimientos del mes. El CSV trae solo los movimientos.",
+  "reportFailed": "No pudimos generar el reporte. Intenta de nuevo.",
+  "reportSummary": "Resumen",
+  "reportByCategory": "Gasto por categoría",
+  "reportMovements": "Movimientos",
+  "reportDate": "Fecha",
+  "reportDescription": "Descripción",
+  "reportCategory": "Categoría",
+  "reportAccount": "Cuenta",
+  "reportAmount": "Monto",
+  "reportCurrency": "Moneda",
+  "adminTitle": "Administración",
+  "adminSubtitle": "Usuarios, uso, almacenamiento e IA",
+  "adminUsers": "Usuarios",
+  "adminRegistered": "Registrados",
+  "adminNewUsers": "Nuevos (30 días)",
+  "adminActiveUsers": "Activos (7 días)",
+  "adminUsage": "Uso del sistema",
+  "adminHouseholds": "Hogares",
+  "adminAccounts": "Cuentas",
+  "adminTransactions": "Movimientos",
+  "adminImports": "Importaciones (7 días)",
+  "adminImportsFailed": "Importaciones fallidas (7 días)",
+  "adminStorage": "Almacenamiento",
+  "adminAi": "IA (30 días)",
+  "adminAiCalls": "Llamadas",
+  "adminAiFailed": "Fallidas",
+  "adminAiCost": "Costo",
+  "adminActivity": "Actividad reciente",
+  "adminAudit": "Auditoría",
+  "adminNoActivity": "Sin registros"
 }
