@@ -432,5 +432,22 @@
   "copilotSuggestionSpending": "What did I spend the most on this month?",
   "copilotSuggestionSubscriptions": "How much do I pay a year in subscriptions?",
   "copilotSuggestionBudget": "How are my budgets going?",
-  "copilotUnavailable": "The copilot isn't set up on the server yet."
+  "copilotUnavailable": "The copilot isn't set up on the server yet.",
+  "reportsTitle": "Reports",
+  "reportsSubtitle": "Download your month as PDF, Excel or CSV",
+  "reportMonth": "Month",
+  "reportPdf": "PDF",
+  "reportExcel": "Excel",
+  "reportCsv": "CSV",
+  "reportHint": "The PDF and Excel include the summary, spending by category and the month's movements. The CSV has only the movements.",
+  "reportFailed": "We couldn't build the report. Please try again.",
+  "reportSummary": "Summary",
+  "reportByCategory": "Spending by category",
+  "reportMovements": "Movements",
+  "reportDate": "Date",
+  "reportDescription": "Description",
+  "reportCategory": "Category",
+  "reportAccount": "Account",
+  "reportAmount": "Amount",
+  "reportCurrency": "Currency"
 }

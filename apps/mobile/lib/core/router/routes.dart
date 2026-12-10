@@ -22,6 +22,7 @@ abstract final class Routes {
   static const debts = '/more/debts';
   static const goals = '/more/goals';
   static const forecast = '/more/forecast';
+  static const reports = '/more/reports';
   static const alerts = '/dashboard/alerts';
   static const newAccount = '/more/accounts/new';
   static String editAccount(String id) => '/more/accounts/$id';

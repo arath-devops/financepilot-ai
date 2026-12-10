@@ -70,6 +70,11 @@ La app crea, edita y borra deudas y metas directo (RLS) y aporta o retira con un
 `goal_contributions` (monto negativo = retiro). Lee las metas de `v_goals`, que ya trae `progress`,
 `remaining`, `monthly_needed` y `estimated_date`.
 
+### Reportes
+
+Sin endpoint propio: la app llama `dashboard` del mes y lee `v_transactions` (RLS), así que el reporte
+solo trae lo que quien lo pide puede ver. Detalle en [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ### Proyección y score (tablas `forecasts`, `financial_scores`)
 
 La app llama `refresh_financial_health` al abrir Más → Proyección y score y luego lee las tablas (RLS):

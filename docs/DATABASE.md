@@ -81,7 +81,7 @@ Orden al insertar un movimiento sin categoría: regla aprendida (confianza 1) �
 | `forecasts` | Proyección de saldo por horizonte y escenario, con `history_months`, `monthly_income`, `monthly_expense` | 12 |
 | `financial_scores` | Score financiero | 12 |
 | `insights` | Recomendaciones e insights (`kind`), con `user_id`, `rule_id`, `dedupe_key` y `read_at` | 9b / 12 |
-| `reports` | Reportes generados | 14 |
+| `reports` | Reportes generados en el servidor (sin uso aún: la fase 14 arma los reportes en la app) | 14 |
 | `ai_usage` | Tokens, costo y resultado de cada llamada a IA | 7 |
 | `audit_log`, `activity_log` | Auditoría y actividad | 15 |
 | `chat_conversations`, `chat_messages` | Copiloto, privado por persona | 13 |

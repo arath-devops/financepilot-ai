@@ -44,7 +44,7 @@ inglés y portugués.
 | Deudas y metas | Plan de pago avalancha o bola de nieve con extra mensual y fecha de liquidación; aviso 3 días antes del pago; metas con aportaciones, progreso y fecha estimada; pantallas en Más → Deudas y Más → Metas | 11 | hecho |
 | Forecast y score | Proyección de saldo a 3, 6 y 12 meses (conservador, probable, optimista) con aviso si se acaba el saldo en 30 días; score financiero 0-100 con 7 componentes, tendencia, consejo por componente y aviso si baja 5 puntos; pantalla en Más → Proyección y score | 12 | hecho |
 | Copiloto | "Pregúntale a tus finanzas": chat con IA que responde con el mes en curso, 12 meses, categorías, presupuestos, suscripciones, deudas, metas, score y proyección que quien pregunta puede ver; conversaciones privadas; pestaña Copiloto | 13 | hecho |
-| Reportes | Reportes mensuales en PDF, Excel y CSV | 14 | pendiente |
+| Reportes | Reporte de un mes (últimos 12) en PDF, Excel o CSV: resumen, gasto por categoría y movimientos; pantalla en Más → Reportes | 14 | hecho |
 | Admin | Panel de administración, auditoría y uso de IA | 15 | pendiente |
 | Lanzamiento | Seguridad, rendimiento, tiendas y monitoreo | 16 | pendiente |
 
@@ -65,6 +65,9 @@ inglés y portugués.
   no hay versión personal.
 - Copiloto: la IA recibe un resumen fijo (no consulta movimientos sueltos ni otros meses) y la
   app aún no lista conversaciones pasadas (se guardan, pero cada visita empieza una nueva).
+- Reportes: se arman en el dispositivo y no se guardan en el servidor (la tabla `reports` y el
+  bucket `reports` siguen sin uso); el PDF aún no trae gráficas ni recomendaciones de IA, ni hay
+  envío por correo o programado. El PDF usa Helvetica: caracteres fuera de Latin-1 salen como `?`.
 
 ## Fuera de alcance por ahora
 

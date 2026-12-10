@@ -820,5 +820,22 @@
   "copilotSuggestionSpending": "¿En qué gasté más este mes?",
   "copilotSuggestionSubscriptions": "¿Cuánto pago al año en suscripciones?",
   "copilotSuggestionBudget": "¿Cómo voy con mis presupuestos?",
-  "copilotUnavailable": "El copiloto aún no está configurado en el servidor."
+  "copilotUnavailable": "El copiloto aún no está configurado en el servidor.",
+  "reportsTitle": "Reportes",
+  "reportsSubtitle": "Descarga tu mes en PDF, Excel o CSV",
+  "reportMonth": "Mes",
+  "reportPdf": "PDF",
+  "reportExcel": "Excel",
+  "reportCsv": "CSV",
+  "reportHint": "El PDF y el Excel traen el resumen, el gasto por categoría y los movimientos del mes. El CSV trae solo los movimientos.",
+  "reportFailed": "No pudimos generar el reporte. Intenta de nuevo.",
+  "reportSummary": "Resumen",
+  "reportByCategory": "Gasto por categoría",
+  "reportMovements": "Movimientos",
+  "reportDate": "Fecha",
+  "reportDescription": "Descripción",
+  "reportCategory": "Categoría",
+  "reportAccount": "Cuenta",
+  "reportAmount": "Monto",
+  "reportCurrency": "Moneda"
 }
