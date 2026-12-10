@@ -93,7 +93,7 @@ Deno.serve((req) =>
             const row = { household_id: householdId, user_id: userId, title };
             id = check(
               await client.from('chat_conversations').insert(row).select('id').single(),
-            ).id as string;
+            )!.id as string;
           }
           check(
             await client.from('chat_messages').insert([
