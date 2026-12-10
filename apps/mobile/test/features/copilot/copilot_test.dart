@@ -40,10 +40,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Respuesta a: ¿Y Uber?'), findsOneWidget);
-    expect(copilot.calls, [
-      '-:¿En qué gasté más este mes?',
-      'c1:¿Y Uber?',
-    ]);
+    expect(copilot.calls, ['-:¿En qué gasté más este mes?', 'c1:¿Y Uber?']);
 
     await tester.tap(find.byTooltip('Nueva conversación'));
     await tester.pumpAndSettle();
