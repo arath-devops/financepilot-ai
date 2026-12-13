@@ -1,5 +1,6 @@
 import 'package:financepilot/core/router/routes.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/categorization/domain/categorization.dart';
 import 'package:financepilot/features/categorization/presentation/controllers/categorization_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
@@ -136,7 +137,7 @@ class _CategorizationPageState extends ConsumerState<CategorizationPage> {
             constraints: const BoxConstraints(maxWidth: 720),
             child: ListView(
               padding: const EdgeInsets.all(16),
-              children: [
+              children: staggerAll([
                 _StatsCard(stats: stats),
                 if (stats.uncategorized > 0) ...[
                   const SizedBox(height: 12),
@@ -229,7 +230,7 @@ class _CategorizationPageState extends ConsumerState<CategorizationPage> {
                     ),
                   ],
                 },
-              ],
+              ]),
             ),
           ),
         ),

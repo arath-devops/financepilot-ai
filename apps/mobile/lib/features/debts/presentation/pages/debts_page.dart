@@ -1,6 +1,7 @@
 import 'package:financepilot/core/money/currency.dart';
 import 'package:financepilot/core/money/money_format.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/debts/domain/debt.dart';
 import 'package:financepilot/features/debts/presentation/controllers/debt_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
@@ -63,7 +64,7 @@ class _DebtsPageState extends ConsumerState<DebtsPage> {
             );
           return ListView(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
-            children: [
+            children: staggerAll([
               SegmentedButton<DebtStrategy>(
                 key: const Key('debt-strategy'),
                 showSelectedIcon: false,
@@ -141,7 +142,7 @@ class _DebtsPageState extends ConsumerState<DebtsPage> {
                       ? () => _showDebtForm(context, debt: d)
                       : null,
                 ),
-            ],
+            ]),
           );
         },
       ),

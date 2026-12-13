@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:financepilot/core/theme/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -225,3 +227,76 @@ class PageSkeleton extends StatelessWidget {
     );
   }
 }
+
+/// Staggered entrance for the first items of a list; later ones (reached by
+/// scrolling) appear at once so long lists never feel slow.
+Widget staggered(int i, Widget child) => i < 12
+    ? FadeSlideIn(
+        delay: Duration(milliseconds: 45 * i),
+        child: child,
+      )
+    : child;
+
+/// Three bouncing dots: "the assistant is typing".
+class TypingDots extends StatefulWidget {
+  const new({super.key});
+
+  @override
+  State<TypingDots> createState() => _TypingDotsState();
+}
+
+class _TypingDotsState extends State<TypingDots>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (reduceMotion(context)) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.primary;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, _) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < 3; i++)
+            Transform.translate(
+              // Each dot peaks a third of a cycle after the previous one.
+              offset: Offset(
+                0,
+                -4 * math.max(0, math.sin((_c.value - i / 3) * 2 * math.pi)),
+              ),
+              child: Container(
+                width: 7,
+                height: 7,
+                margin: const EdgeInsets.symmetric(horizontal: 2),
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// [staggered] applied to a whole list of children.
+List<Widget> staggerAll(List<Widget> children) => [
+  for (final (i, w) in children.indexed) staggered(i, w),
+];

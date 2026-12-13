@@ -34,7 +34,7 @@ docs/                      Estos documentos
   score), copilot, reports, admin, settings.
 - **UI:** `material_ui`, gráficas con `fl_chart`, textos en `lib/l10n/app_{es,en,pt}.arb`. Tokens y
   tema en `core/theme` (degradado de marca, modo claro/oscuro con `themeModeProvider`). Animaciones
-  en `core/widgets/motion.dart` (`FadeSlideIn`, `HoverLift`, `Shimmer`/`PageSkeleton`); los bucles se
+  en `core/widgets/motion.dart` (`FadeSlideIn`, `staggered`/`staggerAll` para listas, `HoverLift`, `Shimmer`/`PageSkeleton`, `TypingDots`; las gráficas crecen con `_Reveal`); los bucles se
   detienen con "reducir movimiento" (las pruebas lo activan en `pumpApp`). `web/index.html` trae una
   pantalla de carga que se quita en `flutter-first-frame`.
 - **Reportes:** `features/reports` arma PDF (`pdf`), Excel (`excel`) y CSV (`csv`) en el dispositivo

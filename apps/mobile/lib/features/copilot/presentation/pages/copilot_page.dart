@@ -1,6 +1,7 @@
 import 'package:financepilot/core/theme/app_tokens.dart';
 import 'package:financepilot/core/widgets/app_shell.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/copilot/domain/copilot.dart';
 import 'package:financepilot/features/copilot/presentation/controllers/copilot_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
@@ -103,9 +104,22 @@ class _CopilotPageState extends ConsumerState<CopilotPage> {
                     ? ListView(
                         padding: const EdgeInsets.all(AppTokens.space16),
                         children: [
-                          Text(
-                            l.copilotTitle,
-                            style: Theme.of(context).textTheme.titleLarge,
+                          FadeSlideIn(
+                            child: Row(
+                              children: [
+                                const _AiAvatar(size: 44),
+                                const SizedBox(width: AppTokens.space12),
+                                Expanded(
+                                  child: Text(
+                                    l.copilotTitle,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleLarge
+                                        ?.copyWith(fontWeight: FontWeight.w800),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                           const SizedBox(height: AppTokens.space8),
                           Text(l.copilotIntro),
@@ -114,10 +128,17 @@ class _CopilotPageState extends ConsumerState<CopilotPage> {
                             spacing: AppTokens.space8,
                             runSpacing: AppTokens.space8,
                             children: [
-                              for (final s in suggestions)
-                                ActionChip(
-                                  label: Text(s),
-                                  onPressed: () => _send(s),
+                              for (final (i, s) in suggestions.indexed)
+                                staggered(
+                                  i + 1,
+                                  ActionChip(
+                                    avatar: const Icon(
+                                      Icons.auto_awesome_rounded,
+                                      size: 16,
+                                    ),
+                                    label: Text(s),
+                                    onPressed: () => _send(s),
+                                  ),
                                 ),
                             ],
                           ),
@@ -132,15 +153,22 @@ class _CopilotPageState extends ConsumerState<CopilotPage> {
                               alignment: Alignment.centerLeft,
                               child: Padding(
                                 padding: EdgeInsets.all(AppTokens.space8),
-                                child: SizedBox.square(
-                                  dimension: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    _AiAvatar(),
+                                    SizedBox(width: AppTokens.space8),
+                                    TypingDots(),
+                                  ],
                                 ),
                               ),
                             ),
-                          for (final m in _messages.reversed) _Bubble(m),
+                          for (final m in _messages.reversed)
+                            FadeSlideIn(
+                              key: ObjectKey(m),
+                              offset: 10,
+                              child: _Bubble(m),
+                            ),
                         ],
                       ),
               ),
@@ -194,23 +222,62 @@ class _Bubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final mine = message.fromUser;
-    return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 560),
-        margin: const EdgeInsets.symmetric(vertical: AppTokens.space4),
-        padding: const EdgeInsets.all(AppTokens.space12),
-        decoration: BoxDecoration(
-          color: mine ? colors.primaryContainer : colors.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(AppTokens.radiusLg),
-        ),
-        child: Text(
-          message.text,
-          style: TextStyle(
-            color: mine ? colors.onPrimaryContainer : colors.onSurface,
-          ),
+    const r = Radius.circular(AppTokens.radiusLg);
+    final bubble = Container(
+      constraints: const BoxConstraints(maxWidth: 560),
+      margin: const EdgeInsets.symmetric(vertical: AppTokens.space4),
+      padding: const EdgeInsets.all(AppTokens.space12),
+      decoration: BoxDecoration(
+        gradient: mine ? AppTokens.brandGradient : null,
+        color: mine ? null : colors.surfaceContainerHigh,
+        // The corner next to the speaker stays square, like a chat tail.
+        borderRadius: BorderRadius.only(
+          topLeft: r,
+          topRight: r,
+          bottomLeft: mine ? r : const Radius.circular(4),
+          bottomRight: mine ? const Radius.circular(4) : r,
         ),
       ),
+      child: Text(
+        message.text,
+        style: TextStyle(color: mine ? Colors.white : colors.onSurface),
+      ),
+    );
+    return Align(
+      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+      child: mine
+          ? bubble
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                const _AiAvatar(),
+                const SizedBox(width: AppTokens.space8),
+                Flexible(child: bubble),
+              ],
+            ),
     );
   }
+}
+
+/// Round brand-gradient badge with a sparkle: the assistant's face.
+class _AiAvatar extends StatelessWidget {
+  const new({this.size = 28});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    decoration: const BoxDecoration(
+      gradient: AppTokens.brandGradient,
+      shape: BoxShape.circle,
+    ),
+    child: Icon(
+      Icons.auto_awesome_rounded,
+      size: size * 0.55,
+      color: Colors.white,
+    ),
+  );
 }

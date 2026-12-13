@@ -1,6 +1,7 @@
 import 'package:financepilot/core/money/currency.dart';
 import 'package:financepilot/core/money/money_format.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/subscriptions/domain/subscription.dart';
 import 'package:financepilot/features/subscriptions/presentation/controllers/subscription_providers.dart';
 import 'package:financepilot/l10n/app_localizations.dart';
@@ -42,7 +43,7 @@ class SubscriptionsPage extends ConsumerWidget {
           return RefreshIndicator(
             onRefresh: () => ref.refresh(subscriptionsProvider.future),
             child: ListView(
-              children: [
+              children: staggerAll([
                 if (yearly.isNotEmpty) ...[
                   ListTile(
                     key: const Key('subscriptions-total'),
@@ -58,7 +59,7 @@ class SubscriptionsPage extends ConsumerWidget {
                   const Divider(),
                 ],
                 for (final s in subs) _SubscriptionTile(s),
-              ],
+              ]),
             ),
           );
         },

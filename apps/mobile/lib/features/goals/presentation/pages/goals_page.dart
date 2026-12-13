@@ -1,6 +1,7 @@
 import 'package:financepilot/core/money/currency.dart';
 import 'package:financepilot/core/money/money_format.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/goals/domain/goal.dart';
 import 'package:financepilot/features/goals/presentation/controllers/goal_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
@@ -44,9 +45,9 @@ class GoalsPage extends ConsumerWidget {
               )
             : ListView(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
-                children: [
+                children: staggerAll([
                   for (final g in goals) _GoalCard(g, canWrite: canWrite),
-                ],
+                ]),
               ),
       ),
     );

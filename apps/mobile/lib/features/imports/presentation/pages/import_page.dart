@@ -1,5 +1,6 @@
 import 'package:financepilot/core/money/money_format.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/accounts/domain/account.dart';
 import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
 import 'package:financepilot/features/alerts/presentation/controllers/alert_providers.dart';
@@ -421,7 +422,7 @@ class _History extends ConsumerWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+      children: staggerAll([
         Text(l.importHistory, style: Theme.of(context).textTheme.titleMedium),
         for (final j in jobs)
           ListTile(
@@ -434,7 +435,7 @@ class _History extends ConsumerWidget {
             ),
             isThreeLine: true,
           ),
-      ],
+      ]),
     );
   }
 }
