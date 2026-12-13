@@ -14,7 +14,7 @@ supabase/functions/        Edge Functions en Deno (cada una con handler.ts + pru
 docs/                      Estos documentos
 ```
 
-- **Backend:** Supabase (Postgres 16, Auth, Storage, Edge Functions, pg_cron + pg_net).
+- **Backend:** Supabase (Postgres 17, Auth, Storage, Edge Functions, pg_cron + pg_net).
 - **Lógica de negocio en la base de datos** cuando toca datos (saldos, categorías, dashboard,
   presupuestos, alertas). Las Edge Functions solo hablan con servicios externos (OCR, IA, FX, FCM).
 - **La app solo dibuja.** Lee tablas y vistas con RLS o llama funciones RPC; nunca recalcula cifras.
@@ -68,6 +68,14 @@ son una regla más. Detalle en DATABASE.md.
   de pertenencia al hogar. Toda función o vista nueva revoca `anon` antes de dar permisos.
 - Tablas calculadas (alertas, score, forecast, insights, auditoría): solo la service role escribe.
 - Secretos en `supabase secrets` y Vault; gitleaks en CI.
+- Extensiones fuera de `public`; toda llave foránea con índice (guardas en `17_launch.test.sql`).
+
+## Monitoreo
+
+- **App:** Sentry (`sentry_flutter`) se activa solo si `SENTRY_DSN` viene en la config; sin PII.
+- **Servidor:** logs de Supabase y la Edge Function `health`, revisada cada 15 min por
+  `.github/workflows/uptime.yml` (variable `HEALTH_URL`).
+- Checklist de lanzamiento y lo que requiere cuentas propias: [LAUNCH.md](LAUNCH.md).
 
 ## Calidad y flujo de trabajo
 
@@ -97,7 +105,7 @@ son una regla más. Detalle en DATABASE.md.
 | 13 | Copiloto | hecho |
 | 14 | Reportes | hecho |
 | 15 | Admin y auditoría | hecho |
-| 16 | Endurecimiento y lanzamiento | pendiente |
+| 16 | Endurecimiento y lanzamiento | hecho (falta lo de tus cuentas, ver LAUNCH.md) |
 
 Las tablas de las fases 10 a 15 ya existen desde la fase 1 (ver DATABASE.md); cada fase agrega la
 lógica, las pruebas y la pantalla.

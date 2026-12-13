@@ -38,6 +38,7 @@ Lo que viene después (suscripciones, metas, el copiloto con IA…) está en el
 - [Arquitectura](docs/ARCHITECTURE.md): cómo está construida y el plan de fases.
 - [API del servidor](docs/API.md): funciones RPC y Edge Functions.
 - [Base de datos](docs/DATABASE.md): tablas, permisos y reglas.
+- [Lanzamiento](docs/LAUNCH.md): qué está listo y qué falta para publicar.
 
 ## Cómo está organizado
 
