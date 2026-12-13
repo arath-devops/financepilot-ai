@@ -96,7 +96,7 @@ La app llama `refresh_financial_health` al abrir Más → Proyección y score y 
 | `health` | Monitoreo (sin JWT; la consulta `uptime.yml`) | ninguna | GET → `{status}` | — |
 | `fx-sync` | pg_cron (L-V 12:30 y 19:00 UTC) | header `x-fx-sync-secret` | POST → `{status, source, rows}` | `FX_SYNC_SECRET`, `BANXICO_TOKEN` (opcional) |
 | `ocr-statement` | App | JWT del usuario | `{storage_path}` → `{rows: string[][], pages}` | `AZURE_DI_ENDPOINT`, `AZURE_DI_KEY` |
-| `categorize` | App | JWT del usuario | `{household_id}` → `{processed, categorized, review, more}` (lotes de 50) | `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional) |
+| `categorize` | App (al terminar cada importación y desde Categorización) | JWT del usuario | `{household_id}` → `{processed, categorized, review, more}` (lotes de 50) | `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional) |
 | `copilot` | App | JWT del usuario | `{household_id, message, conversation_id?}` → `{conversation_id, answer}` | `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional) |
 | `dispatch-alerts` | pg_cron (cada 5 min) | header `x-dispatch-secret` | POST → `{alerts, sent, deferred, failed}` | `DISPATCH_ALERTS_SECRET`, `FCM_SERVICE_ACCOUNT` |
 
