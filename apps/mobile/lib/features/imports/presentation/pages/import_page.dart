@@ -8,6 +8,7 @@ import 'package:financepilot/features/household/presentation/controllers/househo
 import 'package:financepilot/features/imports/domain/import_repository.dart';
 import 'package:financepilot/features/imports/domain/statement_parser.dart';
 import 'package:financepilot/features/imports/presentation/controllers/import_providers.dart';
+import 'package:financepilot/features/imports/presentation/widgets/reading_document.dart';
 import 'package:financepilot/features/transactions/presentation/controllers/transactions_providers.dart';
 import 'package:financepilot/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -213,9 +214,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
                   ),
                   if (_reading) ...[
                     const SizedBox(height: 12),
-                    const LinearProgressIndicator(),
-                    const SizedBox(height: 4),
-                    Text(l.ocrReading, key: const Key('ocr-reading')),
+                    const ReadingDocument(),
                   ],
                   if (_error != null) ...[
                     const SizedBox(height: 8),

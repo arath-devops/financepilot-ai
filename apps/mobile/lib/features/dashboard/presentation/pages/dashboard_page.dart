@@ -1,7 +1,10 @@
 import 'package:financepilot/core/money/currency.dart';
 import 'package:financepilot/core/money/money_format.dart';
 import 'package:financepilot/core/router/routes.dart';
+import 'package:financepilot/core/theme/app_tokens.dart';
+import 'package:financepilot/core/widgets/app_shell.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
 import 'package:financepilot/features/accounts/presentation/pages/accounts_page.dart';
 import 'package:financepilot/features/alerts/presentation/controllers/alert_providers.dart';
@@ -60,6 +63,7 @@ class DashboardPage extends ConsumerWidget {
     }
     return Scaffold(
       appBar: AppBar(
+        leading: shellMenuButton(context),
         title: Text(l.navDashboard),
         actions: const [AlertsButton()],
       ),
@@ -194,40 +198,71 @@ class _KpiGrid extends StatelessWidget {
     final k = data.kpis;
     final rate = k.savingsRate;
     final cards = [
-      ('kpi-balance', l.kpiBalance, k.balance, null),
-      ('kpi-income', l.kpiIncome, k.income, _change(l, k.income, k.prevIncome)),
+      (
+        'kpi-balance',
+        l.kpiBalance,
+        k.balance,
+        null,
+        Icons.account_balance_wallet_rounded,
+      ),
+      (
+        'kpi-income',
+        l.kpiIncome,
+        k.income,
+        _change(l, k.income, k.prevIncome),
+        Icons.south_west_rounded,
+      ),
       (
         'kpi-expense',
         l.kpiExpense,
         k.expense,
         _change(l, k.expense, k.prevExpense),
+        Icons.north_east_rounded,
       ),
       (
         'kpi-savings',
         l.kpiSavings,
         k.savings,
         rate == null ? null : l.kpiSavingsRate((rate * 100).round()),
+        Icons.savings_rounded,
       ),
-      ('kpi-cash-flow', l.kpiCashFlow, k.cashFlow, l.kpiCashFlowHint),
-      ('kpi-net-worth', l.kpiNetWorth, k.netWorth, null),
-      ('kpi-debts', l.kpiDebts, k.debts, null),
-      ('kpi-investments', l.kpiInvestments, k.investments, null),
+      (
+        'kpi-cash-flow',
+        l.kpiCashFlow,
+        k.cashFlow,
+        l.kpiCashFlowHint,
+        Icons.waves_rounded,
+      ),
+      ('kpi-net-worth', l.kpiNetWorth, k.netWorth, null, Icons.diamond_rounded),
+      ('kpi-debts', l.kpiDebts, k.debts, null, Icons.credit_card_rounded),
+      (
+        'kpi-investments',
+        l.kpiInvestments,
+        k.investments,
+        null,
+        Icons.trending_up_rounded,
+      ),
     ];
     return GridView.count(
       crossAxisCount: columns,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      childAspectRatio: columns == 4 ? 2.4 : 1.7,
+      childAspectRatio: columns == 4 ? 2.1 : 1.35,
       mainAxisSpacing: 4,
       crossAxisSpacing: 4,
       children: [
-        for (final (key, label, value, hint) in cards)
-          _KpiCard(
-            key: Key(key),
-            label: label,
-            value: value,
-            hint: hint,
-            currency: data.currency,
+        for (final (i, (key, label, value, hint, icon)) in cards.indexed)
+          FadeSlideIn(
+            delay: Duration(milliseconds: 40 * i),
+            child: _KpiCard(
+              key: Key(key),
+              label: label,
+              value: value,
+              hint: hint,
+              icon: icon,
+              highlight: i == 0,
+              currency: data.currency,
+            ),
           ),
       ],
     );
@@ -245,45 +280,103 @@ class _KpiCard extends StatelessWidget {
     required this.label,
     required this.value,
     required this.currency,
+    required this.icon,
     this.hint,
+    this.highlight = false,
     super.key,
   });
 
   final String label;
   final double value;
   final Currency currency;
+  final IconData icon;
   final String? hint;
+
+  /// The headline card gets the brand gradient.
+  final bool highlight;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    return Card(
-      margin: const EdgeInsets.all(4),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(label, style: theme.textTheme.labelMedium),
-            const SizedBox(height: 4),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                formatMoney(value, currency, locale: locale),
-                style: theme.textTheme.titleLarge,
+    final fg = highlight ? Colors.white : scheme.onSurface;
+    final muted = highlight
+        ? Colors.white.withValues(alpha: 0.8)
+        : scheme.onSurfaceVariant;
+    return Padding(
+      padding: const EdgeInsets.all(4),
+      child: HoverLift(
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            gradient: highlight ? AppTokens.brandGradient : null,
+            color: highlight ? null : scheme.surface,
+            borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+            border: highlight ? null : Border.all(color: scheme.outlineVariant),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: highlight
+                          ? Colors.white.withValues(alpha: 0.2)
+                          : scheme.primary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      icon,
+                      size: 16,
+                      color: highlight ? Colors.white : scheme.primary,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: muted,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            if (hint != null)
-              Text(
-                hint!,
-                style: theme.textTheme.bodySmall,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              // Counts up from zero the first time the figure appears.
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: value),
+                duration: AppTokens.slow,
+                curve: Curves.easeOutCubic,
+                builder: (context, v, _) => FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    formatMoney(v, currency, locale: locale),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: fg,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.5,
+                    ),
+                  ),
+                ),
               ),
-          ],
+              if (hint != null)
+                Text(
+                  hint!,
+                  style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                )
+              else
+                const SizedBox(height: 16),
+            ],
+          ),
         ),
       ),
     );

@@ -857,5 +857,16 @@
   "adminAiCost": "Costo",
   "adminActivity": "Actividad reciente",
   "adminAudit": "Auditoría",
-  "adminNoActivity": "Sin registros"
+  "adminNoActivity": "Sin registros",
+  "navSectionMain": "Principal",
+  "navSectionFinance": "Finanzas",
+  "navSectionSettings": "Configuración",
+  "toggleTheme": "Cambiar tema claro/oscuro",
+  "toggleSidebar": "Contraer o expandir menú",
+  "authHeroTitle": "Toma el control de tu dinero.",
+  "authHeroSubtitle": "Sube tus estados de cuenta y deja que la IA ordene, analice y te recomiende.",
+  "authHeroPoint1": "Categorización automática con IA",
+  "authHeroPoint2": "Presupuestos, metas y deudas en un solo lugar",
+  "authHeroPoint3": "Tus datos cifrados y privados",
+  "importReadingHint": "Leyendo movimientos, fechas y montos…"
 }
