@@ -1,7 +1,10 @@
 import 'dart:math' as math;
+import 'dart:ui' show lerpDouble;
 
 import 'package:financepilot/core/money/currency.dart';
 import 'package:financepilot/core/money/money_format.dart';
+import 'package:financepilot/core/theme/app_tokens.dart';
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/dashboard/domain/dashboard.dart';
 import 'package:financepilot/features/transactions/presentation/widgets/transaction_labels.dart';
 import 'package:financepilot/l10n/app_localizations.dart';
@@ -121,6 +124,33 @@ FlGridData _grid(ChartColors c) => FlGridData(
   getDrawingHorizontalLine: (_) => FlLine(color: c.grid, strokeWidth: 1),
 );
 
+/// Plays 0→1 once when a chart appears (or its data changes), so bars grow
+/// and lines draw themselves. Instant when the system asks for less motion.
+class _Reveal extends StatelessWidget {
+  const new({required this.builder, super.key});
+
+  final Widget Function(double t) builder;
+
+  @override
+  Widget build(BuildContext context) => reduceMotion(context)
+      ? builder(1)
+      : TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: const Duration(milliseconds: 900),
+          curve: Curves.easeOutCubic,
+          builder: (context, t, _) => builder(t),
+        );
+}
+
+/// Fixed Y bounds so the axis does not rescale while values animate.
+(double?, double?) _bounds(Iterable<double> ys, {bool fromZero = true}) {
+  if (ys.isEmpty) return (null, null);
+  var lo = ys.reduce(math.min);
+  var hi = ys.reduce(math.max);
+  if (fromZero) (lo, hi) = (math.min(lo, 0), math.max(hi, 0));
+  return lo == hi ? (null, null) : (lo, hi);
+}
+
 AxisTitles _leftAxis(Currency currency, String locale, TextStyle? style) =>
     AxisTitles(
       sideTitles: SideTitles(
@@ -178,57 +208,71 @@ class IncomeExpenseChart extends StatelessWidget {
     final locale = _locale(context);
     final style = Theme.of(context).textTheme.labelSmall;
     final months = data.monthly;
+    final (minY, maxY) = _bounds([
+      for (final m in months) ...[m.income, m.expense],
+    ]);
     return ChartCard(
       title: l.chartIncomeExpense,
       legend: [(c.primary, l.kpiIncome), (c.secondary, l.kpiExpense)],
       semantics: l.chartIncomeExpense,
-      child: BarChart(
-        BarChartData(
-          gridData: _grid(c),
-          borderData: FlBorderData(show: false),
-          titlesData: _titles(
-            currency: data.currency,
-            locale: locale,
-            style: style,
-            every: 2,
-            bottom: (i) =>
-                i < months.length ? _month(months[i].month, locale) : '',
-          ),
-          barTouchData: BarTouchData(
-            touchTooltipData: BarTouchTooltipData(
-              getTooltipItem: (group, _, rod, rodIndex) => BarTooltipItem(
-                '${_month(months[group.x].month, locale)}\n'
-                '${rodIndex == 0 ? l.kpiIncome : l.kpiExpense}: '
-                '${formatMoney(rod.toY, data.currency, locale: locale)}',
-                const TextStyle(color: Colors.white, fontSize: 12),
+      child: _Reveal(
+        key: ObjectKey(data),
+        builder: (t) => BarChart(
+          duration: Duration.zero,
+          BarChartData(
+            minY: minY,
+            maxY: maxY,
+            gridData: _grid(c),
+            borderData: FlBorderData(show: false),
+            titlesData: _titles(
+              currency: data.currency,
+              locale: locale,
+              style: style,
+              every: 2,
+              bottom: (i) =>
+                  i < months.length ? _month(months[i].month, locale) : '',
+            ),
+            barTouchData: BarTouchData(
+              touchTooltipData: BarTouchTooltipData(
+                getTooltipItem: (group, _, rod, rodIndex) => BarTooltipItem(
+                  '${_month(months[group.x].month, locale)}\n'
+                  '${rodIndex == 0 ? l.kpiIncome : l.kpiExpense}: '
+                  '${formatMoney(rod.toY, data.currency, locale: locale)}',
+                  const TextStyle(color: Colors.white, fontSize: 12),
+                ),
               ),
             ),
+            barGroups: [
+              for (final (i, m) in months.indexed)
+                BarChartGroupData(
+                  x: i,
+                  barsSpace: 2,
+                  barRods: [
+                    _rod(m.income, c.primary, t: t),
+                    _rod(m.expense, c.secondary, t: t),
+                  ],
+                ),
+            ],
           ),
-          barGroups: [
-            for (final (i, m) in months.indexed)
-              BarChartGroupData(
-                x: i,
-                barsSpace: 2,
-                barRods: [
-                  _rod(m.income, c.primary),
-                  _rod(m.expense, c.secondary),
-                ],
-              ),
-          ],
         ),
       ),
     );
   }
 }
 
-BarChartRodData _rod(double y, Color color, {double width = 6}) =>
+BarChartRodData _rod(double y, Color color, {double width = 6, double t = 1}) =>
     BarChartRodData(
-      toY: y,
-      color: color,
+      toY: y * t,
       width: width,
+      // Fades toward the zero line, so the value end of the bar stands out.
+      gradient: LinearGradient(
+        begin: y >= 0 ? Alignment.bottomCenter : Alignment.topCenter,
+        end: y >= 0 ? Alignment.topCenter : Alignment.bottomCenter,
+        colors: [color.withValues(alpha: 0.55), color],
+      ),
       borderRadius: BorderRadius.vertical(
-        top: y >= 0 ? const Radius.circular(3) : Radius.zero,
-        bottom: y < 0 ? const Radius.circular(3) : Radius.zero,
+        top: y >= 0 ? Radius.circular(width / 2) : Radius.zero,
+        bottom: y < 0 ? Radius.circular(width / 2) : Radius.zero,
       ),
     );
 
@@ -258,7 +302,7 @@ class CategoryBreakdown extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 24),
                 child: Text(l.chartNoSpending),
               ),
-            for (final item in items.take(8))
+            for (final (i, item) in items.take(8).indexed)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Column(
@@ -266,7 +310,20 @@ class CategoryBreakdown extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(categoryIcon(item.icon), size: 18),
+                        Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primary.withValues(
+                              alpha: 0.1,
+                            ),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Icon(
+                            categoryIcon(item.icon),
+                            size: 16,
+                            color: theme.colorScheme.primary,
+                          ),
+                        ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -282,19 +339,60 @@ class CategoryBreakdown extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: item.share.clamp(0, 1),
-                        minHeight: 8,
-                        color: c.primary,
-                        backgroundColor: c.grid,
-                      ),
+                    _GrowBar(
+                      share: item.share.clamp(0, 1).toDouble(),
+                      track: c.grid,
+                      delay: Duration(milliseconds: 60 * i),
                     ),
                   ],
                 ),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Rounded share bar filled with the brand gradient; grows in, staggered.
+class _GrowBar extends StatelessWidget {
+  const new({
+    required this.share,
+    required this.track,
+    this.delay = Duration.zero,
+  });
+
+  final double share;
+  final Color track;
+  final Duration delay;
+
+  @override
+  Widget build(BuildContext context) {
+    final still = reduceMotion(context);
+    final total = delay + AppTokens.slow;
+    return Container(
+      height: 8,
+      decoration: BoxDecoration(
+        color: track,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      alignment: Alignment.centerLeft,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: still ? share : 0, end: share),
+        duration: still ? Duration.zero : total,
+        curve: Interval(
+          delay.inMilliseconds / total.inMilliseconds,
+          1,
+          curve: Curves.easeOutCubic,
+        ),
+        builder: (context, v, _) => FractionallySizedBox(
+          widthFactor: v,
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: AppTokens.brandGradient,
+              borderRadius: BorderRadius.circular(4),
+            ),
+          ),
         ),
       ),
     );
@@ -368,14 +466,39 @@ class _Pane extends StatelessWidget {
   );
 }
 
-LineChartBarData _line(List<double> ys, Color color, {bool dashed = false}) =>
-    LineChartBarData(
-      spots: [for (final (i, y) in ys.indexed) FlSpot(i.toDouble(), y)],
-      color: color,
-      barWidth: 2,
-      dashArray: dashed ? [4, 4] : null,
-      dotData: const FlDotData(show: false),
-    );
+/// A smooth line drawn left to right up to [t]; solid lines get a soft fill.
+LineChartBarData _line(
+  List<double> ys,
+  Color color, {
+  bool dashed = false,
+  double t = 1,
+}) {
+  final end = t * (ys.length - 1);
+  final cut = end.floor();
+  return LineChartBarData(
+    spots: [
+      for (final (i, y) in ys.indexed)
+        if (i <= cut) FlSpot(i.toDouble(), y),
+      if (cut < ys.length - 1)
+        FlSpot(end, lerpDouble(ys[cut], ys[cut + 1], end - cut)!),
+    ],
+    color: color,
+    barWidth: dashed ? 2 : 3,
+    isCurved: true,
+    preventCurveOverShooting: true,
+    isStrokeCapRound: true,
+    dashArray: dashed ? [4, 4] : null,
+    dotData: const FlDotData(show: false),
+    belowBarData: BarAreaData(
+      show: !dashed,
+      gradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [color.withValues(alpha: 0.28), color.withValues(alpha: 0)],
+      ),
+    ),
+  );
+}
 
 LineTouchData _lineTouch(
   Currency currency,
@@ -408,26 +531,37 @@ class _NetWorthChart extends StatelessWidget {
     final locale = _locale(context);
     final style = Theme.of(context).textTheme.labelSmall;
     final points = data.netWorth;
+    final (minY, maxY) = _bounds([
+      for (final p in points) p.value,
+    ], fromZero: false);
     return _Pane(
       note: l.chartNetWorthNote,
-      child: LineChart(
-        LineChartData(
-          gridData: _grid(c),
-          borderData: FlBorderData(show: false),
-          titlesData: _titles(
-            currency: data.currency,
-            locale: locale,
-            style: style,
-            every: 2,
-            bottom: (i) =>
-                i < points.length ? _month(points[i].month, locale) : '',
+      child: _Reveal(
+        key: ObjectKey(data),
+        builder: (t) => LineChart(
+          duration: Duration.zero,
+          LineChartData(
+            minY: minY,
+            maxY: maxY,
+            minX: 0,
+            maxX: points.length > 1 ? points.length - 1.0 : null,
+            gridData: _grid(c),
+            borderData: FlBorderData(show: false),
+            titlesData: _titles(
+              currency: data.currency,
+              locale: locale,
+              style: style,
+              every: 2,
+              bottom: (i) =>
+                  i < points.length ? _month(points[i].month, locale) : '',
+            ),
+            lineTouchData: _lineTouch(data.currency, locale, [
+              l.kpiNetWorth,
+            ], (x) => x < points.length ? _month(points[x].month, locale) : ''),
+            lineBarsData: [
+              _line([for (final p in points) p.value], c.primary, t: t),
+            ],
           ),
-          lineTouchData: _lineTouch(data.currency, locale, [
-            l.kpiNetWorth,
-          ], (x) => x < points.length ? _month(points[x].month, locale) : ''),
-          lineBarsData: [
-            _line([for (final p in points) p.value], c.primary),
-          ],
         ),
       ),
     );
@@ -447,42 +581,50 @@ class _CashFlowChart extends StatelessWidget {
     final locale = _locale(context);
     final style = Theme.of(context).textTheme.labelSmall;
     final months = data.monthly;
+    final (minY, maxY) = _bounds([for (final m in months) m.cashFlow]);
     return _Pane(
       legend: [(c.primary, l.cashIn), (c.secondary, l.cashOut)],
-      child: BarChart(
-        BarChartData(
-          gridData: _grid(c),
-          borderData: FlBorderData(show: false),
-          titlesData: _titles(
-            currency: data.currency,
-            locale: locale,
-            style: style,
-            every: 2,
-            bottom: (i) =>
-                i < months.length ? _month(months[i].month, locale) : '',
-          ),
-          barTouchData: BarTouchData(
-            touchTooltipData: BarTouchTooltipData(
-              getTooltipItem: (group, _, rod, _) => BarTooltipItem(
-                '${_month(months[group.x].month, locale)}\n'
-                '${formatMoney(rod.toY, data.currency, locale: locale)}',
-                const TextStyle(color: Colors.white, fontSize: 12),
+      child: _Reveal(
+        key: ObjectKey(data),
+        builder: (t) => BarChart(
+          duration: Duration.zero,
+          BarChartData(
+            minY: minY,
+            maxY: maxY,
+            gridData: _grid(c),
+            borderData: FlBorderData(show: false),
+            titlesData: _titles(
+              currency: data.currency,
+              locale: locale,
+              style: style,
+              every: 2,
+              bottom: (i) =>
+                  i < months.length ? _month(months[i].month, locale) : '',
+            ),
+            barTouchData: BarTouchData(
+              touchTooltipData: BarTouchTooltipData(
+                getTooltipItem: (group, _, rod, _) => BarTooltipItem(
+                  '${_month(months[group.x].month, locale)}\n'
+                  '${formatMoney(rod.toY, data.currency, locale: locale)}',
+                  const TextStyle(color: Colors.white, fontSize: 12),
+                ),
               ),
             ),
+            barGroups: [
+              for (final (i, m) in months.indexed)
+                BarChartGroupData(
+                  x: i,
+                  barRods: [
+                    _rod(
+                      m.cashFlow,
+                      m.cashFlow >= 0 ? c.primary : c.secondary,
+                      width: 12,
+                      t: t,
+                    ),
+                  ],
+                ),
+            ],
           ),
-          barGroups: [
-            for (final (i, m) in months.indexed)
-              BarChartGroupData(
-                x: i,
-                barRods: [
-                  _rod(
-                    m.cashFlow,
-                    m.cashFlow >= 0 ? c.primary : c.secondary,
-                    width: 12,
-                  ),
-                ],
-              ),
-          ],
         ),
       ),
     );
@@ -508,39 +650,48 @@ class _CategoryCompareChart extends StatelessWidget {
       return name.length > 9 ? '${name.substring(0, 8)}…' : name;
     }
 
+    final (minY, maxY) = _bounds([
+      for (final i in items) ...[i.current, i.previous],
+    ]);
     return _Pane(
       legend: [(c.primary, l.periodCurrent), (c.previous, l.periodPrevious)],
-      child: BarChart(
-        BarChartData(
-          gridData: _grid(c),
-          borderData: FlBorderData(show: false),
-          titlesData: _titles(
-            currency: data.currency,
-            locale: locale,
-            style: style,
-            bottom: (i) => i < items.length ? short(items[i].label) : '',
-          ),
-          barTouchData: BarTouchData(
-            touchTooltipData: BarTouchTooltipData(
-              getTooltipItem: (group, _, rod, rodIndex) => BarTooltipItem(
-                '${items[group.x].label.isEmpty ? l.noCategory : items[group.x].label}\n'
-                '${rodIndex == 0 ? l.periodCurrent : l.periodPrevious}: '
-                '${formatMoney(rod.toY, data.currency, locale: locale)}',
-                const TextStyle(color: Colors.white, fontSize: 12),
+      child: _Reveal(
+        key: ObjectKey(data),
+        builder: (t) => BarChart(
+          duration: Duration.zero,
+          BarChartData(
+            minY: minY,
+            maxY: maxY,
+            gridData: _grid(c),
+            borderData: FlBorderData(show: false),
+            titlesData: _titles(
+              currency: data.currency,
+              locale: locale,
+              style: style,
+              bottom: (i) => i < items.length ? short(items[i].label) : '',
+            ),
+            barTouchData: BarTouchData(
+              touchTooltipData: BarTouchTooltipData(
+                getTooltipItem: (group, _, rod, rodIndex) => BarTooltipItem(
+                  '${items[group.x].label.isEmpty ? l.noCategory : items[group.x].label}\n'
+                  '${rodIndex == 0 ? l.periodCurrent : l.periodPrevious}: '
+                  '${formatMoney(rod.toY, data.currency, locale: locale)}',
+                  const TextStyle(color: Colors.white, fontSize: 12),
+                ),
               ),
             ),
+            barGroups: [
+              for (final (i, item) in items.indexed)
+                BarChartGroupData(
+                  x: i,
+                  barsSpace: 2,
+                  barRods: [
+                    _rod(item.current, c.primary, width: 10, t: t),
+                    _rod(item.previous, c.previous, width: 10, t: t),
+                  ],
+                ),
+            ],
           ),
-          barGroups: [
-            for (final (i, item) in items.indexed)
-              BarChartGroupData(
-                x: i,
-                barsSpace: 2,
-                barRods: [
-                  _rod(item.current, c.primary, width: 10),
-                  _rod(item.previous, c.previous, width: 10),
-                ],
-              ),
-          ],
         ),
       ),
     );
@@ -560,31 +711,43 @@ class _YearCompareChart extends StatelessWidget {
     final style = Theme.of(context).textTheme.labelSmall;
     final year = data.to.year;
     String month(int i) => _month(DateTime(year, i + 1), locale);
+    final (minY, maxY) = _bounds([
+      for (final y in data.yearly) ...[y.current, y.previous],
+    ], fromZero: false);
     return _Pane(
       legend: [(c.primary, '$year'), (c.previous, '${year - 1}')],
-      child: LineChart(
-        LineChartData(
-          gridData: _grid(c),
-          borderData: FlBorderData(show: false),
-          titlesData: _titles(
-            currency: data.currency,
-            locale: locale,
-            style: style,
-            every: 2,
-            bottom: month,
-          ),
-          lineTouchData: _lineTouch(data.currency, locale, [
-            '$year',
-            '${year - 1}',
-          ], month),
-          lineBarsData: [
-            _line([for (final y in data.yearly) y.current], c.primary),
-            _line(
-              [for (final y in data.yearly) y.previous],
-              c.previous,
-              dashed: true,
+      child: _Reveal(
+        key: ObjectKey(data),
+        builder: (t) => LineChart(
+          duration: Duration.zero,
+          LineChartData(
+            minY: minY,
+            maxY: maxY,
+            minX: 0,
+            maxX: data.yearly.length > 1 ? data.yearly.length - 1.0 : null,
+            gridData: _grid(c),
+            borderData: FlBorderData(show: false),
+            titlesData: _titles(
+              currency: data.currency,
+              locale: locale,
+              style: style,
+              every: 2,
+              bottom: month,
             ),
-          ],
+            lineTouchData: _lineTouch(data.currency, locale, [
+              '$year',
+              '${year - 1}',
+            ], month),
+            lineBarsData: [
+              _line([for (final y in data.yearly) y.current], c.primary, t: t),
+              _line(
+                [for (final y in data.yearly) y.previous],
+                c.previous,
+                dashed: true,
+                t: t,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -608,27 +771,43 @@ class _SpendingTrendChart extends StatelessWidget {
     String day(int i) =>
         DateFormat.MMMd(locale == 'es' ? 'es_MX' : locale)
             .format(data.from.add(Duration(days: i)));
+    final (minY, maxY) = _bounds([
+      for (final d in days) ...[d.current, d.previous],
+    ], fromZero: false);
     return _Pane(
       legend: [(c.secondary, l.periodCurrent), (c.previous, l.periodPrevious)],
-      child: LineChart(
-        LineChartData(
-          gridData: _grid(c),
-          borderData: FlBorderData(show: false),
-          titlesData: _titles(
-            currency: data.currency,
-            locale: locale,
-            style: style,
-            every: every,
-            bottom: day,
+      child: _Reveal(
+        key: ObjectKey(data),
+        builder: (t) => LineChart(
+          duration: Duration.zero,
+          LineChartData(
+            minY: minY,
+            maxY: maxY,
+            minX: 0,
+            maxX: days.length > 1 ? days.length - 1.0 : null,
+            gridData: _grid(c),
+            borderData: FlBorderData(show: false),
+            titlesData: _titles(
+              currency: data.currency,
+              locale: locale,
+              style: style,
+              every: every,
+              bottom: day,
+            ),
+            lineTouchData: _lineTouch(data.currency, locale, [
+              l.periodCurrent,
+              l.periodPrevious,
+            ], day),
+            lineBarsData: [
+              _line([for (final d in days) d.current], c.secondary, t: t),
+              _line(
+                [for (final d in days) d.previous],
+                c.previous,
+                dashed: true,
+                t: t,
+              ),
+            ],
           ),
-          lineTouchData: _lineTouch(data.currency, locale, [
-            l.periodCurrent,
-            l.periodPrevious,
-          ], day),
-          lineBarsData: [
-            _line([for (final d in days) d.current], c.secondary),
-            _line([for (final d in days) d.previous], c.previous, dashed: true),
-          ],
         ),
       ),
     );
