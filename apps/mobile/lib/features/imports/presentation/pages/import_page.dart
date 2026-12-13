@@ -4,6 +4,8 @@ import 'package:financepilot/features/accounts/domain/account.dart';
 import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
 import 'package:financepilot/features/alerts/presentation/controllers/alert_providers.dart';
 import 'package:financepilot/features/budgets/presentation/controllers/budget_providers.dart';
+import 'package:financepilot/features/categorization/domain/categorization.dart';
+import 'package:financepilot/features/categorization/presentation/controllers/categorization_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
 import 'package:financepilot/features/imports/domain/import_repository.dart';
 import 'package:financepilot/features/imports/domain/statement_parser.dart';
@@ -144,6 +146,12 @@ class _ImportPageState extends ConsumerState<ImportPage> {
         rows: _parsed.rows,
         pages: _pages,
       );
+      // Lo que ni reglas ni palabras clave resolvieron se manda a la IA.
+      try {
+        await ref.read(categorizationRepositoryProvider).runAi(household.id);
+      } on CategorizationFailure {
+        // Sin IA el import igual vale; se puede reintentar desde Categorización.
+      }
       if (!mounted) return;
       ref
         ..invalidate(transactionListProvider)
