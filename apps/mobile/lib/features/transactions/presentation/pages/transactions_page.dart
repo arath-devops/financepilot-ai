@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:financepilot/core/money/money_format.dart';
 import 'package:financepilot/core/router/routes.dart';
+import 'package:financepilot/core/widgets/app_shell.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
 import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
@@ -61,6 +62,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: shellMenuButton(context),
         title: Text(l.navTransactions),
         actions: [
           if (canWrite && hasAccounts)

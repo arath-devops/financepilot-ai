@@ -1,3 +1,4 @@
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,8 +18,8 @@ class AsyncBody<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => value.when(
-    data: data,
-    loading: () => const Center(child: CircularProgressIndicator()),
+    data: (d) => FadeSlideIn(offset: 8, child: data(d)),
+    loading: () => const PageSkeleton(),
     error: (_, _) => Center(
       child: Padding(
         padding: const EdgeInsets.all(24),

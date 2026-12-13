@@ -469,5 +469,16 @@
   "adminAiCost": "Cost",
   "adminActivity": "Recent activity",
   "adminAudit": "Audit log",
-  "adminNoActivity": "No entries"
+  "adminNoActivity": "No entries",
+  "navSectionMain": "Main",
+  "navSectionFinance": "Finance",
+  "navSectionSettings": "Settings",
+  "toggleTheme": "Toggle light/dark theme",
+  "toggleSidebar": "Collapse or expand menu",
+  "authHeroTitle": "Take control of your money.",
+  "authHeroSubtitle": "Upload your statements and let AI sort, analyze and advise you.",
+  "authHeroPoint1": "Automatic AI categorization",
+  "authHeroPoint2": "Budgets, goals and debts in one place",
+  "authHeroPoint3": "Your data, encrypted and private",
+  "importReadingHint": "Reading transactions, dates and amounts…"
 }

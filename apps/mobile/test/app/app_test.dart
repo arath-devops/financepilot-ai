@@ -20,18 +20,28 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('Aquí verás tu resumen financiero.'), findsOneWidget);
 
+    await tester.tap(find.byKey(const Key('shell-menu')));
+    await tester.pumpAndSettle();
+    expect(find.text('Presupuestos'), findsOneWidget);
+    await tester.tap(find.text('Presupuestos'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Presupuestos'), findsOneWidget);
+
+    await tester.tap(find.text('Inicio'));
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Copiloto'));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Copiloto'), findsOneWidget);
   });
 
-  testWidgets('signed-in wide layout shows navigation rail', (tester) async {
+  testWidgets('signed-in wide layout shows the sidebar', (tester) async {
     await pumpApp(
       tester,
       FakeAuthRepository(const Authenticated(FakeAuthRepository.user)),
       size: const Size(1280, 800),
     );
-    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byKey(const Key('app-sidebar')), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
   });
 
