@@ -1,3 +1,4 @@
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/dashboard/presentation/controllers/dashboard_providers.dart';
 import 'package:financepilot/features/reports/domain/report.dart';
 import 'package:financepilot/features/reports/presentation/controllers/report_providers.dart';
@@ -52,7 +53,7 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
       appBar: AppBar(title: Text(l.reportsTitle)),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
-        children: [
+        children: staggerAll([
           Padding(
             padding: const EdgeInsets.all(16),
             child: DropdownButtonFormField<DateTime>(
@@ -94,7 +95,7 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
-        ],
+        ]),
       ),
     );
   }

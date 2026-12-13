@@ -1,6 +1,7 @@
 import 'package:financepilot/core/money/currency.dart';
 import 'package:financepilot/core/money/money_format.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/budgets/domain/budget.dart';
 import 'package:financepilot/features/budgets/presentation/controllers/budget_providers.dart';
 import 'package:financepilot/features/budgets/presentation/widgets/budget_card.dart';
@@ -54,7 +55,7 @@ class BudgetsPage extends ConsumerWidget {
                 onRefresh: () => ref.refresh(budgetsProvider.future),
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
-                  children: [
+                  children: staggerAll([
                     Padding(
                       padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
                       child: Text(
@@ -71,7 +72,7 @@ class BudgetsPage extends ConsumerWidget {
                             ? () => showBudgetForm(context, budget: b)
                             : null,
                       ),
-                  ],
+                  ]),
                 ),
               ),
       ),

@@ -4,6 +4,7 @@ import 'package:financepilot/core/money/money_format.dart';
 import 'package:financepilot/core/router/routes.dart';
 import 'package:financepilot/core/widgets/app_shell.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
+import 'package:financepilot/core/widgets/motion.dart';
 import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
 import 'package:financepilot/features/transactions/domain/transaction.dart';
@@ -304,9 +305,17 @@ class _TransactionList extends StatelessWidget {
                 DateUtils.dateOnly(tx.postedAt);
         final theme = Theme.of(context);
         final tile = ListTile(
-          leading: CircleAvatar(
+          leading: Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: Icon(
               tx.isTransfer ? Icons.swap_horiz : categoryIcon(tx.categoryIcon),
+              color: theme.colorScheme.primary,
+              size: 20,
             ),
           ),
           title: Text(
@@ -322,6 +331,7 @@ class _TransactionList extends StatelessWidget {
           trailing: Text(
             formatMoney(tx.signedAmount, tx.currency, locale: locale),
             style: TextStyle(
+              fontWeight: FontWeight.w700,
               color: tx.signedAmount > 0 && !tx.isTransfer
                   ? Colors.green.shade700
                   : null,
@@ -331,19 +341,25 @@ class _TransactionList extends StatelessWidget {
               ? () => context.push(Routes.editTransaction(tx.id))
               : null,
         );
-        if (!newDay) return tile;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-              child: Text(
-                header(tx.postedAt),
-                style: theme.textTheme.titleSmall,
+        if (!newDay) return staggered(i, tile);
+        return staggered(
+          i,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                child: Text(
+                  header(tx.postedAt),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    letterSpacing: 0.3,
+                  ),
+                ),
               ),
-            ),
-            tile,
-          ],
+              tile,
+            ],
+          ),
         );
       },
     );
