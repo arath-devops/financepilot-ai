@@ -44,8 +44,10 @@ Qué quedó listo en el código y qué falta hacer con cuentas propias. Arquitec
      (datos financieros, correo; cifrado en tránsito; borrado de cuenta).
 8. **App Store** (Apple Developer, hace falta una Mac): bundle id, esquemas por versión en Xcode,
    *Privacy Nutrition Labels*, Sign in with Apple activo (obligatorio si hay Google).
-9. **Web**: hosting (Vercel, Netlify o Cloudflare Pages) con `flutter build web` y el dominio en
-   `WEB_APP_URL` y en los redirects de Auth.
+9. **Web (Vercel)**: importar el repo con *Root Directory* = `apps/mobile` (usa `vercel.json` y
+   `vercel-build.sh`, que instala Flutter y hace `flutter build web`). Variables: `SUPABASE_URL`,
+   `SUPABASE_PUBLISHABLE_KEY`, `WEB_APP_URL` (el dominio final) y `SENTRY_DSN` opcional. El dominio
+   va también en los redirects de Auth y en el secreto `ALLOWED_ORIGINS` de las Edge Functions.
 
 ## Antes de publicar
 
