@@ -1,4 +1,5 @@
 import 'package:financepilot/core/theme/app_tokens.dart';
+import 'package:financepilot/core/widgets/app_shell.dart';
 import 'package:financepilot/core/widgets/async_body.dart';
 import 'package:financepilot/features/copilot/domain/copilot.dart';
 import 'package:financepilot/features/copilot/presentation/controllers/copilot_providers.dart';
@@ -81,6 +82,7 @@ class _CopilotPageState extends ConsumerState<CopilotPage> {
     ];
     return Scaffold(
       appBar: AppBar(
+        leading: shellMenuButton(context),
         title: Text(l.navCopilot),
         actions: [
           if (_messages.isNotEmpty)

@@ -1,4 +1,5 @@
 import 'package:financepilot/core/router/routes.dart';
+import 'package:financepilot/core/widgets/app_shell.dart';
 import 'package:financepilot/features/admin/presentation/controllers/admin_providers.dart';
 import 'package:financepilot/features/auth/domain/auth_status.dart';
 import 'package:financepilot/features/auth/presentation/controllers/auth_providers.dart';
@@ -17,7 +18,7 @@ class MorePage extends ConsumerWidget {
     final status = ref.watch(authStatusProvider).value;
     final user = status is Authenticated ? status.user : null;
     return Scaffold(
-      appBar: AppBar(title: Text(l.navMore)),
+      appBar: AppBar(leading: shellMenuButton(context), title: Text(l.navMore)),
       body: ListView(
         children: [
           if (user != null)

@@ -97,7 +97,9 @@ export async function analyzeLayout(
       body: JSON.stringify({ base64Source: toBase64(bytes) }),
     },
   );
-  if (res.status !== 202) throw new Error('azure analyze http ' + res.status);
+  if (res.status !== 202) {
+    throw new Error(`azure analyze http ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  }
   const location = res.headers.get('Operation-Location');
   if (!location) throw new Error('azure: missing Operation-Location');
 

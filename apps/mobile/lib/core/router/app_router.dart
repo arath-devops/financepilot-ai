@@ -76,7 +76,8 @@ GoRouter appRouter(Ref ref) {
             AcceptInvitePage(token: state.uri.queryParameters['token']),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => AppShell(shell: shell),
+        builder: (_, state, shell) =>
+            AppShell(shell: shell, location: state.uri.path),
         branches: [
           StatefulShellBranch(
             routes: [

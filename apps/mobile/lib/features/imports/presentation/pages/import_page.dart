@@ -4,10 +4,13 @@ import 'package:financepilot/features/accounts/domain/account.dart';
 import 'package:financepilot/features/accounts/presentation/controllers/accounts_providers.dart';
 import 'package:financepilot/features/alerts/presentation/controllers/alert_providers.dart';
 import 'package:financepilot/features/budgets/presentation/controllers/budget_providers.dart';
+import 'package:financepilot/features/categorization/domain/categorization.dart';
+import 'package:financepilot/features/categorization/presentation/controllers/categorization_providers.dart';
 import 'package:financepilot/features/household/presentation/controllers/household_providers.dart';
 import 'package:financepilot/features/imports/domain/import_repository.dart';
 import 'package:financepilot/features/imports/domain/statement_parser.dart';
 import 'package:financepilot/features/imports/presentation/controllers/import_providers.dart';
+import 'package:financepilot/features/imports/presentation/widgets/reading_document.dart';
 import 'package:financepilot/features/transactions/presentation/controllers/transactions_providers.dart';
 import 'package:financepilot/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -144,6 +147,12 @@ class _ImportPageState extends ConsumerState<ImportPage> {
         rows: _parsed.rows,
         pages: _pages,
       );
+      // Lo que ni reglas ni palabras clave resolvieron se manda a la IA.
+      try {
+        await ref.read(categorizationRepositoryProvider).runAi(household.id);
+      } on CategorizationFailure {
+        // Sin IA el import igual vale; se puede reintentar desde Categorización.
+      }
       if (!mounted) return;
       ref
         ..invalidate(transactionListProvider)
@@ -213,9 +222,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
                   ),
                   if (_reading) ...[
                     const SizedBox(height: 12),
-                    const LinearProgressIndicator(),
-                    const SizedBox(height: 4),
-                    Text(l.ocrReading, key: const Key('ocr-reading')),
+                    const ReadingDocument(),
                   ],
                   if (_error != null) ...[
                     const SizedBox(height: 8),

@@ -43,8 +43,43 @@
 
   <title>FinancePilot AI</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    /* Splash while Flutter boots; removed on the first frame. */
+    html, body { margin: 0; height: 100%; background: #F6F7FB; }
+    @media (prefers-color-scheme: dark) { html, body { background: #0A0D1A; } }
+    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 20px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: opacity .4s ease; z-index: 9; }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash .logo { width: 64px; height: 64px; border-radius: 20px;
+      background: linear-gradient(135deg, #5B5BF6, #8B5CF6, #D946EF);
+      box-shadow: 0 12px 40px rgba(91, 91, 246, .45); display: grid; place-items: center;
+      animation: pulse 1.6s ease-in-out infinite; }
+    #splash .name { font-weight: 800; font-size: 20px; letter-spacing: -.4px; color: #0F172A; }
+    @media (prefers-color-scheme: dark) { #splash .name { color: #F1F5F9; } }
+    #splash .bar { width: 160px; height: 4px; border-radius: 4px; background: rgba(91, 91, 246, .15); overflow: hidden; }
+    #splash .bar::after { content: ""; display: block; width: 40%; height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, #5B5BF6, #D946EF); animation: slide 1.2s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.08); } }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { #splash * { animation: none !important; } }
+  </style>
 </head>
 <body>
+  <div id="splash" aria-label="Cargando FinancePilot AI">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 17.25 9 11.2l4 4 6.3-7.1 1.4 1.4-7.7 8.6-4-4-4.6 4.6z"/></svg>
+    </div>
+    <div class="name">FinancePilot AI</div>
+    <div class="bar"></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      s.classList.add('hide');
+      setTimeout(function () { s.remove(); }, 450);
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
