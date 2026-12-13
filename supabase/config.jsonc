@@ -160,6 +160,8 @@
     // fx-sync la invoca pg_cron con x-fx-sync-secret, sin JWT de usuario.
   "functions": {
     "fx-sync": { "verify_jwt": false },
+    // pg_cron la llama con x-dispatch-secret, sin JWT.
+    "dispatch-alerts": { "verify_jwt": false },
     // Monitoreo externo (GitHub Actions) la consulta sin sesión; no devuelve datos.
     "health": { "verify_jwt": false }
   },
