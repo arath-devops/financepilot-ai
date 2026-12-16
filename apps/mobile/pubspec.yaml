@@ -6,7 +6,7 @@ environment:
   sdk: ^3.14.2
 
 dependencies:
-  csv: ^8.0.2
+  csv: ^8.1.0
   cupertino_icons: ^2.0.0
   excel: ^4.0.6
   file_picker: ^13.6.1
